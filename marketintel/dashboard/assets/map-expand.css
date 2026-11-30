@@ -1,0 +1,178 @@
+/* Map expand/shrink chrome. Does not change tiles, data, or the sites loader. */
+
+#mi-map-toggle {
+  position: fixed;
+  z-index: 2100;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  cursor: pointer;
+  color: var(--color-fg);
+  font: 500 12px/1 var(--font-sans, inherit);
+  white-space: nowrap;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  padding: 0 0.75rem;
+  box-shadow: var(--shadow-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#mi-map-toggle:hover {
+  background: var(--color-surface);
+}
+#mi-map-toggle:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+#mi-map-toggle svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+#mi-filters-backdrop {
+  display: none;
+  position: fixed;
+  inset: 56px 0 0 0;
+  z-index: 2050;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+html.mi-map-expanded.mi-filters-open #mi-filters-backdrop {
+  display: block;
+}
+
+/* Room in the Filters/Share group for the injected toggle. */
+[data-mi="pills"] {
+  padding-right: 4.7rem;
+}
+
+/* ----- Expanded: map fills the content area below the nav ----- */
+html.mi-map-expanded [data-mi="kpi"],
+html.mi-map-expanded [data-mi="table"],
+html.mi-map-expanded [data-mi="right-rail"] {
+  display: none !important;
+}
+html.mi-map-expanded [data-mi="left-rail"] {
+  display: none !important;
+}
+html.mi-map-expanded.mi-filters-open [data-mi="left-rail"] {
+  display: block !important;
+  position: fixed !important;
+  top: 56px;
+  left: 0;
+  bottom: 0;
+  z-index: 2060;
+  width: min(280px, 90vw) !important;
+  box-shadow: 8px 0 32px rgba(0, 0, 0, 0.35);
+  overflow-y: auto;
+}
+html.mi-map-expanded [data-mi="map-col"],
+html.mi-map-expanded [data-mi="mid"],
+html.mi-map-expanded [data-mi="page"] {
+  height: 100% !important;
+  min-height: 0 !important;
+}
+html.mi-map-expanded [data-mi="map-pane"] {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  max-height: none !important;
+}
+
+/* Collapsed + a site is open: slim map strip, detail panel gets the room. */
+html.mi-map-collapsed.mi-map-detail-open [data-mi="kpi"],
+html.mi-map-collapsed.mi-map-detail-open [data-mi="table"],
+html.mi-map-collapsed.mi-map-detail-open [data-mi="left-rail"],
+html.mi-map-collapsed.mi-map-detail-open [data-mi="right-rail"] {
+  display: none !important;
+}
+html.mi-map-collapsed.mi-map-detail-open [data-mi="map-pane"],
+html.mi-map-collapsed.mi-map-detail-open [data-mi="map-pane"] .leaflet-container {
+  flex: 0 0 120px !important;
+  height: 120px !important;
+  min-height: 120px !important;
+  max-height: 120px !important;
+}
+
+/* Detail drawer: sit above the map (fixes the map cutting through the panel)
+   and leave the nav / toolbar / toggle / Close button unobstructed. */
+html.mi-map-detail-open [data-mi="detail"] {
+  z-index: 2000 !important;
+  top: 56px !important;
+}
+html.mi-map-collapsed.mi-map-detail-open [data-mi="detail"] {
+  top: calc(56px + 120px) !important;
+}
+html.mi-map-collapsed.mi-map-detail-open [data-mi="detail"] > aside {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+/* Keep Filters/Share/toggle out from under the drawer. */
+html.mi-map-detail-open [data-mi="toolbar"] {
+  position: fixed !important;
+  top: 64px !important;
+  left: 12px !important;
+  right: 12px !important;
+  z-index: 2100 !important;
+}
+html.mi-map-expanded.mi-map-detail-open [data-mi="toolbar"] {
+  right: calc(min(28rem, 100vw) + 8px) !important;
+}
+html.mi-map-collapsed.mi-map-detail-open [data-mi="toolbar"] {
+  top: 64px !important;
+  right: 12px !important;
+}
+
+/* Slightly more prominent Close on the site-detail panel only. */
+[data-mi-detail-close] {
+  border-color: var(--color-border-strong, #e6e3d82e) !important;
+  background: var(--color-surface-2, #182230) !important;
+  color: var(--color-fg) !important;
+  font-weight: 500 !important;
+  box-shadow: var(--shadow-border), 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+[data-mi-detail-close]:hover {
+  background: color-mix(in srgb, var(--color-surface-2) 70%, var(--color-fg) 12%) !important;
+}
+
+@media (max-width: 767px) {
+  [data-mi="pills"] {
+    padding-right: 2.55rem;
+  }
+  .mi-map-toggle-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  #mi-map-toggle {
+    padding: 0 0.65rem;
+  }
+  /* On a phone the drawer is full-width, so park it below the toolbar
+     (expanded) or below the slim strip (collapsed). */
+  html.mi-map-expanded.mi-map-detail-open [data-mi="detail"] {
+    top: 108px !important;
+  }
+  html.mi-map-expanded.mi-map-detail-open [data-mi="toolbar"],
+  html.mi-map-expanded.mi-map-detail-open [data-mi="detail"] {
+    /* toolbar stays full width above the drawer */
+  }
+  html.mi-map-expanded.mi-map-detail-open [data-mi="toolbar"] {
+    right: 12px !important;
+  }
+  html.mi-map-expanded.mi-map-detail-open [data-mi="detail"] > aside {
+    max-width: none !important;
+    width: 100% !important;
+  }
+}
