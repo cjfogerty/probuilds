@@ -1096,6 +1096,55 @@
     }
   }
 
+
+  /** Known enroll: non-null AND not a 0-enrolled / 0-capacity placeholder (same def as Hub). */
+  function isEnrollKnown(s) {
+    const e = s.enrolled;
+    if (e == null || isNaN(+e)) return false;
+    if (+e === 0 && !s.capacity) return false;
+    return true;
+  }
+
+  /** True when a user filter narrows the site set (hideClosed alone does not). */
+  function filtersNarrowSet() {
+    return !!(
+      state.category ||
+      state.brands.size ||
+      state.program ||
+      state.metro ||
+      state.billingModel ||
+      state.platform ||
+      (state.search && state.search.trim())
+    );
+  }
+
+  function fmtCovPct(n, d) {
+    if (d == null || d === 0 || n == null || isNaN(n) || isNaN(d)) return '—';
+    return (Math.round((1000 * n) / d) / 10).toFixed(1) + '%';
+  }
+
+  function renderEnrollCoverageKpi(agg) {
+    const el = document.getElementById('kEnrollCov');
+    const sub = document.getElementById('kEnrollCovSub');
+    if (!el) return;
+    if (!filtersNarrowSet()) {
+      const cov = meta.coverage_enrolled_known_vs_total;
+      if (cov && cov.n_total) {
+        el.textContent =
+          cov.pct_known != null ? Number(cov.pct_known).toFixed(1) + '%' : fmtCovPct(cov.n_known, cov.n_total);
+        if (sub) sub.textContent = 'known / all sites (same as Hub)';
+        return;
+      }
+      // fallback: same definition over the full pack
+      el.textContent = fmtCovPct(allSites.filter(isEnrollKnown).length, allSites.length);
+      if (sub) sub.textContent = 'known / all sites (same as Hub)';
+      return;
+    }
+    const list = filteredSites();
+    el.textContent = fmtCovPct(list.filter(isEnrollKnown).length, list.length);
+    if (sub) sub.textContent = 'known / filtered sites (same def. as Hub)';
+  }
+
   function renderKpis(agg) {
     document.getElementById('scopeName').textContent = scopeLabel();
     document.getElementById('kSites').textContent = fmtNum(agg.sites);
@@ -1111,7 +1160,7 @@
       ' reported 0';
     document.getElementById('kAvgEnroll').textContent =
       agg.avgEnroll != null ? fmtDec(agg.avgEnroll, 1) : '—';
-    document.getElementById('kEnrollCov').textContent = fmtPct(agg.enrollSites, agg.sites);
+    renderEnrollCoverageKpi(agg);
     document.getElementById('kPriceCov').textContent = fmtPct(agg.priceSites, agg.sites);
     document.getElementById('kAvgPrice').textContent =
       agg.avgPrice != null ? '$' + fmtDec(agg.avgPrice, 0) : '—';

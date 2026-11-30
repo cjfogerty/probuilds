@@ -23,3 +23,15 @@ date,platform,sites_known,sites_total,coverage_pct,enrolled_total,enrolled_total
 2026-11-25,pike13,5,17,29.4,152,152,5,2026-11-23,2026-11-29,yes,data/wave2/pulls/2026-11-25,
 2026-11-25,leadconnector,0,5,0.0,,,0,2026-11-23,2026-11-29,no,data/wave2/pulls/2026-11-25,"unknown by design (no public seat counts) — null, never 0"
 2026-11-25,ALL,1077,8682,12.4,229894,124963,627,2026-11-23,2026-11-29,n/a,data/wave2/pulls/2026-11-25,
+2026-11-30,sportsengine,0,6096,0.0,,,0,2026-11-30,2026-12-06,no,data/wave2/pulls/2026-11-30,"unknown by design (no public seat counts) — null, never 0"
+2026-11-30,unleashed,375,1083,34.6,102060,,0,2026-11-30,2026-12-06,no,data/wave2/pulls/2026-11-30,unleashed known rows carry an older (pre-10-10) stamp; not refreshed
+2026-11-30,web_discovery,0,561,0.0,,,0,2026-11-30,2026-12-06,no,data/wave2/pulls/2026-11-30,"unknown by design (no public seat counts) — null, never 0"
+2026-11-30,activenet,318,327,97.2,18946,18324,287,2026-11-30,2026-12-06,yes,data/wave2/pulls/2026-11-30,
+2026-11-30,mygym,0,174,0.0,,,0,2026-11-30,2026-12-06,no,data/wave2/pulls/2026-11-30,"unknown by design (no public seat counts) — null, never 0"
+2026-11-30,iclasspro,173,173,100.0,78569,77297,168,2026-11-30,2026-12-06,yes,data/wave2/pulls/2026-11-30,
+2026-11-30,jackrabbit,100,100,100.0,20477,19185,99,2026-11-30,2026-12-06,yes,data/wave2/pulls/2026-11-30,
+2026-11-30,daxko,68,81,84.0,1696,876,37,2026-11-30,2026-12-06,yes,data/wave2/pulls/2026-11-30,
+2026-11-30,teamunify,38,65,58.5,7033,7002,35,2026-11-30,2026-12-06,yes,data/wave2/pulls/2026-11-30,
+2026-11-30,pike13,5,17,29.4,286,286,5,2026-11-30,2026-12-06,yes,data/wave2/pulls/2026-11-30,
+2026-11-30,leadconnector,0,5,0.0,,,0,2026-11-30,2026-12-06,no,data/wave2/pulls/2026-11-30,"unknown by design (no public seat counts) — null, never 0"
+2026-11-30,ALL,1077,8682,12.4,229067,122970,631,2026-11-30,2026-12-06,n/a,data/wave2/pulls/2026-11-30,

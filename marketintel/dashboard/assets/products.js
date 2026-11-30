@@ -73,14 +73,26 @@
   document.getElementById('asOfChip').innerHTML =
     'As of <strong>' + esc(meta.as_of || '—') + '</strong>';
   const w = meta.week || {};
-  document.getElementById('weekChip').innerHTML =
-    'Schedule week <strong>' +
-    esc(w.from || '—') +
-    '</strong> → <strong>' +
-    esc(w.to || '—') +
-    '</strong> <span class="chip-sub">(pulled ' +
-    esc(meta.generated || meta.as_of || '—') +
-    ')</span>';
+  function catalogWeekLabel(from, to) {
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function parse(iso) {
+      if (!iso) return null;
+      const p = String(iso).split('-').map(Number);
+      if (p.length < 3 || !p[0] || !p[1] || !p[2]) return null;
+      return { y: p[0], m: p[1], d: p[2], mon: months[p[1] - 1] };
+    }
+    const a = parse(from), b = parse(to);
+    let range;
+    if (a && b) {
+      if (a.y === b.y && a.m === b.m) range = a.mon + ' ' + a.d + '–' + b.d + ', ' + a.y;
+      else if (a.y === b.y) range = a.mon + ' ' + a.d + ' – ' + b.mon + ' ' + b.d + ', ' + a.y;
+      else range = a.mon + ' ' + a.d + ', ' + a.y + ' – ' + b.mon + ' ' + b.d + ', ' + b.y;
+    } else {
+      range = (from || '—') + ' → ' + (to || '—');
+    }
+    return 'Catalog as of <strong>' + esc(range) + '</strong> — not the enrollment week';
+  }
+  document.getElementById('weekChip').innerHTML = catalogWeekLabel(w.from, w.to);
   document.getElementById('skuCountChip').textContent = fmtNum(meta.n_skus || allProducts.length) + ' SKUs';
   document.getElementById('siteCountChip').textContent = fmtNum(meta.n_sites) + ' sites';
   const enrollPositive = allProducts.filter(

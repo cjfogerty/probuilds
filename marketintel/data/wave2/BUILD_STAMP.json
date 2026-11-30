@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-11-25",
-  "as_of": "2026-11-25",
+  "generated_at": "2026-11-30",
+  "as_of": "2026-11-30",
   "observation_week": {
-    "from": "2026-11-23",
-    "to": "2026-11-29"
+    "from": "2026-11-30",
+    "to": "2026-12-06"
   },
   "dataset_version": "v2",
-  "wave": "enrollment-refresh-2026-11-25",
-  "wave_label": "Enrollment refresh 2026-11-25 (history preserved; nationwide weekly log started)",
+  "wave": "enrollment-refresh-2026-11-30",
+  "wave_label": "Enrollment refresh 2026-11-30 (weekly nationwide log, week 3)",
   "sites_n": 8682,
   "products_n": 38384,
   "skus": 38384,
   "brands": 7055,
   "markets": 633,
   "trade_areas": 11413,
-  "holds": 9,
-  "plausibility_holds": 9,
+  "holds": 6,
+  "plausibility_holds": 6,
   "platforms": {
     "unleashed": 1083,
     "iclasspro": 173,
@@ -29,7 +29,7 @@
     "web_discovery": 561,
     "leadconnector": 5
   },
-  "note": "Nationwide enrollment pull 2026-11-25 folded (661 sites refreshed; Thanksgiving-week gaps keep prior value+stamp). Coverage 1077/8682 = 12.4% enrolled-known (null != 0; My Gym/SE/web/GHL unknown). My Gym brand_id=mygym (174), JR null brand rows jr_{org}. brands.json keyed per brand_id; unknown enrolled/Est.$ null, never 0. No Est.$ invented. Running log: data/wave2/enrollment_log.csv + dashboard/data/enrollment_log.json.",
+  "note": "Nationwide enrollment pull 2026-11-30 folded (665 sites touched; 631 fresh). Coverage 1077/8682 = 12.4% known (null != 0; My Gym/SE/web/GHL unknown). No Est.$ invented; swim excluded. Running log: data/wave2/enrollment_log.csv + dashboard/data/enrollment_log.json.",
   "coverage_enrolled_known_vs_total": {
     "definition": "known = enrolled non-null AND not a 0-enrolled/0-capacity placeholder; unknown (null) in denominator, never as 0",
     "n_known": 1077,
@@ -101,6 +101,6 @@
       }
     }
   },
-  "history_pre_pull": "data/wave2/history/2026-11-25_enrollment_refresh_pre_pull/",
+  "history_pre_pull": "data/wave2/history/2026-11-30_enrollment_refresh_pre_pull/",
   "enrollment_log": "data/wave2/enrollment_log.csv"
 }

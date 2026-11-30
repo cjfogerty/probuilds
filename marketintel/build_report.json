@@ -1,20 +1,20 @@
 {
- "as_of": "2026-09-06",
- "week_start": "2026-09-07",
- "week_end": "2026-09-13",
- "sites_in": 1547,
+ "as_of": "2026-11-30",
+ "week_start": "2026-11-30",
+ "week_end": "2026-12-06",
+ "sites_in": 8682,
  "geo_method": {
-  "zip_xwalk": 1419,
-  "latlng_reverse": 73,
-  "unresolved": 55
+  "zip_xwalk": 7959,
+  "unresolved": 643,
+  "latlng_reverse": 80
  },
  "market_type": {
-  "metro": 1453,
-  "null": 55,
-  "non_cbsa": 24,
-  "micro": 15
+  "metro": 7443,
+  "null": 643,
+  "micro": 359,
+  "non_cbsa": 237
  },
- "unassigned_sites": 55,
+ "unassigned_sites": 643,
  "unassigned_examples": [
   "Urban Air: Sudbury, ON (ON)",
   "The Little Gym: E. Brunswick, NJ (NJ)",
@@ -38,22 +38,36 @@
   "CC & Co. Dance Complex: CC & Co. Dance Complex ()"
  ],
  "plausibility": {
-  "flagged_sites": 9,
+  "flagged_sites": 6,
   "by_flag": {
-   "capacity_ratio_implausible": 6,
-   "revenue_implausible": 2,
-   "price_implausible_high": 2
+   "capacity_ratio_implausible": 3,
+   "price_implausible_high": 2,
+   "revenue_implausible": 1,
+   "capacity_implausible": 1
   },
-  "enrolled_excluded": 4020,
-  "enrolled_excluded_pct": 0.02,
-  "capacity_excluded": 17086,
-  "revenue_excluded": 21180456,
+  "enrolled_excluded": 1318,
+  "enrolled_excluded_pct": 0.0064,
+  "capacity_excluded": 20009,
+  "revenue_excluded": 10002120,
   "examples": [
+   {
+    "brand": "Top Gun Pittsburgh",
+    "name": "Top Gun Pittsburgh \u2014 Cranberry TWP",
+    "enrolled": 504,
+    "capacity": 10451,
+    "price": null,
+    "est_annual_rev": null,
+    "platform": "teamunify",
+    "evidence_tier": "published",
+    "flags": [
+     "capacity_implausible"
+    ]
+   },
    {
     "brand": "The GymStation",
     "name": "The GymStation",
     "enrolled": 34,
-    "capacity": 3890,
+    "capacity": 3741,
     "price": 68.0,
     "est_annual_rev": 27744.0,
     "platform": "jackrabbit",
@@ -65,10 +79,10 @@
    {
     "brand": "The GymStation",
     "name": "The GymStation",
-    "enrolled": 52,
-    "capacity": 3518,
+    "enrolled": 57,
+    "capacity": 3495,
     "price": 68.0,
-    "est_annual_rev": 42432.0,
+    "est_annual_rev": 46512.0,
     "platform": "jackrabbit",
     "evidence_tier": "observed_max",
     "flags": [
@@ -76,12 +90,25 @@
     ]
    },
    {
+    "brand": "All American Gymnastics",
+    "name": "All American Gymnastics",
+    "enrolled": 195,
+    "capacity": 1146,
+    "price": 795.0,
+    "est_annual_rev": 1860300.0,
+    "platform": "jackrabbit",
+    "evidence_tier": "observed_max",
+    "flags": [
+     "price_implausible_high"
+    ]
+   },
+   {
     "brand": "Gotham Gymnastics",
     "name": "Gotham Gymnastics",
-    "enrolled": 759,
-    "capacity": 3297,
+    "enrolled": 525,
+    "capacity": 874,
     "price": 1280.0,
-    "est_annual_rev": 11658240.0,
+    "est_annual_rev": 8064000.0,
     "platform": "jackrabbit",
     "evidence_tier": "observed_max",
     "flags": [
@@ -90,78 +117,13 @@
     ]
    },
    {
-    "brand": "Carolina Flipz",
-    "name": "Carolina Flipz",
-    "enrolled": 2890,
-    "capacity": 3096,
-    "price": 199.0,
-    "est_annual_rev": 6901320.0,
-    "platform": "iclasspro",
-    "evidence_tier": "observed_max",
-    "flags": [
-     "revenue_implausible"
-    ]
-   },
-   {
-    "brand": "All American Gymnastics",
-    "name": "All American Gymnastics",
-    "enrolled": 264,
-    "capacity": 1954,
-    "price": 795.0,
-    "est_annual_rev": 2518560.0,
-    "platform": "jackrabbit",
-    "evidence_tier": "observed_max",
-    "flags": [
-     "price_implausible_high"
-    ]
-   },
-   {
     "brand": "Tumbles",
-    "name": "Princeton",
-    "enrolled": 7,
-    "capacity": 394,
-    "price": 119.0,
-    "est_annual_rev": 9996.0,
-    "platform": "iclasspro",
-    "evidence_tier": "observed_max",
-    "flags": [
-     "capacity_ratio_implausible"
-    ]
-   },
-   {
-    "brand": "Tumbles",
-    "name": "Tumbles - West Caldwell, NJ",
+    "name": "Johns Creek",
     "enrolled": 3,
-    "capacity": 372,
-    "price": 139.0,
-    "est_annual_rev": 5004.0,
+    "capacity": 302,
+    "price": 99.0,
+    "est_annual_rev": 3564.0,
     "platform": "iclasspro",
-    "evidence_tier": "observed_max",
-    "flags": [
-     "capacity_ratio_implausible"
-    ]
-   },
-   {
-    "brand": "Tumbles",
-    "name": "Tumbles FloMo",
-    "enrolled": 8,
-    "capacity": 372,
-    "price": 130.0,
-    "est_annual_rev": 12480.0,
-    "platform": "iclasspro",
-    "evidence_tier": "observed_max",
-    "flags": [
-     "capacity_ratio_implausible"
-    ]
-   },
-   {
-    "brand": "Philadelphia Boys' Gymnastics",
-    "name": "Philadelphia Boys' Gymnastics",
-    "enrolled": 3,
-    "capacity": 193,
-    "price": 130.0,
-    "est_annual_rev": 4680.0,
-    "platform": "jackrabbit",
     "evidence_tier": "observed_max",
     "flags": [
      "capacity_ratio_implausible"
@@ -170,58 +132,55 @@
   ]
  },
  "national_median_price_by_category": {
-  "cheer_dance": 129.0,
-  "ninja": 119.5,
-  "adventure": 7.49,
+  "gymnastics": 121.0,
+  "ninja": 119.0,
   "stem": 49.99,
-  "gymnastics": 122.0,
+  "adventure": 7.49,
+  "cheer_dance": 107.0,
   "martial_arts": 139.0
  },
  "enrollment_model_by_category": {
-  "cheer_dance": "reported",
-  "ninja": "reported",
-  "adventure": "not_published",
+  "gymnastics": "not_published",
+  "ninja": "not_published",
   "stem": "not_published",
-  "gymnastics": "reported",
-  "martial_arts": "reported"
+  "adventure": "not_published",
+  "cheer_dance": "not_published",
+  "martial_arts": "not_published"
  },
- "qa_sites_visible_plausible": 1389,
- "qa_sites_visible": 1405,
- "qa_sites_in_markets": 1341,
- "qa_enrolled_source": 201636,
- "qa_enrolled_rolled": 197017,
- "qa_rev_source": 318515645,
- "qa_rev_rolled": 311992070,
+ "qa_sites_visible_plausible": 8525,
+ "qa_sites_visible": 8539,
+ "qa_sites_in_markets": 7890,
+ "qa_enrolled_source": 227711,
+ "qa_enrolled_rolled": 204383,
+ "qa_rev_source": 320497466,
+ "qa_rev_rolled": 314217939,
  "qa_confidence_mix": {
-  "B": 95,
-  "C": 53,
-  "N": 37,
-  "A": 18
+  "N": 633
  },
- "qa_markets_without_demand": 3,
+ "qa_markets_without_demand": 8,
  "qa_site_reconcile_ok": true,
- "qa_unassigned_plausible": 48,
- "qa_enrolled_reconcile_delta": 4619,
+ "qa_unassigned_plausible": 635,
+ "qa_enrolled_reconcile_delta": 23328,
  "qa_repeated_coords_top5": [
   {
-   "at": "35.8344,-78.8466",
-   "n": 4
+   "at": "34.2234,-84.1764",
+   "n": 14
   },
   {
-   "at": "33.6308,-112.2072",
-   "n": 4
+   "at": "29.9292,-81.5219",
+   "n": 13
   },
   {
-   "at": "30.4772,-97.8176",
-   "n": 4
+   "at": "30.1902,-98.0867",
+   "n": 12
   },
   {
-   "at": "32.886,-96.4095",
-   "n": 3
+   "at": "30.0743,-81.5852",
+   "n": 12
   },
   {
-   "at": "32.5773,-97.1416",
-   "n": 3
+   "at": "40.0226,-75.7212",
+   "n": 11
   }
  ]
 }
