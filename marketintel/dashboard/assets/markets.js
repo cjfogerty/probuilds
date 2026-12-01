@@ -50,9 +50,8 @@
 
 
   function marketEstAnnual(c) {
-    if (!c) return null;
-    var mix = c.brand_mix || [];
-    if (mix.some(function (b) { return isReservationBrand(b.brand, b.platform); })) return null;
+    if (!c || c.est_annual_rev == null || c.est_annual_rev === 0) return null;
+    // Unleashed reservations Est is already subtracted in markets.json.
     return c.est_annual_rev;
   }
 
@@ -156,7 +155,7 @@
           : n0(c.capacity - c.enrolled) + ' open seats seen') +
       tile('Median price', c.price_median == null ? null : '$' + c.price_median,
         'per month · IQR $' + dash(c.price_p25) + '–$' + dash(c.price_p75)) +
-      tile('Est. annual tuition', marketEstAnnual(c) == null && (c.brand_mix||[]).some(b => isReservationBrand(b.brand, b.platform)) ? '—' : money(c.est_annual_rev),
+      tile('Est. annual tuition', marketEstAnnual(c) == null ? '—' : money(marketEstAnnual(c)),
         'revenue coverage ' + dash(pctv(c.cov_revenue, 0)) + ' of sites');
   }
 

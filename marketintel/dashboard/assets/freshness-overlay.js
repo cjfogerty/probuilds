@@ -57,6 +57,44 @@
     }
   }
 
+  function panelRoot(el) {
+    // Prefer the drawer/dialog, never the nearest div (a label row has no brand name).
+    return (el && el.closest && el.closest('aside, [role="dialog"], dialog, .leaflet-popup-content, section, article, tr, li'))
+      || (el && el.parentElement);
+  }
+
+  function isEstLabel(raw) {
+    return /^Est\.?\s*(annual|monthly|tuition)\b/i.test(raw || '') ||
+      raw === 'Est. annual $' || raw === 'Est. monthly $' || raw === 'Est $/mo' ||
+      raw === 'Est. annual tuition' || raw === 'Est. monthly tuition';
+  }
+
+  function hideEstRow(el) {
+    if (!el) return;
+    var row = el.closest && el.closest('tr, .row, [class*="row"]');
+    var p = el.parentElement;
+    if (!row || row === el) {
+      // Operators drawer: <div class="flex justify-between"><dt>Est.…</dt><dd>…</dd></div>
+      if (p && p.querySelector && p.querySelector('dt') && p.querySelector('dd')) row = p;
+      else row = p;
+    }
+    if (row && row.style) {
+      row.style.display = 'none';
+      row.setAttribute('data-mi-hide-est', '1');
+    }
+    if (el.setAttribute) el.setAttribute('data-mi-hide-est', '1');
+  }
+
+  function unhideEstRow(el) {
+    if (!el) return;
+    var row = (el.closest && el.closest('[data-mi-hide-est="1"]')) || el.parentElement;
+    if (row && row.getAttribute && row.getAttribute('data-mi-hide-est') === '1') {
+      row.style.display = '';
+      row.removeAttribute('data-mi-hide-est');
+    }
+    if (el.removeAttribute) el.removeAttribute('data-mi-hide-est');
+  }
+
   function hideEstIn(root, force) {
     if (!root) return;
     var nodes = root.querySelectorAll('dt, dd, th, td, div, span, p, li, label');
@@ -65,17 +103,46 @@
       if (el.getAttribute && el.getAttribute('data-mi-hide-est') === '1') continue;
       if (!el.childNodes || el.childNodes.length !== 1 || el.childNodes[0].nodeType !== 3) continue;
       var raw = (el.textContent || '').trim();
-      if (!/^Est\.?\s*(annual|monthly)/i.test(raw) && raw !== 'Est. annual $' && raw !== 'Est. monthly $' && raw !== 'Est $/mo') continue;
-      var ctx = el.closest('aside, section, article, tr, li, div') || el.parentElement;
+      if (!isEstLabel(raw)) continue;
+      var ctx = panelRoot(el);
       var blob = ctx ? (ctx.textContent || '') : '';
       if (!force && !textLooksReservation(blob)) continue;
-      var row = el.closest('tr, .row, [class*="row"]') || el.parentElement;
-      if (row) {
-        row.style.display = 'none';
-        row.setAttribute('data-mi-hide-est', '1');
-      }
-      el.setAttribute('data-mi-hide-est', '1');
+      hideEstRow(el);
     }
+  }
+
+  function decorateDrawerPanel(panel) {
+    if (!panel) return;
+    var heading = panel.querySelector('h1, h2, h3');
+    var name = heading ? (heading.textContent || '').trim() : '';
+    var plat = '';
+    var dts = panel.querySelectorAll('dt');
+    for (var i = 0; i < dts.length; i++) {
+      if ((dts[i].textContent || '').trim() === 'Platform') {
+        var dd = dts[i].parentElement && dts[i].parentElement.querySelector('dd');
+        plat = dd ? (dd.textContent || '').trim() : '';
+      }
+    }
+    var isRes = isResName(name, plat) || textLooksReservation(panel.textContent || '');
+    var nodes = panel.querySelectorAll('dt, dd, th, td, span, div, p, label, li');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!el.childNodes || el.childNodes.length !== 1 || el.childNodes[0].nodeType !== 3) continue;
+      var raw = (el.textContent || '').trim();
+      if (raw === 'Enrolled' || raw === 'Weekly class reservations') {
+        el.textContent = isRes ? 'Weekly class reservations' : 'Enrolled';
+      }
+      if (isEstLabel(raw)) {
+        if (isRes) hideEstRow(el);
+        else unhideEstRow(el);
+      }
+    }
+  }
+
+  function decorateDrawers(root) {
+    if (!root) return;
+    var panels = root.querySelectorAll('aside, [role="dialog"], dialog, .leaflet-popup-content');
+    for (var i = 0; i < panels.length; i++) decorateDrawerPanel(panels[i]);
   }
 
   function relabelEnrolledLeaves(root, force) {
@@ -88,7 +155,7 @@
       var raw = (el.textContent || '').trim();
       if (raw !== 'Enrolled' && raw !== 'Enrolled students') continue;
       if (raw === 'Enrolled students') continue;
-      var ctx = el.closest('aside, section, article, dialog, [role="dialog"], .leaflet-popup-content, tr, li, div') || el.parentElement;
+      var ctx = panelRoot(el);
       var blob = ctx ? (ctx.textContent || '') : '';
       if (!force && !textLooksReservation(blob)) continue;
       el.textContent = 'Weekly class reservations';
@@ -178,16 +245,8 @@
     }
 
     relabelEnrolledLeaves(main, false);
-    // Drawer: also catch "Enrolled 92,663" style rows (label + value, not a lone text node).
-    main.querySelectorAll('div, dt, span, p, li, td').forEach(function (el) {
-      if (el.getAttribute && el.getAttribute('data-mi-fresh-kv') === '1') return;
-      var t = (el.childNodes.length === 1 && el.childNodes[0].nodeType === 3) ? (el.textContent || '').trim() : '';
-      if (t !== 'Enrolled') return;
-      var root = el.closest('aside, [role="dialog"], section, div') || main;
-      if (!textLooksReservation(root.textContent || '')) return;
-      el.textContent = 'Weekly class reservations';
-      el.setAttribute('data-mi-fresh-kv', '1');
-    });
+    // Drawers sit in <aside>; React swaps the panel — re-apply on every decorateAll/MutationObserver pass.
+    decorateDrawers(document.body);
     hideEstIn(main, false);
   }
 
@@ -216,6 +275,7 @@
       });
     });
     relabelEnrolledLeaves(root, false);
+    decorateDrawers(document.body);
     hideEstIn(root, false);
     // Hide empty-labeled Est rows left by the chunk patch
     root.querySelectorAll('aside div, aside dt, aside span').forEach(function (el) {
@@ -318,6 +378,7 @@
     if (isMapPath()) decorateMap();
     if (isMarketsPath()) decorateMarkets();
     if (isBriefingView()) decorateBriefing();
+    decorateDrawers(document.body);
   }
 
   function boot() {

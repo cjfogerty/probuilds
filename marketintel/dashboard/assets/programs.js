@@ -492,8 +492,9 @@
   function aggregate(list) {
     const sites = list.length;
     const metros = new Set(list.map((s) => (s.metro || '').trim()).filter(Boolean));
-    let enrolledSum = 0;
+    let enrolledSum = null;
     let reservationSum = null;
+    let reservationBrandSites = 0;
     let enrollPositiveSum = 0;
     let enrollSites = 0;
     let enrollZeroSites = 0;
@@ -529,9 +530,15 @@
       if (isRollable(s)) rollableSites++;
       else nonRollableSites++;
 
+      const isResBrand = !!(F && (
+        (F.isReservationBrand && F.isReservationBrand(s.brand, s.platform)) ||
+        (F.isReservationPlatform && F.isReservationPlatform(s.platform))
+      ));
+      if (isResBrand) reservationBrandSites++;
+
       if (s.enrolled != null && !isNaN(+s.enrolled)) {
-        const isRes = F && F.isReservationPlatform(s.platform);
-        if (!isRes) enrolledSum += +s.enrolled;
+        const isRes = isResBrand;
+        if (!isRes) enrolledSum = (enrolledSum || 0) + +s.enrolled;
         else if (F && F.isKnownReservation && F.isKnownReservation(s)) {
           reservationSum = (reservationSum || 0) + +s.enrolled;
         }
@@ -600,6 +607,7 @@
       metros: metros.size,
       enrolled: enrolledSum,
       reservations: reservationSum,
+      allReservationBrands: sites > 0 && reservationBrandSites === sites,
       enrollSites,
       enrollCov: sites ? enrollSites / sites : null,
       priceSites,
@@ -1212,7 +1220,7 @@
       (state.hideClosed ? 'open / non-junk' : 'incl. closed/junk');
     document.getElementById('kMetros').textContent = fmtNum(agg.metros);
     const kEnLab = document.getElementById('kEnrolledLabel');
-    const allRes = !!(agg.reservations != null && (agg.enrolled == null || agg.enrolled === 0));
+    const allRes = !!(agg.allReservationBrands || (agg.reservations != null && (agg.enrolled == null || agg.enrolled === 0)));
     if (kEnLab) kEnLab.textContent = allRes ? 'Weekly class reservations' : 'Total enrolled';
     document.getElementById('kEnrolled').textContent = fmtNum(allRes ? agg.reservations : agg.enrolled);
     document.getElementById('kEnrollSub').textContent =
