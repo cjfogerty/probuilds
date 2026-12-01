@@ -43,6 +43,10 @@
 
   function textLooksReservation(blob) {
     if (!blob) return false;
+    // The Map site-drawer footnote mentions Urban Air on every site
+    // ("Urban Air pass pricing is excluded"). Ignore that stock sentence
+    // so non-Unleashed drawers are not treated as reservation brands.
+    blob = String(blob).replace(/Urban Air pass pricing is excluded\.?/gi, '');
     if (/Unleashed/i.test(blob)) return true;
     return /The Little Gym|Urban Air|Premier Martial Arts|Snapology/i.test(blob);
   }
@@ -63,14 +67,67 @@
       || (el && el.parentElement);
   }
 
-  function isEstLabel(raw) {
-    return /^Est\.?\s*(annual|monthly|tuition)\b/i.test(raw || '') ||
-      raw === 'Est. annual $' || raw === 'Est. monthly $' || raw === 'Est $/mo' ||
-      raw === 'Est. annual tuition' || raw === 'Est. monthly tuition';
+  var EST_LABELS = {
+    'Est. annual': 1,
+    'Est. annual $': 1,
+    'Est. annual tuition': 1,
+    'Est. monthly': 1,
+    'Est. monthly $': 1,
+    'Est. monthly tuition': 1,
+    'Est $/mo': 1,
+    'Est. $/mo': 1,
+    'Est. monthly tuition': 1
+  };
+
+  function isInBasisNote(el) {
+    if (!el || !el.closest) return false;
+    if (el.closest('#estBasisNote, [data-est-basis-note], .est-basis-note')) return true;
+    // Markets only. Never read textContent of main/table/large ancestors — that
+    // serializes the whole page and froze Operators when hideEstIn walked labels.
+    if (!isMarketsPath()) return false;
+    var node = el;
+    for (var i = 0; i < 6 && node; i++) {
+      var tag = node.tagName && node.tagName.toUpperCase();
+      if (tag === 'MAIN' || tag === 'BODY' || tag === 'HTML' || tag === 'TABLE' || tag === 'NAV' || tag === 'HEADER') break;
+      if (node.id === 'root' || node.id === 'app' || node.id === 'mTable' || node.id === 'tiles') break;
+      if (node.children && node.children.length > 8) break;
+      var txt = '';
+      if (node.childNodes && node.childNodes.length === 1 && node.childNodes[0].nodeType === 3) {
+        txt = (node.textContent || '').trim();
+      } else if (tag === 'P' || (node.className && /note|basis/i.test(String(node.className)))) {
+        txt = (node.textContent || '').trim();
+      }
+      if (txt && /Est\.?\s*annual \$ covers sites assigned/i.test(txt) && txt.length > 40) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function isEstLabel(raw, el) {
+    raw = (raw || '').trim();
+    if (!raw || raw.length > 40) return false;
+    if (/covers sites assigned/i.test(raw)) return false;
+    if (el && isMarketsPath() && isInBasisNote(el)) return false;
+    return !!EST_LABELS[raw];
+  }
+
+  function isForbiddenHideTarget(el) {
+    if (!el || !el.tagName) return true;
+    var tag = el.tagName.toUpperCase();
+    if (tag === 'MAIN' || tag === 'BODY' || tag === 'HTML' || tag === 'HEADER' || tag === 'NAV') return true;
+    if (el.id === 'root' || el.id === 'app' || el.id === 'tiles' || el.id === 'mTable') return true;
+    if (el.querySelector && (el.querySelector('table') || el.querySelector('nav') || el.querySelector('#mTable, #tiles, .leaflet-container'))) return true;
+    if (el.querySelectorAll) {
+      if (el.querySelectorAll('tr').length > 8) return true;
+      if (el.querySelectorAll('p, .tile, .chip').length > 12) return true;
+    }
+    if (el.children && el.children.length > 16) return true;
+    return false;
   }
 
   function hideEstRow(el) {
     if (!el) return;
+    if (isInBasisNote(el)) return;
     var row = el.closest && el.closest('tr, .row, [class*="row"]');
     var p = el.parentElement;
     if (!row || row === el) {
@@ -78,7 +135,15 @@
       if (p && p.querySelector && p.querySelector('dt') && p.querySelector('dd')) row = p;
       else row = p;
     }
-    if (row && row.style) {
+    if (row && isForbiddenHideTarget(row)) {
+      // Do not climb to main/body/#root/the markets table. Hide only the label row if it is tight.
+      if (p && p !== row && !isForbiddenHideTarget(p) && p.querySelector && p.querySelector('dt') && p.querySelector('dd')) {
+        row = p;
+      } else {
+        return;
+      }
+    }
+    if (row && row.style && !isForbiddenHideTarget(row)) {
       row.style.display = 'none';
       row.setAttribute('data-mi-hide-est', '1');
     }
@@ -103,7 +168,7 @@
       if (el.getAttribute && el.getAttribute('data-mi-hide-est') === '1') continue;
       if (!el.childNodes || el.childNodes.length !== 1 || el.childNodes[0].nodeType !== 3) continue;
       var raw = (el.textContent || '').trim();
-      if (!isEstLabel(raw)) continue;
+      if (!isEstLabel(raw, el)) continue;
       var ctx = panelRoot(el);
       var blob = ctx ? (ctx.textContent || '') : '';
       if (!force && !textLooksReservation(blob)) continue;
@@ -132,7 +197,7 @@
       if (raw === 'Enrolled' || raw === 'Weekly class reservations') {
         el.textContent = isRes ? 'Weekly class reservations' : 'Enrolled';
       }
-      if (isEstLabel(raw)) {
+      if (isEstLabel(raw, el)) {
         if (isRes) hideEstRow(el);
         else unhideEstRow(el);
       }
@@ -276,7 +341,6 @@
     });
     relabelEnrolledLeaves(root, false);
     decorateDrawers(document.body);
-    hideEstIn(root, false);
     // Hide empty-labeled Est rows left by the chunk patch
     root.querySelectorAll('aside div, aside dt, aside span').forEach(function (el) {
       if ((el.textContent || '').trim() === '' && el.previousSibling == null) return;
@@ -308,7 +372,10 @@
       if (!el.getAttribute('title')) el.setAttribute('title', 'Weekly class reservations · not unique kids');
       el.setAttribute('data-mi-fresh-mix', '1');
     });
-    hideEstIn(root, false);
+    // Never run page-wide hideEstIn on Markets: the basis note starts with
+    // "Est. annual $" and the page mentions The Little Gym, which previously
+    // hid <main>. Only Unleashed drawers (via decorateDrawers) hide Est rows.
+    decorateDrawers(root);
   }
 
   function decorateBriefing() {
@@ -373,12 +440,53 @@
     relabelEnrolledLeaves(main, false);
   }
 
+  function undoHiddenShell() {
+    var shells = document.querySelectorAll('main, body, html, #root, #app');
+    var undone = false;
+    for (var i = 0; i < shells.length; i++) {
+      var el = shells[i];
+      if (el === document.documentElement || el === document.body) {
+        // Only undo body/html if we marked them.
+        if (el.getAttribute && el.getAttribute('data-mi-hide-est') === '1') {
+          el.style.display = '';
+          el.removeAttribute('data-mi-hide-est');
+          undone = true;
+        }
+        continue;
+      }
+      var cs = (window.getComputedStyle && window.getComputedStyle(el)) || {};
+      var weHid = el.getAttribute && el.getAttribute('data-mi-hide-est') === '1';
+      var inlineNone = el.style && el.style.display === 'none';
+      var computedNone = cs.display === 'none';
+      var zeroMain = isMarketsPath() && el.tagName === 'MAIN' && el.offsetHeight === 0;
+      if (weHid || inlineNone || computedNone || zeroMain) {
+        el.style.display = '';
+        el.style.visibility = '';
+        if (el.removeAttribute) el.removeAttribute('data-mi-hide-est');
+        undone = true;
+      }
+    }
+    // Also unhide any forbidden target we marked.
+    var marked = document.querySelectorAll('[data-mi-hide-est="1"]');
+    for (var j = 0; j < marked.length; j++) {
+      if (isForbiddenHideTarget(marked[j])) {
+        marked[j].style.display = '';
+        marked[j].removeAttribute('data-mi-hide-est');
+        undone = true;
+      }
+    }
+    if (undone) {
+      try { console.warn('[MI freshness] restored a hidden page shell (main/#root/body) after Est. hide'); } catch (e) {}
+    }
+  }
+
   function decorateAll() {
     if (isOperatorsPath()) decorateOperators();
     if (isMapPath()) decorateMap();
     if (isMarketsPath()) decorateMarkets();
     if (isBriefingView()) decorateBriefing();
     decorateDrawers(document.body);
+    undoHiddenShell();
   }
 
   function boot() {

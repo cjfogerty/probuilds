@@ -1187,6 +1187,7 @@
 
   function fmtCovPct(n, d) {
     if (d == null || d === 0 || n == null || isNaN(n) || isNaN(d)) return '—';
+    if (n === 0) return '—'; // nothing known — never present a measured 0.0%
     return (Math.round((1000 * n) / d) / 10).toFixed(1) + '%';
   }
 

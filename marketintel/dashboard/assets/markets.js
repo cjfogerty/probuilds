@@ -80,6 +80,22 @@
     return '<span class="badge ' + esc(conf) + '">' + esc(conf) + '</span>';
   }
 
+
+  function heldBackChipLabel() {
+    var flagged = (META.plausibility || {}).flagged_sites;
+    var b = META.est_annual_basis || {};
+    var withEst = b.implausible_sites;
+    var dollars = (b.display || {}).implausible;
+    if (flagged == null) return '';
+    if (withEst == null || withEst === flagged) {
+      return flagged + ' sites held back by the plausibility guard';
+    }
+    var noEst = flagged - withEst;
+    return flagged + ' sites held back by the plausibility guard (' +
+      withEst + ' with Est.' + (dollars ? ' in the ' + dollars + ' total' : '') +
+      '; ' + noEst + (noEst === 1 ? ' has' : ' have') + ' no Est.)';
+  }
+
   // ---------------------------------------------------------------- chips
   (function chips() {
     const p = META.plausibility || {};
@@ -95,8 +111,9 @@
       ['Sites unassigned to a market', n0(META.unassigned_sites)],
     ].map(([k, v]) => '<span class="chip">' + esc(k) + ' <strong>' + esc(v) + '</strong></span>').join('');
     const warn = p.flagged_sites
-      ? '<span class="chip warn">' + p.flagged_sites + ' sites held back by the plausibility guard '
-        + '<strong>' + pctv(p.enrolled_excluded_pct, 1) + ' of enrollment</strong></span>'
+      ? '<span class="chip warn">' + esc(heldBackChipLabel()) +
+        (p.enrolled_excluded_pct != null ? ' <strong>' + pctv(p.enrolled_excluded_pct, 1) + ' of enrollment</strong>' : '') +
+        '</span>'
       : '';
     document.getElementById('chips').innerHTML = bits + warn;
   })();
@@ -619,7 +636,7 @@
   function renderQuality() {
     const p = META.plausibility || {}, nat = NAT.__all__;
     document.getElementById('qTiles').innerHTML =
-      tile('Sites held back', n0(p.flagged_sites), 'flagged by the plausibility guard, not deleted') +
+      tile('Sites held back', n0(p.flagged_sites), (META.est_annual_basis && META.est_annual_basis.implausible_sites != null && META.est_annual_basis.implausible_sites !== p.flagged_sites) ? (META.est_annual_basis.implausible_sites + ' with Est. in the ' + ((META.est_annual_basis.display && META.est_annual_basis.display.implausible) || 'held-back total') + '; ' + (p.flagged_sites - META.est_annual_basis.implausible_sites) + ' has no Est.') : 'flagged by the plausibility guard, not deleted') +
       tile('Enrollment held back', n0(p.enrolled_excluded),
         pctv(p.enrolled_excluded_pct, 1) + ' of observed enrollment') +
       tile('Revenue held back', money(p.revenue_excluded), 'would have inflated the headline') +
