@@ -55,6 +55,24 @@
     return c.est_annual_rev;
   }
 
+  function estBasisNote() {
+    var b = (META && META.est_annual_basis) || {};
+    var nOut = b.outside_market_sites;
+    var nImp = b.implausible_sites;
+    var d = b.display || {};
+    var xOut = d.outside_market;
+    var xImp = d.implausible;
+    var hub = d.hub_map;
+    if (nOut == null || nImp == null) {
+      return 'Est. annual $ covers sites assigned to a market; excludes Unleashed reservation-based Est.';
+    }
+    return 'Est. annual $ covers sites assigned to a U.S. metro market. It excludes Unleashed reservation-based Est., '
+      + nOut + ' sites outside a market (' + xOut + '), and '
+      + nImp + ' sites held back by plausibility guards (' + xImp + '). '
+      + 'The Hub and Map use all open sites and total ' + hub + '.';
+  }
+
+
   function confLabel(conf) {
     if (!conf || conf === 'N') {
       return '<span class="unranked" title="Not rankable — enrollment is not published widely enough">Unranked</span>';
@@ -156,7 +174,7 @@
       tile('Median price', c.price_median == null ? null : '$' + c.price_median,
         'per month · IQR $' + dash(c.price_p25) + '–$' + dash(c.price_p75)) +
       tile('Est. annual tuition', marketEstAnnual(c) == null ? '—' : money(marketEstAnnual(c)),
-        'revenue coverage ' + dash(pctv(c.cov_revenue, 0)) + ' of sites');
+        'Assigned to a metro market; excludes Unleashed reservation-based Est.');
   }
 
   // ---------------------------------------------------------------- scatter
@@ -371,8 +389,21 @@
       tr.addEventListener('click', () => openDrawer(tr.getAttribute('data-id'))));
 
     const c = NAT[cat] || NAT.__all__;
+    (function () {
+      var el = document.getElementById('estBasisNote');
+      if (!el) {
+        el = document.createElement('p');
+        el.id = 'estBasisNote';
+        el.className = 'note';
+        var tiles = document.getElementById('tiles');
+        if (tiles && tiles.parentElement) tiles.parentElement.insertBefore(el, tiles.nextSibling);
+        else if (document.getElementById('mNote')) document.getElementById('mNote').parentElement.insertBefore(el, document.getElementById('mNote'));
+      }
+      el.textContent = estBasisNote();
+    })();
     document.getElementById('mNote').innerHTML =
       '<strong>' + rows.length + ' markets shown.</strong> ' +
+      estBasisNote() + ' ' +
       'Penetration is enrolled students divided by resident children 0–14 — a <em>floor</em>, since ' +
       'off-platform independents are not in the universe. Price index is 100 = the national ' +
       (cat === '__all__' ? 'all-category' : esc(CAT_LABEL[cat] || cat)) + ' median of $' +
