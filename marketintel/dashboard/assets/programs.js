@@ -55,7 +55,8 @@
     const chip = (F && st && (st.state === 'stale-red' || st.state === 'stale-amber' || st.state === 'partial'))
       ? ' ' + F.chipHtml(st, { compact: true })
       : '';
-    const val = fmtNum(s.enrolled);
+    const raw = F && F.formatSiteMetric ? F.formatSiteMetric(s) : s.enrolled;
+    const val = fmtNum(raw);
     if (isRes) {
       return val + chip + '<div class="metric-note">Weekly class reservations</div>';
     }
@@ -184,6 +185,21 @@
   }
 
   function siteRev(s) {
+    if (F && F.isReservationBrand && F.isReservationBrand(s.brand, s.platform)) {
+      return {
+        monthly: null,
+        annual: null,
+        passMonthly: null,
+        tuitionSticker: null,
+        passSticker: null,
+        listPartial: null,
+        strength: 'hidden',
+        note: 'Est.$ hidden — weekly class reservations are not unique kids',
+        rollable: false,
+        tuition: false,
+        pass: false,
+      };
+    }
     const enrolled = s.enrolled;
     const price =
       s.price_monthly_equiv != null && !isNaN(+s.price_monthly_equiv)
@@ -516,8 +532,16 @@
       if (s.enrolled != null && !isNaN(+s.enrolled)) {
         const isRes = F && F.isReservationPlatform(s.platform);
         if (!isRes) enrolledSum += +s.enrolled;
-        else reservationSum = (reservationSum || 0) + ((F && F.isKnownEnrolled(s)) ? +s.enrolled : 0);
-        if (+s.enrolled > 0) {
+        else if (F && F.isKnownReservation && F.isKnownReservation(s)) {
+          reservationSum = (reservationSum || 0) + +s.enrolled;
+        }
+        if (isRes) {
+          if (F && F.isKnownReservation && F.isKnownReservation(s) && +s.enrolled > 0) {
+            enrollSites++;
+            enrollPositiveSum += +s.enrolled;
+          }
+          // Unleashed sites with no class data stay blank, never counted as 0
+        } else if (+s.enrolled > 0) {
           enrollSites++;
           enrollPositiveSum += +s.enrolled;
         } else {
@@ -1131,6 +1155,9 @@
 
   /** Known enroll: non-null AND not a 0-enrolled / 0-capacity placeholder (same def as Hub). */
   function isEnrollKnown(s) {
+    if (F && F.isReservationBrand && F.isReservationBrand(s.brand, s.platform)) {
+      return !!(F.isKnownReservation && F.isKnownReservation(s));
+    }
     const e = s.enrolled;
     if (e == null || isNaN(+e)) return false;
     if (+e === 0 && !s.capacity) return false;
@@ -1189,15 +1216,21 @@
     if (kEnLab) kEnLab.textContent = allRes ? 'Weekly class reservations' : 'Total enrolled';
     document.getElementById('kEnrolled').textContent = fmtNum(allRes ? agg.reservations : agg.enrolled);
     document.getElementById('kEnrollSub').textContent =
-      (allRes
-        ? 'Unleashed · not unique kids · '
-        : ((agg.reservations != null) ? 'excl. ' + fmtNum(agg.reservations) + ' weekly class reservations · ' : '')) +
-      fmtNum(agg.enrollSites) +
-      ' with enroll > 0 · ' +
-      fmtNum(agg.enrollZeroSites || 0) +
-      ' reported 0';
+      allRes
+        ? ('Unleashed · not unique kids · ' + fmtNum(agg.enrollSites) + ' sites with reservations')
+        : (((agg.reservations != null) ? 'excl. ' + fmtNum(agg.reservations) + ' weekly class reservations · ' : '') +
+          fmtNum(agg.enrollSites) +
+          ' with enroll > 0 · ' +
+          fmtNum(agg.enrollZeroSites || 0) +
+          ' reported 0');
+    const avgLab = document.getElementById('kAvgEnrollLabel');
+    const avgSub = document.getElementById('kAvgEnrollSub');
+    if (avgLab) avgLab.textContent = allRes ? 'Avg weekly class reservations / site' : 'Avg enrolled / site';
+    if (avgSub) avgSub.textContent = allRes ? 'among sites with reservations' : 'among enroll > 0';
     document.getElementById('kAvgEnroll').textContent =
       agg.avgEnroll != null ? fmtDec(agg.avgEnroll, 1) : '—';
+    const topLab = document.getElementById('kTopByLabel');
+    if (topLab) topLab.textContent = allRes ? 'Top by weekly class reservations' : 'Top by enrolled';
     renderEnrollCoverageKpi(agg);
     document.getElementById('kPriceCov').textContent = fmtPct(agg.priceSites, agg.sites);
     document.getElementById('kAvgPrice').textContent =
@@ -1209,8 +1242,20 @@
           ' price-only (not in Est.) · never mixed with UA'
         : '$/mo tuition (per_enrollee_month) · never mixed with UA passes';
 
-    document.getElementById('kMonthly').textContent = fmtMoney(agg.estMonthly);
-    document.getElementById('kAnnual').textContent = fmtMoney(agg.estAnnual);
+    // Hide Unleashed Est.$ (reservations × price × 12, not unique kids) — do not present as revenue.
+    const hideEst = allRes;
+    const kMonthEl = document.getElementById('kMonthly');
+    const kAnnEl = document.getElementById('kAnnual');
+    if (kMonthEl) {
+      kMonthEl.textContent = hideEst ? '—' : fmtMoney(agg.estMonthly);
+      const kpi = kMonthEl.closest('.kpi');
+      if (kpi) kpi.hidden = !!hideEst;
+    }
+    if (kAnnEl) {
+      kAnnEl.textContent = hideEst ? '—' : fmtMoney(agg.estAnnual);
+      const kpi = kAnnEl.closest('.kpi');
+      if (kpi) kpi.hidden = !!hideEst;
+    }
 
     let monthlySub =
       fmtNum(agg.monthlySites) +
@@ -1696,18 +1741,22 @@ document.getElementById('sessStartCap').textContent = String(agg.sessStartCap);
         v: s.price_low != null ? '$' + fmtDec(s.price_low, s.price_low < 20 ? 2 : 0) : '—',
         s: unitLabel(unitBucket(s)),
       },
-      {
-        l: 'Est. monthly',
-        v: fmtMoney(rev.monthly != null ? rev.monthly : rev.listPartial),
-        s: rev.note,
-        rev: true,
-      },
-      {
-        l: 'Est. annualized',
-        v: fmtMoney(rev.annual),
-        s: rev.annual == null ? 'weak / — when non-monthly' : 'monthly × 12 when solid',
-        rev: true,
-      },
+      ...((F && F.isReservationBrand && F.isReservationBrand(s.brand, s.platform))
+        ? []
+        : [
+            {
+              l: 'Est. monthly',
+              v: fmtMoney(rev.monthly != null ? rev.monthly : rev.listPartial),
+              s: rev.note,
+              rev: true,
+            },
+            {
+              l: 'Est. annualized',
+              v: fmtMoney(rev.annual),
+              s: rev.annual == null ? 'weak / — when non-monthly' : 'monthly × 12 when solid',
+              rev: true,
+            },
+          ]),
       {
         l: 'Session dates',
         v: sessionStatusForSite(s),

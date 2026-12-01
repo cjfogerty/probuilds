@@ -42,6 +42,20 @@
 
   const cellOf = m => (cat === '__all__' ? m.total : (m.categories || {})[cat]);
   const CONF_RANK = { A: 3, B: 2, C: 1, N: 0 };
+  const RESERVATION_BRANDS = { 'the little gym': 1, 'urban air': 1, 'premier martial arts': 1, 'snapology': 1 };
+  function isReservationBrand(name, platform) {
+    if (String(platform || '').toLowerCase() === 'unleashed') return true;
+    return !!RESERVATION_BRANDS[String(name || '').trim().toLowerCase()];
+  }
+
+
+  function marketEstAnnual(c) {
+    if (!c) return null;
+    var mix = c.brand_mix || [];
+    if (mix.some(function (b) { return isReservationBrand(b.brand, b.platform); })) return null;
+    return c.est_annual_rev;
+  }
+
   function confLabel(conf) {
     if (!conf || conf === 'N') {
       return '<span class="unranked" title="Not rankable — enrollment is not published widely enough">Unranked</span>';
@@ -142,7 +156,7 @@
           : n0(c.capacity - c.enrolled) + ' open seats seen') +
       tile('Median price', c.price_median == null ? null : '$' + c.price_median,
         'per month · IQR $' + dash(c.price_p25) + '–$' + dash(c.price_p75)) +
-      tile('Est. annual tuition', money(c.est_annual_rev),
+      tile('Est. annual tuition', marketEstAnnual(c) == null && (c.brand_mix||[]).some(b => isReservationBrand(b.brand, b.platform)) ? '—' : money(c.est_annual_rev),
         'revenue coverage ' + dash(pctv(c.cov_revenue, 0)) + ' of sites');
   }
 
@@ -240,7 +254,7 @@
     { k: 'top_brand', h: 'Leader', get: r => r.c.top_brand,
       cell: r => '<td class="name">' + esc(dash(r.c.top_brand)) +
         (r.c.top_brand_share ? ' <span class="dim">' + pctv(r.c.top_brand_share, 0) + '</span>' : '') + '</td>' },
-    { k: 'est_annual_rev', h: 'Est. annual $', num: 1, get: r => r.c.est_annual_rev, fmt: money },
+    { k: 'est_annual_rev', h: 'Est. annual $', num: 1, get: r => marketEstAnnual(r.c), fmt: money },
     { k: 'whitespace', h: 'Whitespace', num: 1, get: r => r.c.whitespace,
       cell: r => '<td class="num">' + meter(r.c.whitespace, 100) + '</td>' },
   ];
@@ -292,14 +306,14 @@
     const qualityBlocked = (conf === 'A' || conf === 'B' || conf === 'C') && countIfShowAll() > 0;
     if (qualityBlocked && !q) {
       return '<tr><td colspan="' + M_COLS.length + '"><div class="empty empty-filter">' +
-        '<p>The default quality filter (confidence A/B) has no markets that qualify yet.</p>' +
-        '<p class="sub">Enrollment isn\'t published widely enough to rank markets, so nothing meets the A/B bar. You can still browse every market, including unranked ones.</p>' +
+        '<p>The quality filter (' + (conf === 'C' ? 'C or better' : 'confidence A/B') + ') has no markets that qualify yet.</p>' +
+        '<p class="sub">Enrollment isn\'t published widely enough to rank markets, so nothing meets that bar. You can still browse every market, including unranked ones.</p>' +
         '<button type="button" class="btn-show-all" id="mShowAll">Show all markets</button>' +
         '</div></td></tr>';
     }
     if (qualityBlocked) {
       return '<tr><td colspan="' + M_COLS.length + '"><div class="empty empty-filter">' +
-        '<p>No markets match these filters. The quality filter (confidence A/B) also has no markets that qualify yet.</p>' +
+        '<p>No markets match these filters. The quality filter (' + (conf === 'C' ? 'C or better' : 'confidence A/B') + ') also has no markets that qualify yet.</p>' +
         '<button type="button" class="btn-show-all" id="mShowAll">Show all markets</button>' +
         '</div></td></tr>';
     }
@@ -430,7 +444,7 @@
       ['Sites per 100k children', c.sites_per_100k_kids],
       ['Penetration (observed)', pctv(c.penetration_observed, 2)],
       ['Penetration (coverage-adjusted)', pctv(c.penetration_adjusted, 2)],
-      ['Est. annual tuition', money(c.est_annual_rev)],
+      ['Est. annual tuition', marketEstAnnual(c) == null ? null : money(c.est_annual_rev)],
       ['Annual spend per child', c.spend_per_kid ? '$' + c.spend_per_kid : null],
       ['Annual spend per enrolled', c.spend_per_enrolled ? '$' + n0(c.spend_per_enrolled) : null],
     ]);
@@ -451,11 +465,13 @@
     }
 
     if (c.brand_mix && c.brand_mix.length) {
-      h += '<h4>Operator mix (by enrolled)</h4>';
+      h += '<h4>Operator mix</h4>';
       const top = c.brand_mix[0];
       c.brand_mix.forEach(b => {
         const w = top.enrolled ? (b.enrolled / top.enrolled) * 100 : 0;
-        h += '<div class="mixrow"><span class="mixname">' + esc(b.brand) + '</span>' +
+        h += '<div class="mixrow"><span class="mixname">' + esc(b.brand) +
+          (isReservationBrand(b.brand, b.platform) ? ' <span class="dim">weekly class reservations</span>' : '') +
+          '</span>' +
           '<span class="num dim">' + (b.share != null ? pctv(b.share, 0) : b.sites + ' site' + (b.sites > 1 ? 's' : '')) + '</span>' +
           '<span class="track"><i style="width:' + Math.max(1, w).toFixed(0) + '%"></i></span></div>';
       });
@@ -587,10 +603,10 @@
       '<th>Platform</th><th>Evidence</th><th>Guard tripped</th></tr></thead><tbody>';
     ex.forEach(r => {
       h += '<tr><td class="name">' + esc(r.brand) + '</td><td class="name">' + esc(r.name) + '</td>' +
-        '<td class="num">' + esc(dash(n0(r.enrolled))) + '</td>' +
+        '<td class="num">' + (isReservationBrand(r.brand, r.platform) ? (r.enrolled ? esc(dash(n0(r.enrolled))) + ' <span class="dim">res.</span>' : '—') : esc(dash(n0(r.enrolled)))) + '</td>' +
         '<td class="num">' + esc(dash(n0(r.capacity))) + '</td>' +
         '<td class="num">' + esc(r.price == null ? '—' : '$' + r.price) + '</td>' +
-        '<td class="num">' + esc(dash(money(r.est_annual_rev))) + '</td>' +
+        '<td class="num">' + (isReservationBrand(r.brand, r.platform) ? '—' : esc(dash(money(r.est_annual_rev)))) + '</td>' +
         '<td>' + esc(r.platform) + '</td><td>' + esc(r.evidence_tier) + '</td>' +
         '<td>' + esc((r.flags || []).join(', ')) + '</td></tr>';
     });

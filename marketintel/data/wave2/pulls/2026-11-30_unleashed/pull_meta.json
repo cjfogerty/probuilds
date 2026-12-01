@@ -1,0 +1,30 @@
+{
+ "started": "2026-11-30T22:26:50-06:00",
+ "finished": "2026-11-30T22:45:31-06:00",
+ "from": "2026-11-30",
+ "to": "2026-12-06",
+ "sleep_s": 0.15,
+ "targets": [
+  "Urban Air",
+  "Snapology",
+  "The Little Gym",
+  "Premier Martial Arts"
+ ],
+ "skipped": [
+  {
+   "brand_id": 5,
+   "name": "Class 101",
+   "reason": "not_in_unified_file"
+  },
+  {
+   "brand_id": 7,
+   "name": "Sylvan Learning",
+   "reason": "not_in_unified_file"
+  },
+  {
+   "brand_id": 8,
+   "name": "Water Wings Swim School",
+   "reason": "swim"
+  }
+ ]
+}

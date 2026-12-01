@@ -46,7 +46,7 @@
    "capacity_implausible": 1
   },
   "enrolled_excluded": 1318,
-  "enrolled_excluded_pct": 0.0064,
+  "enrolled_excluded_pct": 0.0061,
   "capacity_excluded": 20009,
   "revenue_excluded": 10002120,
   "examples": [
@@ -132,35 +132,35 @@
   ]
  },
  "national_median_price_by_category": {
+  "martial_arts": 139.0,
   "gymnastics": 121.0,
   "ninja": 119.0,
-  "stem": 49.99,
   "adventure": 7.49,
   "cheer_dance": 107.0,
-  "martial_arts": 139.0
+  "stem": 49.99
  },
  "enrollment_model_by_category": {
+  "martial_arts": "not_published",
   "gymnastics": "not_published",
   "ninja": "not_published",
-  "stem": "not_published",
   "adventure": "not_published",
   "cheer_dance": "not_published",
-  "martial_arts": "not_published"
+  "stem": "not_published"
  },
  "qa_sites_visible_plausible": 8525,
  "qa_sites_visible": 8539,
  "qa_sites_in_markets": 7890,
- "qa_enrolled_source": 227711,
- "qa_enrolled_rolled": 204383,
- "qa_rev_source": 320497466,
- "qa_rev_rolled": 314217939,
+ "qa_enrolled_source": 239177,
+ "qa_enrolled_rolled": 215768,
+ "qa_rev_source": 337128955,
+ "qa_rev_rolled": 330742509,
  "qa_confidence_mix": {
   "N": 633
  },
  "qa_markets_without_demand": 8,
  "qa_site_reconcile_ok": true,
  "qa_unassigned_plausible": 635,
- "qa_enrolled_reconcile_delta": 23328,
+ "qa_enrolled_reconcile_delta": 23409,
  "qa_repeated_coords_top5": [
   {
    "at": "34.2234,-84.1764",

@@ -72,8 +72,11 @@
     const enrolled = F ? F.sumEnrolled(list) : sumKnown(list.filter(s => (s.platform || '').toLowerCase() !== 'unleashed'), 'enrolled');
     const reservations = F ? F.sumReservations(list) : null;
     const capacity = sumKnown(list, 'capacity');
-    const monthly = sumKnown(list, 'est_monthly_rev');
-    const annual = sumKnown(list, 'est_annual_rev');
+    // Unleashed Est.$ is reservations × price × 12 (a kid in two classes counts twice).
+    // Hide it from every total — do not let it feed market / metro / brand-ranking revenue.
+    const notRes = list.filter(s => !F || !F.isReservationBrand(s.brand, s.platform));
+    const monthly = sumKnown(notRes, 'est_monthly_rev');
+    const annual = sumKnown(notRes, 'est_annual_rev');
     const brands = [...new Set(list.map(s => s.brand).filter(Boolean))];
     const live = list.filter(s => (s.n_classes || 0) > 0).length;
     return { sites, enrolled, reservations, capacity, monthly, annual, brands, live };
@@ -142,6 +145,19 @@
       banner.replaceWith(el);
     } else {
       banner.hidden = true;
+    }
+    const brandsHtml = F.staleBrandsHtml && F.staleBrandsHtml();
+    let drill = document.getElementById('staleBrandsDrill');
+    if (brandsHtml) {
+      if (!drill) {
+        drill = document.createElement('div');
+        drill.id = 'staleBrandsDrill';
+        const after = document.getElementById('freshnessBanner') || banner;
+        after.insertAdjacentElement('afterend', drill);
+      }
+      drill.innerHTML = brandsHtml;
+    } else if (drill) {
+      drill.remove();
     }
     const kResSub = document.getElementById('kReservationsSub');
     if (kResSub) {
@@ -373,7 +389,7 @@
       '<div class="card-stats">' +
       '<div class="row"><span class="k">' + metricK + '</span><span class="v">' + enrolledDisp + '</span></div>' +
       (isRes ? '<div class="metric-note">Seat reservations in one calendar week, not unique kids.</div>' : '') +
-      '<div class="row"><span class="k">Est. annual</span><span class="v rev">' + annualDisp + '</span></div>' +
+      (isRes ? '' : '<div class="row"><span class="k">Est. annual</span><span class="v rev">' + annualDisp + '</span></div>') +
       '</div>' +
       spark +
       '<div class="card-foot">' +

@@ -6,8 +6,8 @@
     "to": "2026-12-06"
   },
   "dataset_version": "v2",
-  "wave": "enrollment-refresh-2026-11-30",
-  "wave_label": "Enrollment refresh 2026-11-30 (weekly nationwide log, week 3)",
+  "wave": "unleashed-refresh-2026-11-30",
+  "wave_label": "Unleashed weekly class reservations refresh 2026-11-30",
   "sites_n": 8682,
   "products_n": 38384,
   "skus": 38384,
@@ -29,14 +29,14 @@
     "web_discovery": 561,
     "leadconnector": 5
   },
-  "note": "Nationwide enrollment pull 2026-11-30 folded (665 sites touched; 631 fresh). Coverage 1077/8682 = 12.4% known (null != 0; My Gym/SE/web/GHL unknown). No Est.$ invented; swim excluded. Running log: data/wave2/enrollment_log.csv + dashboard/data/enrollment_log.json.",
+  "note": "Unleashed follow-up pull 2026-11-30 (obs week 11-30\u219212-06): 1083/1083 sites refreshed, 0 failures. Metric is weekly class reservations (not unique kids). 0-class sites stored as null, never 0. Coverage 1081/8682 known (unleashed 379/1083, was 375 with 708 zero-placeholders). No Est.$ invented in unified files; no brand_id changes; swim excluded. freshness.json written for the stale-data alert. Enrollment log append skipped (append-only conflict with the morning 2026-11-30 unleashed row); new rows are in data/wave2/pulls/2026-11-30_unleashed/enrollment_log_rows.csv.",
   "coverage_enrolled_known_vs_total": {
     "definition": "known = enrolled non-null AND not a 0-enrolled/0-capacity placeholder; unknown (null) in denominator, never as 0",
-    "n_known": 1077,
+    "n_known": 1081,
     "n_total": 8682,
-    "pct_known": 12.4,
-    "n_unknown_null": 6854,
-    "n_zero_placeholder": 751,
+    "pct_known": 12.5,
+    "n_unknown_null": 7558,
+    "n_zero_placeholder": 43,
     "null_enroll_platforms": [
       "mygym",
       "sportsengine",
@@ -46,8 +46,8 @@
     "by_platform": {
       "unleashed": {
         "n_total": 1083,
-        "n_enrolled_known": 375,
-        "pct_known": 34.6
+        "n_enrolled_known": 379,
+        "pct_known": 35.0
       },
       "iclasspro": {
         "n_total": 173,
@@ -101,6 +101,6 @@
       }
     }
   },
-  "history_pre_pull": "data/wave2/history/2026-11-30_enrollment_refresh_pre_pull/",
+  "history_pre_pull": "data/wave2/history/2026-11-30_unleashed_refresh_pre_pull/",
   "enrollment_log": "data/wave2/enrollment_log.csv"
 }

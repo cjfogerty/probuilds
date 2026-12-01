@@ -1,0 +1,143 @@
+{
+ "data/wave2/history/2026-10-10_enrollment_refresh_pre_pull": {
+  "SNAPSHOT.md": {
+   "md5": "c2e8b2946006846348893856c1465bfa",
+   "bytes": 1013,
+   "mode": "0o444"
+  },
+  "products_enrollment_slim.json": {
+   "md5": "f47b2ed857a02862fee8e5ebc25c76e7",
+   "bytes": 12765040,
+   "mode": "0o444"
+  },
+  "sites_enrollment_slim.json": {
+   "md5": "f686f81fa7182b53ef44e4120edc1809",
+   "bytes": 4576995,
+   "mode": "0o444"
+  },
+  "sites_unified_v2.json.gz": {
+   "md5": "9f1eb3928a890e7805f78ed45b334b64",
+   "bytes": 759773,
+   "mode": "0o444"
+  },
+  "sites_unified_v2_enriched.json.gz": {
+   "md5": "be56645bda3b8cc30e4c6f2a1671fbf7",
+   "bytes": 638320,
+   "mode": "0o444"
+  },
+  "snapshot_meta.json": {
+   "md5": "8548190d961a10f4b4725701e04f929d",
+   "bytes": 2439,
+   "mode": "0o444"
+  },
+  "wave2__products_unified_v2.json.gz": {
+   "md5": "92f389f16fa56f262e7f85550789d6b5",
+   "bytes": 915831,
+   "mode": "0o444"
+  },
+  "wave2__sites_unified_v2.json.gz": {
+   "md5": "34cb7e18fcfdf874d101065f8946e373",
+   "bytes": 759780,
+   "mode": "0o444"
+  },
+  "wave2__sites_unified_v2_enriched.json.gz": {
+   "md5": "35c6c09c8b0f294464f250fa020b7ccd",
+   "bytes": 759789,
+   "mode": "0o444"
+  }
+ },
+ "data/wave2/history/2026-11-25_enrollment_refresh_pre_pull": {
+  "SNAPSHOT.md": {
+   "md5": "50245a026bed750172cb53bb1aab64ca",
+   "bytes": 795,
+   "mode": "0o444"
+  },
+  "products_enrollment_slim.json": {
+   "md5": "f47b2ed857a02862fee8e5ebc25c76e7",
+   "bytes": 12765040,
+   "mode": "0o444"
+  },
+  "sites_enrollment_slim.json": {
+   "md5": "1ce56aff93e9a8226762367e560ab34f",
+   "bytes": 4648584,
+   "mode": "0o444"
+  },
+  "sites_unified_v2.json.gz": {
+   "md5": "75bf374d06f4ae60cd9e96ec24f8cad2",
+   "bytes": 770977,
+   "mode": "0o444"
+  },
+  "sites_unified_v2_enriched.json.gz": {
+   "md5": "a7805648bc9a1696ff679ff92cf4c1e8",
+   "bytes": 650284,
+   "mode": "0o444"
+  },
+  "snapshot_meta.json": {
+   "md5": "caf8ff163b65bd56ee2ca8a9f1711175",
+   "bytes": 2953,
+   "mode": "0o444"
+  },
+  "wave2__products_unified_v2.json.gz": {
+   "md5": "c70d33fc56a53597e77b195a0fd282ef",
+   "bytes": 915831,
+   "mode": "0o444"
+  },
+  "wave2__sites_unified_v2.json.gz": {
+   "md5": "badc85513dc7cb3ec0152e809506dd0d",
+   "bytes": 770984,
+   "mode": "0o444"
+  },
+  "wave2__sites_unified_v2_enriched.json.gz": {
+   "md5": "444b47ff44013da8e75bb7dd63e98892",
+   "bytes": 770993,
+   "mode": "0o444"
+  }
+ },
+ "data/wave2/history/2026-11-30_enrollment_refresh_pre_pull": {
+  "SNAPSHOT.md": {
+   "md5": "5821a890d4d92d5a81bf2dd24a164d10",
+   "bytes": 795,
+   "mode": "0o444"
+  },
+  "products_enrollment_slim.json": {
+   "md5": "f47b2ed857a02862fee8e5ebc25c76e7",
+   "bytes": 12765040,
+   "mode": "0o444"
+  },
+  "sites_enrollment_slim.json": {
+   "md5": "18afe66b012ea7c51f72c5e7baa1c0ae",
+   "bytes": 4651425,
+   "mode": "0o444"
+  },
+  "sites_unified_v2.json.gz": {
+   "md5": "ea3d97990120ed466566342fe5c2bfd4",
+   "bytes": 771761,
+   "mode": "0o444"
+  },
+  "sites_unified_v2_enriched.json.gz": {
+   "md5": "1ad979a32ecfe0c9a16328924a677e6f",
+   "bytes": 651068,
+   "mode": "0o444"
+  },
+  "snapshot_meta.json": {
+   "md5": "4a2d7b44513b0ec67f237a34d7976d89",
+   "bytes": 2953,
+   "mode": "0o444"
+  },
+  "wave2__products_unified_v2.json.gz": {
+   "md5": "bee266c86f4120c848bbce7f683ce2f6",
+   "bytes": 915831,
+   "mode": "0o444"
+  },
+  "wave2__sites_unified_v2.json.gz": {
+   "md5": "5e1c2a9f335a563cd17b4da2422c34aa",
+   "bytes": 771768,
+   "mode": "0o444"
+  },
+  "wave2__sites_unified_v2_enriched.json.gz": {
+   "md5": "555258930ff2142c65159726f6a92bf8",
+   "bytes": 771777,
+   "mode": "0o444"
+  }
+ }
+}

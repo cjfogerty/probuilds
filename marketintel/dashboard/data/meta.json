@@ -112,7 +112,7 @@
       "capacity_implausible": 1
     },
     "enrolled_excluded": 1318,
-    "enrolled_excluded_pct": 0.0064,
+    "enrolled_excluded_pct": 0.0061,
     "capacity_excluded": 20009,
     "revenue_excluded": 10002120,
     "examples": [
@@ -198,21 +198,21 @@
     ]
   },
   "enrollment_model_by_category": {
+    "martial_arts": "not_published",
     "gymnastics": "not_published",
     "ninja": "not_published",
-    "stem": "not_published",
     "adventure": "not_published",
     "cheer_dance": "not_published",
-    "martial_arts": "not_published"
+    "stem": "not_published"
   },
   "national_median_hh_income": 78538,
   "national_median_price_by_category": {
+    "martial_arts": 139.0,
     "gymnastics": 121.0,
     "ninja": 119.0,
-    "stem": 49.99,
     "adventure": 7.49,
     "cheer_dance": 107.0,
-    "martial_arts": 139.0
+    "stem": 49.99
   },
   "caveat": "Share and penetration are measured against platform-visible supply only (Unleashed, iClassPro, Jackrabbit, Pike13, My Gym). Off-platform independents are not in the universe, so shares are upper bounds and penetration figures are lower bounds.",
   "demand_source": "ACS 2023 5-year (B01001, B19013, B11005) via Census table-based summary file",
@@ -223,11 +223,11 @@
   },
   "coverage_enrolled_known_vs_total": {
     "definition": "known = enrolled non-null AND not a 0-enrolled/0-capacity placeholder; unknown (null) in denominator, never as 0",
-    "n_known": 1077,
+    "n_known": 1081,
     "n_total": 8682,
-    "pct_known": 12.4,
-    "n_unknown_null": 6854,
-    "n_zero_placeholder": 751,
+    "pct_known": 12.5,
+    "n_unknown_null": 7558,
+    "n_zero_placeholder": 43,
     "null_enroll_platforms": [
       "mygym",
       "sportsengine",
@@ -237,8 +237,8 @@
     "by_platform": {
       "unleashed": {
         "n_total": 1083,
-        "n_enrolled_known": 375,
-        "pct_known": 34.6
+        "n_enrolled_known": 379,
+        "pct_known": 35.0
       },
       "iclasspro": {
         "n_total": 173,
@@ -298,9 +298,9 @@
       "from": "2026-11-30",
       "to": "2026-12-06"
     },
-    "history_pre_pull": "data/wave2/history/2026-11-30_enrollment_refresh_pre_pull/",
-    "n_sites_touched": 665,
-    "coverage": "1077/8682 = 12.4%",
+    "history_pre_pull": "data/wave2/history/2026-11-30_unleashed_refresh_pre_pull/",
+    "n_sites_touched": 1083,
+    "coverage": "1081/8682 = 12.5%",
     "log": "data/enrollment_log.json"
   }
 }

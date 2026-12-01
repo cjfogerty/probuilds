@@ -99,6 +99,29 @@
     if (+e === 0 && !s.capacity) return false;
     return true;
   }
+  /* Unleashed sites with no class/reservation data (the 69 Little Gym
+     sites, Urban Air placeholders, etc.) stay blank — never 0. */
+  function isKnownReservation(s) {
+    if (!s) return false;
+    if (!isReservationBrand(s.brand, s.platform)) return isKnownEnrolled(s);
+    var e = s.enrolled;
+    if (e == null || e === '' || isNaN(+e)) return false;
+    // n_classes===0 (or 0/0 placeholders) are unknown, never 0.
+    // A site with published classes and 0 reservations is a real zero.
+    var nClass = s.n_classes;
+    if (+e === 0 && (nClass == null || +nClass === 0) && !(+s.capacity > 0 && +nClass > 0)) {
+      if (nClass == null || +nClass === 0) return false;
+    }
+    if (+e === 0 && (nClass == null || +nClass === 0)) return false;
+    return true;
+  }
+  function formatSiteMetric(s) {
+    if (isReservationBrand(s && s.brand, s && s.platform)) {
+      return isKnownReservation(s) ? +s.enrolled : null;
+    }
+    if (s && s.enrolled != null && s.enrolled !== '' && !isNaN(+s.enrolled)) return +s.enrolled;
+    return null;
+  }
   function siteWeekEnd(s) {
     if (!s) return null;
     return s.observation_week_end || s.obs_week_end || s.week_end || null;
@@ -207,10 +230,29 @@
         pts.map(function (p, i) { return xAt(i).toFixed(1) + ',' + yAt(+p.v).toFixed(1); }).join(' ') +
         '"/>';
     }
-    var cap = pts.length >= 2
-      ? '<span class="mi-spark-cap"><strong>Trend</strong> · ' + pts.length + ' weeks</span>'
-      : '<span class="mi-spark-cap"><strong>First data point</strong> · ' + esc(pts[0].t || '') + '</span>';
-    var aria = pts.length >= 2 ? 'Enrollment trend, ' + pts.length + ' weeks' : 'First data point';
+    var cap, aria;
+    if (pts.length >= 2) {
+      var gapDays = 0;
+      for (var gi = 1; gi < pts.length; gi++) {
+        var g = daysBetween(pts[gi - 1].t, pts[gi].t);
+        if (g && g > gapDays) gapDays = g;
+      }
+      var irregular = gapDays > 10;
+      cap = '<span class="mi-spark-cap"><strong>Trend</strong> · ' + pts.length + ' points';
+      if (irregular) {
+        cap += ' · ' + esc(pts[0].t || '') + ' to ' + esc(pts[pts.length - 1].t || '') +
+          ' (not a weekly series — ' + gapDays + ' days between observations)';
+      } else {
+        cap += ' · ' + pts.length + ' weeks';
+      }
+      cap += '</span>';
+      aria = irregular
+        ? 'Trend, ' + pts.length + ' points, not a weekly series'
+        : 'Enrollment trend, ' + pts.length + ' weeks';
+    } else {
+      cap = '<span class="mi-spark-cap"><strong>First data point</strong> · ' + esc(pts[0].t || '') + '</span>';
+      aria = 'First data point';
+    }
     return '<div class="mi-spark">' +
       '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(aria) + '">' +
       line + circles + '</svg>' + cap + '</div>';
@@ -247,7 +289,7 @@
 
   function looksLikeFreshness(doc) {
     if (!doc || typeof doc !== 'object' || Array.isArray(doc)) return false;
-    if (doc.platforms || doc.brands || doc.stale_platforms || doc.stale_brands ||
+    if (doc.platforms || doc.brands || doc.stale_alert || doc.stale_platforms || doc.stale_brands ||
         doc.not_refreshed_platforms || doc.items || doc.freshness) return true;
     if (doc.schema && /fresh/i.test(String(doc.schema))) return true;
     // dict keyed by platform names with last_refreshed / status / stale
@@ -272,10 +314,15 @@
     }
     if (typeof raw !== 'object') return null;
     var name = raw.platform || raw.brand || raw.name || raw.id || nameHint || null;
+    var lr = raw.last_refreshed_observation_week || raw.observation_week || raw.obs_week || null;
     var weekEnd = raw.obs_week_end || raw.observation_week_end || raw.week_end ||
+      (lr && (lr.week_end || lr.end)) ||
       raw.last_refreshed || raw.last_refresh || raw.as_of || raw.refreshed_through || raw.date || null;
+    if (weekEnd && typeof weekEnd === 'object') weekEnd = weekEnd.week_end || weekEnd.end || weekEnd.date || null;
     if (weekEnd) weekEnd = String(weekEnd).slice(0, 10);
-    var weekStart = raw.obs_week_start || raw.observation_week_start || raw.week_start || null;
+    var weekStart = raw.obs_week_start || raw.observation_week_start || raw.week_start ||
+      (lr && (lr.week_start || lr.start)) || null;
+    if (weekStart && typeof weekStart === 'object') weekStart = weekStart.week_start || weekStart.start || null;
     var staleFlag = raw.stale;
     if (staleFlag == null && raw.status != null) {
       var st = String(raw.status).toLowerCase();
@@ -345,12 +392,26 @@
         if (v && typeof v === 'object' && !Array.isArray(v)) addPlat(coerceEntry(v, k));
       });
     }
-    if (!Object.keys(platforms).length && !Object.keys(brands).length) return null;
+    var staleAlert = root.stale_alert || doc.stale_alert || null;
+    if (staleAlert && Array.isArray(staleAlert.brands)) {
+      staleAlert.brands.forEach(function (x) {
+        var e = coerceEntry(x);
+        if (e) { e.staleFlag = x.stale != null ? !!x.stale : true; addBrand(e); }
+      });
+    }
+    if (staleAlert && Array.isArray(staleAlert.platforms)) {
+      staleAlert.platforms.forEach(function (x) {
+        var e = coerceEntry(x);
+        if (e) { e.staleFlag = x.stale != null ? !!x.stale : true; addPlat(e); }
+      });
+    }
+    if (!Object.keys(platforms).length && !Object.keys(brands).length && !staleAlert) return null;
     return {
       platforms: platforms,
       brands: brands,
+      staleAlert: staleAlert,
       asOf: root.as_of || root.generated || root.date || doc.as_of || null,
-      windowDays: root.window_days || root.window || 7
+      windowDays: root.window_days || root.stale_after_days || root.window || 7
     };
   }
 
@@ -487,25 +548,32 @@
     }
 
     if (state.notRefreshedLog[k]) {
-      // Log says not refreshed; use a conservative stale status.
-      // Unleashed known rows carry a pre-10-10 (actually Sep 7–13) stamp.
+      // Log says not refreshed. Do not invent a week date — use observation
+      // weeks already derived from site stamps (enrollment_trends.json).
+      // enrollment_log obs_week_* for these rows is the pull week, not the data week.
       var hint = state.notRefreshedLog[k];
-      var we = null;
-      if (/sep/i.test(hint) || /09-13/.test(hint) || /pre-2026-10-10/.test(hint) || /pre-10-10/.test(hint)) {
-        we = '2026-09-13';
+      var pts = seriesFor('platform', k);
+      var we = pts.length ? pts[pts.length - 1].t : null;
+      var ws = null;
+      if (pts.length && state.trends && state.trends.platforms && state.trends.platforms[k]) {
+        var rec = state.trends.platforms[k].points || [];
+        var last = rec.length ? rec[rec.length - 1] : null;
+        if (last) { we = last.week_end || we; ws = last.week_start || null; }
       }
-      var st2 = statusFromWeek(we, we ? '2026-09-07' : null, state.today);
-      if (!we) {
+      var st2;
+      if (we) {
+        st2 = statusFromWeek(we, ws, state.today);
+      } else {
         st2 = {
           state: 'stale-red',
           fresh: false,
-          label: String(hint),
+          label: hint ? String(hint) : 'Not refreshed',
           short: 'Not refreshed',
           daysOld: null,
           weekEnd: null
         };
       }
-      st2.source = 'enrollment_log';
+      st2.source = we ? 'enrollment_trends' : 'enrollment_log';
       return st2;
     }
     if (state.refreshedLog[k]) {
@@ -588,6 +656,48 @@
     return names;
   }
 
+
+  function staleBrandsList() {
+    var alert = state.parsedFile && state.parsedFile.staleAlert;
+    var list = [];
+    if (alert && Array.isArray(alert.brands) && alert.brands.length) {
+      list = alert.brands.slice();
+    } else if (state.parsedFile && state.parsedFile.brands) {
+      Object.keys(state.parsedFile.brands).forEach(function (k) {
+        var e = state.parsedFile.brands[k];
+        if (e && e.staleFlag) list.push(e.raw || e);
+      });
+    }
+    return list;
+  }
+
+  function staleBrandsHtml() {
+    var brands = staleBrandsList();
+    if (!brands.length) return '';
+    var byPlat = {};
+    brands.forEach(function (b) {
+      var p = (b.platform || 'other');
+      (byPlat[p] = byPlat[p] || []).push(b);
+    });
+    var platOrder = Object.keys(byPlat).sort(function (a, b) { return byPlat[b].length - byPlat[a].length; });
+    var groups = platOrder.map(function (p) {
+      var rows = byPlat[p].map(function (b) {
+        var week = (b.last_refreshed_observation_week && b.last_refreshed_observation_week.week_end) ||
+          b.week_end || b.weekEnd || '';
+        var age = b.age_days != null ? b.age_days + 'd' : '';
+        return '<li><span class="stale-brand-name">' + esc(b.brand || b.name || '') + '</span>' +
+          (week ? ' <span class="dim">week ending ' + esc(String(week).slice(0, 10)) + '</span>' : '') +
+          (age ? ' <span class="dim">' + esc(String(age)) + '</span>' : '') + '</li>';
+      }).join('');
+      return '<div class="stale-brand-group"><h4>' + esc(p) + ' · ' + byPlat[p].length + '</h4><ul>' + rows + '</ul></div>';
+    }).join('');
+    var n = brands.length;
+    return '<details class="stale-brands-drill">' +
+      '<summary>' + n + ' brand' + (n === 1 ? '' : 's') + ' kept older stamps</summary>' +
+      '<p class="sub">These brands still carry an observation week older than 7 days. Their platforms were refreshed; leftover sites kept the prior value and stamp. They are not listed in the platform refresh banner.</p>' +
+      groups + '</details>';
+  }
+
   function bannerHtml(need, platLabel) {
     if (!need || !need.length) return '';
     platLabel = platLabel || {};
@@ -608,9 +718,12 @@
     var wantRes = !!opts.reservations;
     var sum = 0, known = 0;
     (list || []).forEach(function (s) {
-      if (!isKnownEnrolled(s)) return;
       var isRes = isReservationPlatform(s.platform) || isReservationBrand(s.brand, s.platform);
-      if (wantRes ? !isRes : isRes) return;
+      if (wantRes) {
+        if (!isRes || !isKnownReservation(s)) return;
+      } else {
+        if (isRes || !isKnownEnrolled(s)) return;
+      }
       sum += +s.enrolled;
       known++;
     });
@@ -634,15 +747,29 @@
       if (state.trends[names[i]]) { bucket = state.trends[names[i]]; break; }
     }
     if (!bucket) return [];
-    var row = bucket[key] || bucket[String(key)] || bucket[String(key).toLowerCase()];
-    if (!row && (kind === "brand" || kind === "brands")) {
+    var candidates = [];
+    function addCand(rec) { if (rec && candidates.indexOf(rec) < 0) candidates.push(rec); }
+    addCand(bucket[key]);
+    addCand(bucket[String(key)]);
+    addCand(bucket[String(key).toLowerCase()]);
+    if (kind === "brand" || kind === "brands") {
       var lk = String(key).toLowerCase();
       var ks = Object.keys(bucket);
       for (var j = 0; j < ks.length; j++) {
         var rec = bucket[ks[j]];
-        if (rec && rec.brand && String(rec.brand).toLowerCase() === lk) { row = rec; break; }
+        if (!rec) continue;
+        if (String(ks[j]) === String(key) || String(ks[j]).toLowerCase() === lk) addCand(rec);
+        if (rec.brand && String(rec.brand).toLowerCase() === lk) addCand(rec);
+        if (rec.id != null && String(rec.id) === String(key)) addCand(rec);
+        if (rec.brand_id != null && String(rec.brand_id) === String(key)) addCand(rec);
       }
+      // Prefer the id-keyed history (usually the longest series) over a name stub.
+      candidates.sort(function (a, b) {
+        var na = ((a.points || a).length) || 0, nb = ((b.points || b).length) || 0;
+        return nb - na;
+      });
     }
+    var row = candidates[0];
     if (!row) return [];
     var pts = row.points || row;
     if (!Array.isArray(pts)) return [];
@@ -707,6 +834,8 @@
     metricLabel: metricLabel,
     metricNote: metricNote,
     isKnownEnrolled: isKnownEnrolled,
+    isKnownReservation: isKnownReservation,
+    formatSiteMetric: formatSiteMetric,
     siteWeekEnd: siteWeekEnd,
     siteWeekStart: siteWeekStart,
     statusFromWeek: statusFromWeek,
@@ -716,6 +845,8 @@
     platformsNeedingRefresh: platformsNeedingRefresh,
     chipHtml: chipHtml,
     bannerHtml: bannerHtml,
+    staleBrandsHtml: staleBrandsHtml,
+    staleBrandsList: staleBrandsList,
     sparklineHtml: sparklineHtml,
     sumEnrolled: function (list) { return sumMetric(list, { reservations: false }); },
     sumReservations: function (list) { return sumMetric(list, { reservations: true }); },

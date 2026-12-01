@@ -1,0 +1,13 @@
+date,platform,n_known,n_total,pct_known,n_known_fresh,enrolled_total_known,enrolled_total_fresh,stamp_note
+2026-11-30,sportsengine,0,6096,0.0,0,0,0,"unknown by design (no public seat counts) — null, never 0"
+2026-11-30,unleashed,379,1083,35.0,379,113526,113526,"weekly class reservations (sum of reservationCount over one calendar week, not unique kids); 0-class sites stored as null, never 0"
+2026-11-30,web_discovery,0,561,0.0,0,0,0,"unknown by design (no public seat counts) — null, never 0"
+2026-11-30,activenet,318,327,97.2,0,18946,0,
+2026-11-30,mygym,0,174,0.0,0,0,0,"unknown by design (no public seat counts) — null, never 0"
+2026-11-30,iclasspro,173,173,100.0,0,78569,0,
+2026-11-30,jackrabbit,100,100,100.0,0,20477,0,
+2026-11-30,daxko,68,81,84.0,0,1696,0,
+2026-11-30,teamunify,38,65,58.5,0,7033,0,
+2026-11-30,pike13,5,17,29.4,0,286,0,
+2026-11-30,leadconnector,0,5,0.0,0,0,0,"unknown by design (no public seat counts) — null, never 0"
+2026-11-30,ALL,1081,8682,12.5,379,240533,113526,Unleashed-only follow-up pull on 2026-11-30; other platforms unchanged since morning refresh
