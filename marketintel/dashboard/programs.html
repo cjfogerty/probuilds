@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="assets/tokens.css" />
 <link rel="stylesheet" href="assets/hub.css" />
 <link rel="stylesheet" href="assets/programs.css" />
+<link rel="stylesheet" href="assets/freshness.css" />
 </head>
 <body class="programs-page">
   <div class="container programs-wrap">
@@ -25,6 +26,8 @@
         <span class="chip" id="sessionChip" title="Session date coverage">Session: —</span>
       </div>
     </header>
+
+    <div id="freshnessBanner" hidden></div>
 
     <div class="toolbar programs-toolbar">
       <a class="btn btn-ghost" href="index.html">← Hub</a>
@@ -113,7 +116,7 @@
     <section class="kpis" id="kpiStrip" aria-label="KPIs for filtered sites">
       <div class="kpi"><div class="label">Sites</div><div class="value" id="kSites">—</div><div class="sub" id="kSitesSub"></div></div>
       <div class="kpi"><div class="label">Metros</div><div class="value" id="kMetros">—</div><div class="sub">unique</div></div>
-      <div class="kpi"><div class="label">Total enrolled</div><div class="value" id="kEnrolled">—</div><div class="sub" id="kEnrollSub"></div></div>
+      <div class="kpi"><div class="label" id="kEnrolledLabel">Total enrolled</div><div class="value" id="kEnrolled">—</div><div class="sub" id="kEnrollSub"></div></div>
       <div class="kpi"><div class="label">Avg enrolled / site</div><div class="value" id="kAvgEnroll">—</div><div class="sub">among enroll &gt; 0</div></div>
       <div class="kpi"><div class="label">Enroll coverage</div><div class="value" id="kEnrollCov">—</div><div class="sub" id="kEnrollCovSub">known / all sites (same as Hub)</div></div>
       <div class="kpi"><div class="label">Price coverage</div><div class="value" id="kPriceCov">—</div><div class="sub">price_low present</div></div>
@@ -222,7 +225,7 @@
             <th scope="col"><button type="button" class="sort-btn" data-sort="metro" aria-sort="none">Metro</button></th>
             <th scope="col"><button type="button" class="sort-btn" data-sort="state" aria-sort="none">ST</button></th>
             <th scope="col"><button type="button" class="sort-btn" data-sort="platform" aria-sort="none">Platform</button></th>
-            <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="enrolled" aria-sort="none">Enrolled</button></th>
+            <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="enrolled" aria-sort="none">Enrolled / reservations</button></th>
             <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="capacity" aria-sort="none">Capacity</button></th>
             <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="fillPct" aria-sort="none">Fill%</button></th>
             <th scope="col" class="num"><button type="button" class="sort-btn" data-sort="price" aria-sort="none">Price</button></th>
@@ -263,6 +266,7 @@
   </div>
   <script src="data/sites.js"></script>
   <script src="assets/viz.js"></script>
+  <script src="assets/freshness.js"></script>
   <script src="assets/programs.js"></script>
 </body>
 </html>

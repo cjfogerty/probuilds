@@ -289,7 +289,7 @@
   function emptyMarketsHtml() {
     const conf = document.getElementById('mConf').value;
     const q = document.getElementById('mSearch').value.trim();
-    const qualityBlocked = (conf === 'A' || conf === 'B') && countIfShowAll() > 0;
+    const qualityBlocked = (conf === 'A' || conf === 'B' || conf === 'C') && countIfShowAll() > 0;
     if (qualityBlocked && !q) {
       return '<tr><td colspan="' + M_COLS.length + '"><div class="empty empty-filter">' +
         '<p>The default quality filter (confidence A/B) has no markets that qualify yet.</p>' +

@@ -1,6 +1,9 @@
 (function () {
   'use strict';
   async function boot() {
+  const F = window.MIFreshness;
+  if (F) await F.init();
+
   const DATA = window.MARKETINTEL_OVERRIDE || window.MARKETINTEL;
   if (!DATA || !DATA.snapshots || !DATA.snapshots.length) {
     document.body.innerHTML = '<p style="padding:40px;font-family:sans-serif;color:#c53030">Missing data/sites.js — rebuild with scripts/build_dashboard_data.py</p>';
@@ -65,13 +68,15 @@
   function kpiOf(list) {
     const sites = list.length;
     // null enroll/Est.$ stay unknown — never coerce to 0 (My Gym / SE / web / GHL)
-    const enrolled = sumKnown(list, 'enrolled');
+    // Unleashed weekly class reservations are kept out of enrolled totals.
+    const enrolled = F ? F.sumEnrolled(list) : sumKnown(list.filter(s => (s.platform || '').toLowerCase() !== 'unleashed'), 'enrolled');
+    const reservations = F ? F.sumReservations(list) : null;
     const capacity = sumKnown(list, 'capacity');
     const monthly = sumKnown(list, 'est_monthly_rev');
     const annual = sumKnown(list, 'est_annual_rev');
     const brands = [...new Set(list.map(s => s.brand).filter(Boolean))];
     const live = list.filter(s => (s.n_classes || 0) > 0).length;
-    return { sites, enrolled, capacity, monthly, annual, brands, live };
+    return { sites, enrolled, reservations, capacity, monthly, annual, brands, live };
   }
 
   function mapHref(params) {
@@ -104,14 +109,47 @@
   document.getElementById('kSites').textContent = fmtNum(nat.sites);
   document.getElementById('kSitesSub').textContent = nat.live + ' with live classes';
   document.getElementById('kEnrolled').textContent = fmtNum(nat.enrolled);
+  const enSub = document.getElementById('kEnrolledSub');
+  if (enSub) enSub.textContent = 'excludes weekly class reservations';
+  const kRes = document.getElementById('kReservations');
+  if (kRes) kRes.textContent = fmtNum(nat.reservations);
   document.getElementById('kCapacity').textContent = fmtNum(nat.capacity);
   document.getElementById('kMonthly').textContent = fmtMoney(nat.monthly);
   document.getElementById('kAnnual').textContent = fmtMoney(nat.annual);
   document.getElementById('kBrands').textContent = String(meta.n_brands || brandsMeta.length);
 
-  const platLabel = { unleashed: 'Unleashed', iclasspro: 'iClassPro', jackrabbit: 'Jackrabbit', pike13: 'Pike13',
+  const platLabel = (F && F.platLabel) || { unleashed: 'Unleashed', iclasspro: 'iClassPro', jackrabbit: 'Jackrabbit', pike13: 'Pike13',
     teamunify: 'TeamUnify', daxko: 'Daxko', activenet: 'ActiveNet', sportsengine: 'SportsEngine',
     mygym: 'My Gym', web_discovery: 'Web', leadconnector: 'LeadConnector' };
+
+  // Stale-data banner
+  (function renderFreshBanner() {
+    const banner = document.getElementById('freshnessBanner');
+    if (!banner || !F) return;
+    const byPlat = {};
+    visible.forEach(s => {
+      const p = (s.platform || '').toLowerCase();
+      if (!p) return;
+      (byPlat[p] = byPlat[p] || []).push(s);
+    });
+    const need = F.platformsNeedingRefresh(byPlat);
+    const html = F.bannerHtml(need, platLabel);
+    if (html) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = html;
+      const el = wrap.firstElementChild;
+      el.id = 'freshnessBanner';
+      banner.replaceWith(el);
+    } else {
+      banner.hidden = true;
+    }
+    const kResSub = document.getElementById('kReservationsSub');
+    if (kResSub) {
+      const unlSites = byPlat.unleashed || [];
+      const st = F.statusForPlatform('unleashed', unlSites);
+      kResSub.innerHTML = 'Unleashed · not unique kids' + (st && !st.fresh ? ' · ' + F.chipHtml(st, { compact: true }) : '');
+    }
+  })();
 
   // —— Enrollment trend (running log: data/enrollment_log.json) ——
   async function renderEnrollTrend() {
@@ -160,30 +198,46 @@
     const byDesign = new Set(log.unknown_by_design || []);
     const platRows = plat.map(r => {
       const prev = rows.find(q => q.platform === r.platform && q.date === (series.length > 1 ? series[series.length - 2].d : null));
+      const isRes = F && F.isReservationPlatform(r.platform);
       let note = '';
       if (byDesign.has(r.platform)) note = 'unknown by design (no public seat counts) — not 0';
+      else if (isRes) note = 'weekly class reservations (not unique kids) — excluded from enrolled totals and the fresh line';
       else if (log.not_refreshed && log.not_refreshed[r.platform]) note = log.not_refreshed[r.platform] + ' — excluded from the fresh line';
       const dlt = (prev && prev.enrolled_total_fresh != null && r.enrolled_total_fresh != null)
         ? (r.enrolled_total_fresh - prev.enrolled_total_fresh) : null;
-      return '<tr><td>' + esc(platLabel[r.platform] || r.platform) + '</td>' +
+      const platSites = visible.filter(s => (s.platform || '').toLowerCase() === r.platform);
+      const st = F ? F.statusForPlatform(r.platform, platSites) : null;
+      const chip = (F && st) ? F.chipHtml(st, { compact: false }) : '';
+      const metricVal = isRes
+        ? '<span class="metric-note" style="display:inline">reservations </span>' + fmtNum(r.enrolled_total)
+        : fmtNum(r.enrolled_total);
+      return '<tr><td>' + esc(platLabel[r.platform] || r.platform) + ' ' + chip + '</td>' +
         '<td style="text-align:right">' + fmtNum(r.sites_known) + ' / ' + fmtNum(r.sites_total) + '</td>' +
         '<td style="text-align:right">' + pct(r.coverage_pct) + '</td>' +
-        '<td style="text-align:right">' + fmtNum(r.enrolled_total) + '</td>' +
+        '<td style="text-align:right">' + metricVal + '</td>' +
         '<td style="text-align:right">' + fmtNum(r.enrolled_total_fresh) + '</td>' +
         '<td style="text-align:right">' + (dlt == null ? '—' : (dlt > 0 ? '+' : '') + fmt.format(dlt)) + '</td>' +
         '<td style="color:#718096">' + esc(note) + '</td></tr>';
     }).join('');
     const th = 'text-align:right;padding:4px 8px;border-bottom:1px solid #cbd5e0;font-weight:600;';
+    const freshPtCount = pts.filter(Boolean).length;
+    const firstPtNote = freshPtCount === 1 ? '<div class="mi-spark-cap" style="margin-top:4px"><strong>First data point</strong> — a trend line appears once a second dated pull lands.</div>' : '';
+    const unlSeries = F ? F.seriesFor('platform', 'unleashed') : [];
+    const unlSpark = (F && unlSeries.length)
+      ? '<div style="margin-top:12px"><div style="font-weight:600;margin-bottom:4px">Weekly class reservations (Unleashed)</div>' +
+        F.sparklineHtml(unlSeries, { width: 200, height: 40, fmt: fmtNum }) +
+        '<div class="metric-note">Seat reservations in one calendar week, not unique kids. Kept out of enrolled totals.</div></div>'
+      : '';
     host.innerHTML =
       '<h3 class="section">Enrollment trend<span class="section-count">running log · ' + series.length + ' pull' + (series.length === 1 ? '' : 's') + ' · fills weekly</span></h3>' +
       '<div class="card" style="padding:16px;' + S + '">' +
       '<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">' +
-        '<div style="flex:1 1 360px"><div style="font-weight:600;margin-bottom:4px">Fresh enrolled total (sites re-read in that pull)</div>' + svg + '</div>' +
+        '<div style="flex:1 1 360px"><div style="font-weight:600;margin-bottom:4px">Fresh enrolled total (sites re-read in that pull)</div>' + svg + firstPtNote + unlSpark + '</div>' +
         '<div style="flex:1 1 360px"><div style="font-weight:600;margin-bottom:4px">Coverage: sites with known enrollment / all sites</div>' +
         '<table style="border-collapse:collapse;width:100%"><thead><tr><th style="' + th + 'text-align:left">Pull</th><th style="' + th + '">Known / total</th><th style="' + th + '">Fresh sites</th><th style="' + th + '">Enrolled (all known)</th><th style="' + th + '">Enrolled (fresh)</th></tr></thead><tbody>' + covRows + '</tbody></table>' +
-        '<div style="color:#718096;margin-top:6px">Unknown sites stay in the denominator and are never counted as 0. “All known” includes rows carried from an earlier pull (e.g. Unleashed 102,060, not refreshed since before Oct 10) — it is not charted.</div></div>' +
+        '<div style="color:#718096;margin-top:6px">Unknown sites stay in the denominator and are never counted as 0. “Enrolled (all known)” in the log still includes Unleashed weekly class reservations when they were carried forward — they are not unique kids, are excluded from the Total enrolled KPI, and are not charted on the fresh line. A stale-data chip flags anything not refreshed this week or last completed week.</div></div>' +
       '</div>' +
-      '<details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">By platform · ' + esc(lastDate) + '</summary>' +
+      '<details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">By platform · ' + esc(lastDate) + '</summary>' +
       '<table style="border-collapse:collapse;width:100%;margin-top:6px"><thead><tr><th style="' + th + 'text-align:left">Platform</th><th style="' + th + '">Known / total</th><th style="' + th + '">%</th><th style="' + th + '">Enrolled</th><th style="' + th + '">Fresh</th><th style="' + th + '">Δ fresh vs prior</th><th style="' + th + 'text-align:left">Note</th></tr></thead><tbody>' + platRows + '</tbody></table></details>' +
       ((log.notes && log.notes[lastDate]) ? '<div style="color:#718096;margin-top:8px">' + esc(log.notes[lastDate]) + '</div>' : '') +
       '</div>';
@@ -211,6 +265,7 @@
       '<div class="card-meta"><span class="pill radius">Featured ring</span><span class="pill live">' + k.sites + ' sites</span></div>' +
       '<div class="card-stats">' +
       '<div class="row"><span class="k">Enrolled</span><span class="v">' + fmtNum(k.enrolled) + '</span></div>' +
+      (k.reservations != null ? '<div class="row"><span class="k">Weekly class reservations</span><span class="v">' + fmtNum(k.reservations) + '</span></div>' : '') +
       '<div class="row"><span class="k">Est. annual tuition</span><span class="v rev">' + fmtMoney(k.annual) + '</span></div>' +
       '<div class="row"><span class="k">Est. monthly</span><span class="v rev">' + fmtMoney(k.monthly) + '</span></div>' +
       '</div>' +
@@ -260,8 +315,10 @@
         (r.k.live ? '<span class="pill live">' + r.k.live + ' live</span>' : '') + '</div>' +
         '<div class="card-stats">' +
         '<div class="row"><span class="k">Enrolled</span><span class="v">' + fmtNum(r.k.enrolled) + '</span></div>' +
+        (r.k.reservations != null ? '<div class="row"><span class="k">Weekly class reservations</span><span class="v">' + fmtNum(r.k.reservations) + '</span></div>' : '') +
         '<div class="row"><span class="k">Est. annual</span><span class="v rev">' + fmtMoney(r.k.annual) + '</span></div>' +
         '</div>' +
+        (F ? F.sparklineHtml(F.seriesFor('metro', r.metro), { fmt: fmtNum }) : '') +
         '<div class="brand-dots">' + dots + '</div>' +
         '<div class="card-foot"><span>' + r.k.brands.length + ' brands</span><span class="go">Map →</span></div>' +
         '</a>';
@@ -294,23 +351,31 @@
     const k = kpiOf(list);
     const sitesN = (b.sites != null ? b.sites : k.sites);
     // Brand-grain null enroll/Est.$ must show — (not 0 from site-sum || 0)
-    const enrolledDisp = ('enrolled' in b) ? fmtNum(b.enrolled) : fmtNum(k.enrolled);
+    const isRes = F && F.isReservationBrand(b.name, b.platform);
+    // Brand-grain null stays — ; Unleashed uses reservations but the same numeric field.
+    const enrolledDisp = ('enrolled' in b) ? fmtNum(b.enrolled) : fmtNum(isRes ? k.reservations : k.enrolled);
     const annualDisp = ('est_annual_rev' in b)
       ? (b.revenue === false ? 'n/a' : fmtMoney(b.est_annual_rev))
       : (b.revenue === false ? 'n/a' : fmtMoney(k.annual));
     const revNote = b.revenue === false
       ? 'Pass pricing excluded from tuition $'
-      : (b.note || 'Tuition estimate when priced');
+      : (isRes ? 'Weekly class reservations, not unique kids' : (b.note || 'Tuition estimate when priced'));
     const factsHref = 'programs.html#brand=' + encodeURIComponent(b.name);
     const dup = nameCount.get(b.name) > 1 && b.platform
       ? '<span class="pill" title="Same name appears on more than one platform feed">' + esc(platLabel[b.platform] || b.platform) + '</span>' : '';
+    const st = F ? F.statusForBrand(b.name, b.platform, list) : null;
+    const chip = (F && st && (st.state === 'stale-red' || st.state === 'stale-amber' || st.state === 'partial' || (isRes && st.state !== 'unknown'))) ? F.chipHtml(st, { compact: true }) : '';
+    const spark = F ? F.sparklineHtml(F.seriesFor('brand', b.id != null ? b.id : b.name), { fmt: fmtNum }) : '';
+    const metricK = isRes ? 'Weekly class reservations' : 'Enrolled';
     return '<div class="card brand-card" style="--brand-c:' + b.color + '">' +
       '<h2><a href="' + factsHref + '" style="color:inherit;text-decoration:none">' + esc(b.name) + '</a></h2>' +
-      '<div class="card-meta"><span class="pill" style="background:' + b.color + '22;color:#1a202c">' + sitesN + ' sites</span>' + dup + '</div>' +
+      '<div class="card-meta"><span class="pill" style="background:' + b.color + '22;color:#1a202c">' + sitesN + ' sites</span>' + dup + chip + '</div>' +
       '<div class="card-stats">' +
-      '<div class="row"><span class="k">Enrolled</span><span class="v">' + enrolledDisp + '</span></div>' +
+      '<div class="row"><span class="k">' + metricK + '</span><span class="v">' + enrolledDisp + '</span></div>' +
+      (isRes ? '<div class="metric-note">Seat reservations in one calendar week, not unique kids.</div>' : '') +
       '<div class="row"><span class="k">Est. annual</span><span class="v rev">' + annualDisp + '</span></div>' +
       '</div>' +
+      spark +
       '<div class="card-foot">' +
         '<span>' + esc(revNote) + '</span>' +
         '<span style="display:flex;gap:10px">' +

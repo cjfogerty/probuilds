@@ -47,6 +47,21 @@
     );
   }
 
+  const F = window.MIFreshness;
+
+  function enrollCell(s) {
+    const isRes = F && F.isReservationBrand(s.brand, s.platform);
+    const st = F ? F.statusForSite(s) : null;
+    const chip = (F && st && (st.state === 'stale-red' || st.state === 'stale-amber' || st.state === 'partial'))
+      ? ' ' + F.chipHtml(st, { compact: true })
+      : '';
+    const val = fmtNum(s.enrolled);
+    if (isRes) {
+      return val + chip + '<div class="metric-note">Weekly class reservations</div>';
+    }
+    return val + chip;
+  }
+
   function isVisible(s) {
     if (s.likely_closed) return false;
     if (s.is_junk) return false;
@@ -462,6 +477,7 @@
     const sites = list.length;
     const metros = new Set(list.map((s) => (s.metro || '').trim()).filter(Boolean));
     let enrolledSum = 0;
+    let reservationSum = null;
     let enrollPositiveSum = 0;
     let enrollSites = 0;
     let enrollZeroSites = 0;
@@ -498,7 +514,9 @@
       else nonRollableSites++;
 
       if (s.enrolled != null && !isNaN(+s.enrolled)) {
-        enrolledSum += +s.enrolled;
+        const isRes = F && F.isReservationPlatform(s.platform);
+        if (!isRes) enrolledSum += +s.enrolled;
+        else reservationSum = (reservationSum || 0) + ((F && F.isKnownEnrolled(s)) ? +s.enrolled : 0);
         if (+s.enrolled > 0) {
           enrollSites++;
           enrollPositiveSum += +s.enrolled;
@@ -557,6 +575,7 @@
       sites,
       metros: metros.size,
       enrolled: enrolledSum,
+      reservations: reservationSum,
       enrollSites,
       enrollCov: sites ? enrollSites / sites : null,
       priceSites,
@@ -603,15 +622,28 @@
     const rows = [];
     map.forEach((sites, name) => {
       let enrolled = 0;
+      let reservations = 0;
+      let hasRes = false;
       sites.forEach((s) => {
-        if (s.enrolled != null && !isNaN(+s.enrolled)) enrolled += +s.enrolled;
+        if (s.enrolled == null || isNaN(+s.enrolled)) return;
+        const isRes = F && F.isReservationPlatform(s.platform);
+        if (isRes) {
+          if (F.isKnownEnrolled(s)) { reservations += +s.enrolled; hasRes = true; }
+        } else {
+          enrolled += +s.enrolled;
+        }
       });
+      const plat = sites[0] && sites[0].platform;
+      const allRes = hasRes && enrolled === 0;
       rows.push({
         key: name,
         name,
         sites: sites.length,
-        enrolled,
+        enrolled: allRes ? reservations : enrolled,
+        reservations: hasRes ? reservations : null,
+        isReservations: allRes,
         brands: [...new Set(sites.map(brandNameOf))],
+        platform: plat,
       });
     });
     return rows;
@@ -1152,8 +1184,14 @@
       (agg.uaSites ? agg.uaSites + ' UA pass sites · ' : '') +
       (state.hideClosed ? 'open / non-junk' : 'incl. closed/junk');
     document.getElementById('kMetros').textContent = fmtNum(agg.metros);
-    document.getElementById('kEnrolled').textContent = fmtNum(agg.enrolled);
+    const kEnLab = document.getElementById('kEnrolledLabel');
+    const allRes = !!(agg.reservations != null && (agg.enrolled == null || agg.enrolled === 0));
+    if (kEnLab) kEnLab.textContent = allRes ? 'Weekly class reservations' : 'Total enrolled';
+    document.getElementById('kEnrolled').textContent = fmtNum(allRes ? agg.reservations : agg.enrolled);
     document.getElementById('kEnrollSub').textContent =
+      (allRes
+        ? 'Unleashed · not unique kids · '
+        : ((agg.reservations != null) ? 'excl. ' + fmtNum(agg.reservations) + ' weekly class reservations · ' : '')) +
       fmtNum(agg.enrollSites) +
       ' with enroll > 0 · ' +
       fmtNum(agg.enrollZeroSites || 0) +
@@ -1382,6 +1420,7 @@ document.getElementById('sessStartCap').textContent = String(agg.sessStartCap);
           '"></div></div>' +
           '<div class="bar-val">' +
           fmtNum(r.enrolled) +
+          (r.isReservations ? ' <span class="metric-note" style="display:inline">res.</span>' : '') +
           '</div></div>'
         );
       })
@@ -1557,8 +1596,8 @@ document.getElementById('sessStartCap').textContent = String(agg.sessStartCap);
           '<td data-label="Platform"><span class="plat-pill">' +
           esc(String(s.platform || '—').toLowerCase()) +
           '</span></td>' +
-          '<td class="num" data-label="Enrolled">' +
-          fmtNum(s.enrolled) +
+          '<td class="num" data-label="' + ((F && F.isReservationBrand(s.brand, s.platform)) ? 'Weekly class reservations' : 'Enrolled') + '">' +
+          enrollCell(s) +
           '</td>' +
           '<td class="num" data-label="Capacity">' +
           fmtNum(s.capacity) +
@@ -1646,7 +1685,8 @@ document.getElementById('sessStartCap').textContent = String(agg.sessStartCap);
       { l: 'Program', v: prog.name, s: prog.fallback ? 'brand fallback' : '' },
       { l: 'Category', v: cat },
       { l: 'Metro / ST', v: (s.metro || '—') + ' · ' + (s.state || '—') },
-      { l: 'Enrolled', v: fmtNum(s.enrolled), s: 'capacity ' + fmtNum(s.capacity) },
+      { l: (F && F.isReservationBrand(s.brand, s.platform)) ? 'Weekly class reservations' : 'Enrolled',
+        v: enrollCell(s), s: 'capacity ' + fmtNum(s.capacity) + ((F && F.statusForSite(s) && !F.statusForSite(s).fresh) ? ' · ' + F.statusForSite(s).label : '') },
       {
         l: 'Fill %',
         v: fill != null ? fmtDec(fill, 1) + '%' : '—',
@@ -1910,9 +1950,32 @@ document.getElementById('sessStartCap').textContent = String(agg.sessStartCap);
     refresh(false);
   });
 
-  applyHash();
-  setSummaryMode(state.summaryBy);
-  refresh(true);
+  function renderProgramsFreshBanner() {
+    const banner = document.getElementById('freshnessBanner');
+    if (!banner || !F) return;
+    const byPlat = {};
+    allSites.filter(isVisible).forEach((s) => {
+      const p = (s.platform || '').toLowerCase();
+      if (!p) return;
+      (byPlat[p] = byPlat[p] || []).push(s);
+    });
+    const html = F.bannerHtml(F.platformsNeedingRefresh(byPlat), F.platLabel);
+    if (html) {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = html;
+      const el = wrap.firstElementChild;
+      el.id = 'freshnessBanner';
+      banner.replaceWith(el);
+    }
+  }
+  function startPrograms() {
+    applyHash();
+    setSummaryMode(state.summaryBy);
+    renderProgramsFreshBanner();
+    refresh(true);
+  }
+  if (F && typeof F.init === 'function') F.init().then(startPrograms);
+  else startPrograms();
 
   // Expose for smoke / verification
   window.__PROGRAMS_DEBUG = {
