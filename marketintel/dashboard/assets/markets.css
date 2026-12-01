@@ -153,3 +153,19 @@ tr.lowconf td { opacity: .62; }
   background: var(--surface-1); color: var(--text-secondary); font-size: 13px;
 }
 .empty { padding: 34px; text-align: center; color: var(--text-muted); font-size: 14px; }
+
+.empty-filter { max-width: 36rem; margin: 12px auto; }
+.empty-filter p { margin: 0 0 8px; }
+.empty-filter .sub { color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+.empty-filter .btn-show-all {
+  appearance: none; cursor: pointer; min-height: 36px; margin-top: 10px;
+  padding: 0 14px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface-1, var(--surface)); color: var(--text-primary, var(--text));
+  font-size: 13px; font-weight: 500;
+}
+.empty-filter .btn-show-all:hover { border-color: var(--text-muted); }
+.filter-note {
+  margin: 10px 0 0; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--surface-1, var(--surface));
+  color: var(--text-muted); font-size: 13px; line-height: 1.5;
+}

@@ -121,7 +121,7 @@
 
     document.getElementById('tiles').innerHTML =
       tile('Markets with supply', n0(rows.length),
-        rank + ' rankable (confidence A/B)') +
+        rank + ' rankable (confidence A/B)' + (rank ? '' : ' — none qualify yet')) +
       tile('Sites observed', n0(c.sites),
         n0(c.brands) + ' distinct operators') +
       tile('Children 0–14 in those metros', n0(kids),
@@ -247,6 +247,59 @@
       '<span class="n">' + (v >= 100 ? Math.round(v) : v.toFixed(v < 10 ? 1 : 0)) + '</span></span>';
   }
 
+  function showAllMarkets() {
+    const sel = document.getElementById('mConf');
+    if (sel && ![...sel.options].some(o => o.value === 'N')) {
+      const opt = document.createElement('option');
+      opt.value = 'N';
+      opt.textContent = 'Show everything';
+      sel.appendChild(opt);
+    }
+    if (sel) sel.value = 'N';
+    const note = document.getElementById('mFilterNote');
+    if (note) {
+      note.hidden = false;
+      note.textContent = 'The default quality filter (confidence A/B) has no markets that qualify yet, so the table is showing all markets, including unranked ones.';
+    }
+    renderMarketTable();
+  }
+
+  function countIfShowAll() {
+    const sel = document.getElementById('mConf');
+    if (!sel) return 0;
+    const prev = sel.value;
+    if (![...sel.options].some(o => o.value === 'N')) {
+      const opt = document.createElement('option');
+      opt.value = 'N';
+      opt.textContent = 'Show everything';
+      sel.appendChild(opt);
+    }
+    sel.value = 'N';
+    const n = marketRows().length;
+    sel.value = prev;
+    return n;
+  }
+
+  function emptyMarketsHtml() {
+    const conf = document.getElementById('mConf').value;
+    const q = document.getElementById('mSearch').value.trim();
+    const qualityBlocked = (conf === 'A' || conf === 'B') && countIfShowAll() > 0;
+    if (qualityBlocked && !q) {
+      return '<tr><td colspan="' + M_COLS.length + '"><div class="empty empty-filter">' +
+        '<p>The default quality filter (confidence A/B) has no markets that qualify yet.</p>' +
+        '<p class="sub">Enrollment isn\'t published widely enough to rank markets, so nothing meets the A/B bar. You can still browse every market, including unranked ones.</p>' +
+        '<button type="button" class="btn-show-all" id="mShowAll">Show all markets</button>' +
+        '</div></td></tr>';
+    }
+    if (qualityBlocked) {
+      return '<tr><td colspan="' + M_COLS.length + '"><div class="empty empty-filter">' +
+        '<p>No markets match these filters. The quality filter (confidence A/B) also has no markets that qualify yet.</p>' +
+        '<button type="button" class="btn-show-all" id="mShowAll">Show all markets</button>' +
+        '</div></td></tr>';
+    }
+    return '<tr><td colspan="' + M_COLS.length + '"><div class="empty">No markets match these filters.</div></td></tr>';
+  }
+
   function marketRows() {
     const q = document.getElementById('mSearch').value.trim().toLowerCase();
     const minConf = CONF_RANK[document.getElementById('mConf').value];
@@ -274,7 +327,9 @@
       '<th data-k="' + c.k + '"' + (c.num ? ' class="num"' : '') +
       (mSort.k === c.k ? ' aria-sort="' + (mSort.dir === 1 ? 'ascending' : 'descending') + '"' : '') +
       '>' + esc(c.h) + '</th>').join('') + '</tr></thead><tbody>';
-    if (!rows.length) h += '<tr><td colspan="' + M_COLS.length + '"><div class="empty">No markets match these filters.</div></td></tr>';
+    if (!rows.length) h += emptyMarketsHtml();
+    const note = document.getElementById('mFilterNote');
+    if (note && document.getElementById('mConf').value !== 'N') note.hidden = true;
     rows.forEach(r => {
       h += '<tr data-id="' + esc(r.m.market_id) + '"' + (r.c.confidence === 'C' ? ' class="lowconf"' : '') + '>';
       M_COLS.forEach(c => {
@@ -286,6 +341,8 @@
     });
     const t = document.getElementById('mTable');
     t.innerHTML = h + '</tbody>';
+    const showAll = document.getElementById('mShowAll');
+    if (showAll) showAll.addEventListener('click', showAllMarkets);
     t.querySelectorAll('thead th').forEach(th => th.addEventListener('click', () => {
       const k = th.getAttribute('data-k');
       mSort = { k, dir: mSort.k === k ? -mSort.dir : -1 };
@@ -308,6 +365,25 @@
     const el = document.getElementById(id);
     el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', renderMarketTable);
   });
+
+  (function ensureFilterNote() {
+    if (document.getElementById('mFilterNote')) return;
+    const wrap = document.getElementById('mTable') && document.getElementById('mTable').parentElement;
+    const note = document.createElement('p');
+    note.id = 'mFilterNote';
+    note.className = 'filter-note';
+    note.hidden = true;
+    if (wrap) wrap.parentElement.insertBefore(note, wrap);
+    else document.getElementById('mNote').parentElement.insertBefore(note, document.getElementById('mNote'));
+  })();
+
+  (function relaxDefaultQualityFilter() {
+    const sel = document.getElementById('mConf');
+    if (!sel || (sel.value !== 'B' && sel.value !== 'A')) return;
+    if (marketRows().length) return;
+    if (countIfShowAll() === 0) return;
+    showAllMarkets();
+  })();
 
   // ---------------------------------------------------------------- drawer
   const drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim');

@@ -84,6 +84,17 @@ html.mi-map-expanded [data-mi="map-pane"] {
   max-height: none !important;
 }
 
+/* Expanded only: sit the zoom +/- control below the Center chip with a clear gap.
+   The chip is an overlay at top-3 (~12px); do not change collapsed layout. */
+html.mi-map-expanded .leaflet-top.leaflet-left .leaflet-control-zoom {
+  margin-top: 3.75rem;
+}
+@media (max-width: 767px) {
+  html.mi-map-expanded .leaflet-top.leaflet-left .leaflet-control-zoom {
+    margin-top: 4.75rem;
+  }
+}
+
 /* Collapsed + a site is open: slim map strip, detail panel gets the room. */
 html.mi-map-collapsed.mi-map-detail-open [data-mi="kpi"],
 html.mi-map-collapsed.mi-map-detail-open [data-mi="table"],
