@@ -105,6 +105,7 @@ td.dim, .dim { color: var(--text-muted); }
 .badge.C { color: var(--serious);  border-color: var(--serious);  background: color-mix(in srgb, var(--serious) 12%, transparent); }
 .badge.N { color: var(--text-muted); border-color: var(--baseline); background: var(--surface-2); }
 tr.lowconf td { opacity: .62; }
+.unranked { color: var(--text-muted); font-size: 12px; font-weight: 500; }
 
 /* ---------- filters ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 12px; }

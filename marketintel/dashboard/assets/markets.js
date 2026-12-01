@@ -42,6 +42,12 @@
 
   const cellOf = m => (cat === '__all__' ? m.total : (m.categories || {})[cat]);
   const CONF_RANK = { A: 3, B: 2, C: 1, N: 0 };
+  function confLabel(conf) {
+    if (!conf || conf === 'N') {
+      return '<span class="unranked" title="Not rankable — enrollment is not published widely enough">Unranked</span>';
+    }
+    return '<span class="badge ' + esc(conf) + '">' + esc(conf) + '</span>';
+  }
 
   // ---------------------------------------------------------------- chips
   (function chips() {
@@ -219,7 +225,7 @@
     { k: 'market_name', h: 'Market', cls: 'name', get: r => r.m.market_name,
       cell: r => '<td class="name">' + esc(r.m.market_name) + '</td>' },
     { k: 'confidence', h: 'Conf', get: r => CONF_RANK[r.c.confidence] || 0,
-      cell: r => '<td><span class="badge ' + r.c.confidence + '">' + r.c.confidence + '</span></td>' },
+      cell: r => '<td>' + confLabel(r.c.confidence) + '</td>' },
     { k: 'sites', h: 'Sites', num: 1, get: r => r.c.sites },
     { k: 'brands', h: 'Operators', num: 1, get: r => r.c.brands },
     { k: 'kids_0_14', h: 'Children 0–14', num: 1, get: r => r.m.demand.kids_0_14, fmt: n0 },
@@ -402,7 +408,7 @@
     let h = '<button class="btn-ghost close" type="button" id="dClose">Close</button>';
     h += '<h3>' + esc(m.market_name) + '</h3>';
     h += '<div class="who">' + esc(CAT_LABEL[cat] || cat) + ' · ' + esc(m.market_type) +
-      ' · confidence <span class="badge ' + c.confidence + '">' + c.confidence + '</span></div>';
+      ' · ' + confLabel(c.confidence) + '</div>';
 
     h += '<h4>Demand</h4>' + kv([
       ['Population', n0(d.pop)],
