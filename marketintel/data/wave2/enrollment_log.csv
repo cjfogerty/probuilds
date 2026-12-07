@@ -35,3 +35,16 @@ date,platform,sites_known,sites_total,coverage_pct,enrolled_total,enrolled_total
 2026-11-30,pike13,5,17,29.4,286,286,5,2026-11-30,2026-12-06,yes,data/wave2/pulls/2026-11-30,
 2026-11-30,leadconnector,0,5,0.0,,,0,2026-11-30,2026-12-06,no,data/wave2/pulls/2026-11-30,"unknown by design (no public seat counts) — null, never 0"
 2026-11-30,ALL,1077,8682,12.4,229067,122970,631,2026-11-30,2026-12-06,n/a,data/wave2/pulls/2026-11-30,
+2026-11-30,unleashed,379,1083,35.0,113526,113526,379,2026-11-30,2026-12-06,yes,data/wave2/pulls/2026-11-30_unleashed,"Follow-up Unleashed pull (obs week 2026-11-30–2026-12-06). Weekly class reservations (sum of reservationCount over one calendar week, not unique kids). 0-class sites stored as null, never 0. Appended after the morning 2026-11-30 'not refreshed' row, which was left unchanged."
+2026-12-07,sportsengine,0,6096,0.0,,,0,2026-12-07,2026-12-13,no,data/wave2/pulls/2026-12-07,"unknown by design (no public seat counts) — null, never 0"
+2026-12-07,unleashed,381,1083,35.2,112536,112536,381,2026-12-07,2026-12-13,yes,data/wave2/pulls/2026-12-07,"weekly class reservations (not unique kids); 0-class sites null, never 0"
+2026-12-07,web_discovery,0,561,0.0,,,0,2026-12-07,2026-12-13,no,data/wave2/pulls/2026-12-07,"unknown by design (no public seat counts) — null, never 0"
+2026-12-07,activenet,318,327,97.2,18499,9728,113,2026-12-07,2026-12-13,yes,data/wave2/pulls/2026-12-07,
+2026-12-07,mygym,0,174,0.0,,,0,2026-12-07,2026-12-13,no,data/wave2/pulls/2026-12-07,"unknown by design (no public seat counts) — null, never 0"
+2026-12-07,iclasspro,173,173,100.0,76614,75104,167,2026-12-07,2026-12-13,yes,data/wave2/pulls/2026-12-07,
+2026-12-07,jackrabbit,100,100,100.0,20414,19122,99,2026-12-07,2026-12-13,yes,data/wave2/pulls/2026-12-07,
+2026-12-07,daxko,70,81,86.4,1674,341,20,2026-12-07,2026-12-13,yes,data/wave2/pulls/2026-12-07,
+2026-12-07,teamunify,38,65,58.5,7033,,0,2026-12-07,2026-12-13,yes,data/wave2/pulls/2026-12-07,
+2026-12-07,pike13,5,17,29.4,281,281,5,2026-12-07,2026-12-13,yes,data/wave2/pulls/2026-12-07,
+2026-12-07,leadconnector,0,5,0.0,,,0,2026-12-07,2026-12-13,no,data/wave2/pulls/2026-12-07,"unknown by design (no public seat counts) — null, never 0"
+2026-12-07,ALL,1085,8682,12.5,237051,217112,785,2026-12-07,2026-12-13,n/a,data/wave2/pulls/2026-12-07,

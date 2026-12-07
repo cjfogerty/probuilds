@@ -15,14 +15,12 @@ from pathlib import Path
 RESERVATION_PLATFORMS = {"unleashed"}
 
 # Workspace history (full slims) plus current dashboard sites.
-ROOT = Path(__file__).resolve().parents[1]
 HIST_ROOTS = [
-    ROOT / "data/wave2/history",
     Path("/workspace/marketintel-dashboard/data/wave2/history"),
     Path("/tmp/pb/marketintel/data/wave2/history"),
 ]
-CURRENT_SITES = ROOT / "dashboard/data/sites.json"
-OUT_DEFAULT = ROOT / "dashboard/data/enrollment_trends.json"
+CURRENT_SITES = Path("/tmp/pb/marketintel/dashboard/data/sites.json")
+OUT_DEFAULT = Path("/workspace/marketintel-dashboard/work-freshness/data/enrollment_trends.json")
 
 # Pre-pull snapshots of a refresh that has not been folded must be skipped
 # (they duplicate current state). The 2026-11-30 unleashed pre-pull is one.

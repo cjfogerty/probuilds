@@ -1,0 +1,165 @@
+{
+ "snapshot_date": "2026-12-07",
+ "tz": "America/Chicago",
+ "reason": "unleashed_refresh_pre_pull",
+ "prior_snapshot": "data/wave2/history/2026-12-07_enrollment_refresh_pre_pull (untouched)",
+ "site_count": 8682,
+ "n_unleashed": 1083,
+ "n_enrolled_known_total": 1083,
+ "pct_known": 12.5,
+ "known_definition": "enrolled non-null AND not a 0-enrolled/0-capacity placeholder",
+ "enrolled_sum_total": 237372,
+ "unleashed_enrolled_sum": 113526,
+ "unleashed_known": 379,
+ "unleashed_by_brand": {
+  "The Little Gym": {
+   "n": 348,
+   "n_enrolled_known": 294,
+   "enrolled_sum": 104188,
+   "capacity_sum": 187177,
+   "n_zero_placeholder": 0,
+   "n_null": 54,
+   "obs_weeks": {
+    "2026-11-30..2026-12-06": 348
+   }
+  },
+  "Premier Martial Arts": {
+   "n": 308,
+   "n_enrolled_known": 79,
+   "enrolled_sum": 9147,
+   "capacity_sum": 34273,
+   "n_zero_placeholder": 0,
+   "n_null": 229,
+   "obs_weeks": {
+    "2026-11-30..2026-12-06": 308
+   }
+  },
+  "Urban Air": {
+   "n": 242,
+   "n_enrolled_known": 0,
+   "enrolled_sum": 0,
+   "capacity_sum": 0,
+   "n_zero_placeholder": 0,
+   "n_null": 242,
+   "obs_weeks": {
+    "2026-11-30..2026-12-06": 242
+   }
+  },
+  "Snapology": {
+   "n": 185,
+   "n_enrolled_known": 6,
+   "enrolled_sum": 191,
+   "capacity_sum": 1981,
+   "n_zero_placeholder": 0,
+   "n_null": 179,
+   "obs_weeks": {
+    "2026-11-30..2026-12-06": 185
+   }
+  }
+ },
+ "by_platform": {
+  "sportsengine": {
+   "n": 6096,
+   "n_enrolled_nonnull": 0,
+   "n_enrolled_known": 0,
+   "enrolled_sum": 0,
+   "capacity_sum": 0
+  },
+  "unleashed": {
+   "n": 1083,
+   "n_enrolled_nonnull": 379,
+   "n_enrolled_known": 379,
+   "enrolled_sum": 113526,
+   "capacity_sum": 223431
+  },
+  "web_discovery": {
+   "n": 561,
+   "n_enrolled_nonnull": 0,
+   "n_enrolled_known": 0,
+   "enrolled_sum": 0,
+   "capacity_sum": 0
+  },
+  "activenet": {
+   "n": 327,
+   "n_enrolled_nonnull": 327,
+   "n_enrolled_known": 318,
+   "enrolled_sum": 18499,
+   "capacity_sum": 51582
+  },
+  "mygym": {
+   "n": 174,
+   "n_enrolled_nonnull": 0,
+   "n_enrolled_known": 0,
+   "enrolled_sum": 0,
+   "capacity_sum": 0
+  },
+  "iclasspro": {
+   "n": 173,
+   "n_enrolled_nonnull": 173,
+   "n_enrolled_known": 173,
+   "enrolled_sum": 76614,
+   "capacity_sum": 122315
+  },
+  "jackrabbit": {
+   "n": 100,
+   "n_enrolled_nonnull": 100,
+   "n_enrolled_known": 100,
+   "enrolled_sum": 20414,
+   "capacity_sum": 57069
+  },
+  "daxko": {
+   "n": 81,
+   "n_enrolled_nonnull": 70,
+   "n_enrolled_known": 70,
+   "enrolled_sum": 1005,
+   "capacity_sum": 10874
+  },
+  "teamunify": {
+   "n": 65,
+   "n_enrolled_nonnull": 60,
+   "n_enrolled_known": 38,
+   "enrolled_sum": 7033,
+   "capacity_sum": 24130
+  },
+  "pike13": {
+   "n": 17,
+   "n_enrolled_nonnull": 17,
+   "n_enrolled_known": 5,
+   "enrolled_sum": 281,
+   "capacity_sum": 1223
+  },
+  "leadconnector": {
+   "n": 5,
+   "n_enrolled_nonnull": 0,
+   "n_enrolled_known": 0,
+   "enrolled_sum": 0,
+   "capacity_sum": 0
+  }
+ },
+ "source_files": {
+  "sites_unified_v2.json": {
+   "md5": "b107400e75cb9bccd56676bc753a8dd5",
+   "bytes": 12838098,
+   "snapshot": "sites_unified_v2.json.gz"
+  },
+  "sites_unified_v2_enriched.json": {
+   "md5": "21608d5ee56065695f5bede0251a98ca",
+   "bytes": 10918802,
+   "snapshot": "sites_unified_v2_enriched.json.gz"
+  },
+  "wave2/sites_unified_v2.json": {
+   "md5": "b107400e75cb9bccd56676bc753a8dd5",
+   "bytes": 12838098,
+   "snapshot": "wave2__sites_unified_v2.json.gz"
+  },
+  "wave2/sites_unified_v2_enriched.json": {
+   "md5": "b107400e75cb9bccd56676bc753a8dd5",
+   "bytes": 12838098,
+   "snapshot": "wave2__sites_unified_v2_enriched.json.gz"
+  }
+ },
+ "literal_copies": {
+  "sites_unified_v2.json": "data/wave2/sites_unified_v2.json",
+  "data__sites_unified_v2.json": "data/sites_unified_v2.json"
+ }
+}

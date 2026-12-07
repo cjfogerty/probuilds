@@ -7,30 +7,71 @@
 Steps (same pipeline as the 2026-10-10 refresh, now one script):
   1. stamp data/wave2/BUILD_STAMP.json (as_of, observation_week, coverage block computed from the
      folded sites file: known = enrolled non-null AND not a 0-enrolled/0-capacity placeholder)
-  2. scripts/build_dashboard_data.py  -> dashboard/data/sites.js + sites.json
+  2. scripts/build_dashboard_data.py  -> dashboard/data/sites.js and sites.json, both the
+     wrapped Hub shape {meta, snapshots:[{as_of, week_start, week_end, sites}]}.
+     The map SPA's b1f8889 loader unwraps this (Array.isArray(t) ? t : snapshots[last].sites).
   3. scripts/build_markets.py         -> markets.js, sites_geo.js, build_report.json
   4. post-process: brands (one per brand_id; null brand_id -> "platform:name"), brands.json,
-     sites.js/sites.json meta (brands, n_brands, coverage, observation_week, enrollment_refresh),
+     sites.js / sites.json meta (brands, n_brands, coverage, observation_week, enrollment_refresh),
      markets.js/markets.json meta, meta.json, metros.json, trade-areas.json; copies
      sites.js -> data/wave2/sites.js and brands.json -> data/wave2/brands.json
   5. refresh BUILD_STAMP brand/market/trade-area counts.
+  6. verify sites.json is still the wrapped snapshot shape. Optional --verify-map runs a
+     headless Chrome check of the Houston Heights 10-mile view when SPA files are available.
 
 Rules: unknown enrollment stays null (brand/metro level too); Est.$ only where a site already had
 one (no invention); no swim. Does not touch history snapshots or earlier pulls.
+sites.json stays wrapped like sites.js (do not flatten — b1f8889 already reads both shapes).
 """
 import argparse, collections, json, shutil, statistics, subprocess, sys
 from pathlib import Path
 
 ROOT0 = Path(__file__).resolve().parents[1]
 NULL_BY_DESIGN = ["mygym", "sportsengine", "web_discovery", "leadconnector"]
-REFRESHED = ["iclasspro", "jackrabbit", "pike13", "teamunify", "daxko", "activenet"]
+REFRESHED = ["iclasspro", "jackrabbit", "pike13", "teamunify", "daxko", "activenet", "unleashed"]
 DEFINITION = ("known = enrolled non-null AND not a 0-enrolled/0-capacity placeholder; "
               "unknown (null) in denominator, never as 0")
 
 
 def jsg(path):
     raw = Path(path).read_text(encoding="utf-8")
+    # sites.js / wrapped sites.json start with { after any window.* assignment.
     return json.loads(raw[raw.index("{"):].rstrip().rstrip(";"))
+
+
+def sites_rows(doc):
+    """Return the site list from a flat array or the wrapped Hub/legacy shape.
+
+    Accepts:
+      - a list of site objects (SPA sites.json)
+      - {snapshots:[{sites: [...]}]} (sites.js / pre-fix sites.json)
+      - {sites: [...]}
+    Monday's fold writes the wrapped shape but can still read a flat array.
+    """
+    if isinstance(doc, list):
+        return doc
+    if isinstance(doc, dict):
+        snaps = doc.get("snapshots")
+        if isinstance(snaps, list) and snaps and isinstance(snaps[0], dict):
+            sites = snaps[0].get("sites")
+            if isinstance(sites, list):
+                return sites
+        sites = doc.get("sites")
+        if isinstance(sites, list):
+            return sites
+    raise TypeError(
+        f"unrecognized sites payload ({type(doc).__name__}); "
+        "expected a list or {snapshots:[{sites}]} / {sites}"
+    )
+
+
+def load_sites_rows(path):
+    """Load site rows from sites.js (wrapped) or sites.json (flat or wrapped)."""
+    path = Path(path)
+    raw = path.read_text(encoding="utf-8")
+    if path.suffix == ".js" or raw.lstrip().startswith("window."):
+        raw = raw[raw.index("{"):].rstrip().rstrip(";")
+    return sites_rows(json.loads(raw))
 
 
 def write_js(path, var, obj):
@@ -141,6 +182,11 @@ def main():
     ap.add_argument("--history", default=None, help="relative path of the pre-pull history snapshot")
     ap.add_argument("--n-touched", type=int, default=None)
     ap.add_argument("--note", default="")
+    ap.add_argument("--verify-map", action="store_true",
+                    help="after the rebuild, headless-check the Houston Heights map view")
+    ap.add_argument("--spa-root", default=None,
+                    help="directory that contains map.html + assets/ for --verify-map "
+                         "(defaults to dashboard/ if map.html is there)")
     a = ap.parse_args()
     ROOT = Path(a.root).resolve()
     D = ROOT / "dashboard/data"
@@ -167,9 +213,9 @@ def main():
         if r.returncode:
             sys.exit(f"{cmd[0]} failed:\n{r.stderr[-2000:]}")
 
-    # 4. post-process
+    # 4. post-process (read site rows from sites.js; sites_rows accepts wrap or flat list)
     sj = jsg(D / "sites.js")
-    sites = sj["snapshots"][0]["sites"]
+    sites = sites_rows(sj)
     assert len(sites) == len(sites_in) == cov["n_total"]
     brands = build_brands(sites)
     enr_ref = {"as_of": a.as_of, "obs_week": {"from": a.week[0], "to": a.week[1]},
@@ -191,6 +237,8 @@ def main():
     m["coverage_enrolled_known_vs_total"] = cov
     m["enrollment_refresh"] = enr_ref
     write_js(D / "sites.js", "MARKETINTEL", sj)
+    # Keep sites.json in the same wrapped {meta, snapshots} shape as sites.js.
+    # The b1f8889 map loader accepts a flat array too, but Monday writes this live shape.
     (D / "sites.json").write_text(json.dumps(sj, separators=(",", ":")))
     (D / "brands.json").write_text(json.dumps(brands, separators=(",", ":")))
 
@@ -241,6 +289,21 @@ def main():
         st["holds"] = flagged
         st["plausibility_holds"] = flagged
     stamp_path.write_text(json.dumps(st, indent=2) + "\n")
+
+    # sites.json stays the wrapped Hub shape that's live today.
+    spa_doc = json.loads((D / "sites.json").read_text())
+    if isinstance(spa_doc, list):
+        sys.exit("sites.json must stay the wrapped {meta, snapshots} shape (not a flat array)")
+    spa_sites = sites_rows(spa_doc)
+    if len(spa_sites) != len(sites):
+        sys.exit(f"sites.json has {len(spa_sites)} rows, Hub sites.js has {len(sites)}")
+    _ = [s for s in spa_sites if not s.get("likely_closed") and not s.get("is_junk")]
+
+    if a.verify_map:
+        from verify_map_spa import verify_map  # same directory
+        spa_root = Path(a.spa_root) if a.spa_root else (ROOT / "dashboard")
+        verify_map(spa_root, D, must_pass=True)
+
     print(json.dumps({"as_of": a.as_of, "n_sites": len(sites), "n_brands": len(brands), "coverage": cov["n_known"], "of": cov["n_total"],
                       "pct": cov["pct_known"], "markets": meta["n_markets"], "trade_areas": meta["n_trade_areas"],
                       "holds": st["holds"], "enrichment": enr_ref["enrolled_sum"]}))

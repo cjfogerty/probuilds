@@ -1,7 +1,7 @@
 {
- "as_of": "2026-11-30",
- "week_start": "2026-11-30",
- "week_end": "2026-12-06",
+ "as_of": "2026-12-07",
+ "week_start": "2026-12-07",
+ "week_end": "2026-12-13",
  "sites_in": 8682,
  "geo_method": {
   "zip_xwalk": 7959,
@@ -38,17 +38,17 @@
   "CC & Co. Dance Complex: CC & Co. Dance Complex ()"
  ],
  "plausibility": {
-  "flagged_sites": 6,
+  "flagged_sites": 7,
   "by_flag": {
-   "capacity_ratio_implausible": 3,
+   "capacity_ratio_implausible": 4,
    "price_implausible_high": 2,
    "revenue_implausible": 1,
    "capacity_implausible": 1
   },
-  "enrolled_excluded": 1318,
-  "enrolled_excluded_pct": 0.0061,
-  "capacity_excluded": 20009,
-  "revenue_excluded": 10002120,
+  "enrolled_excluded": 1349,
+  "enrolled_excluded_pct": 0.0063,
+  "capacity_excluded": 20305,
+  "revenue_excluded": 10354572,
   "examples": [
    {
     "brand": "Top Gun Pittsburgh",
@@ -66,10 +66,10 @@
    {
     "brand": "The GymStation",
     "name": "The GymStation",
-    "enrolled": 34,
-    "capacity": 3741,
+    "enrolled": 35,
+    "capacity": 3679,
     "price": 68.0,
-    "est_annual_rev": 27744.0,
+    "est_annual_rev": 28560.0,
     "platform": "jackrabbit",
     "evidence_tier": "observed_max",
     "flags": [
@@ -80,7 +80,7 @@
     "brand": "The GymStation",
     "name": "The GymStation",
     "enrolled": 57,
-    "capacity": 3495,
+    "capacity": 3488,
     "price": 68.0,
     "est_annual_rev": 46512.0,
     "platform": "jackrabbit",
@@ -92,10 +92,10 @@
    {
     "brand": "All American Gymnastics",
     "name": "All American Gymnastics",
-    "enrolled": 195,
-    "capacity": 1146,
+    "enrolled": 200,
+    "capacity": 1136,
     "price": 795.0,
-    "est_annual_rev": 1860300.0,
+    "est_annual_rev": 1908000.0,
     "platform": "jackrabbit",
     "evidence_tier": "observed_max",
     "flags": [
@@ -105,10 +105,10 @@
    {
     "brand": "Gotham Gymnastics",
     "name": "Gotham Gymnastics",
-    "enrolled": 525,
-    "capacity": 874,
+    "enrolled": 544,
+    "capacity": 998,
     "price": 1280.0,
-    "est_annual_rev": 8064000.0,
+    "est_annual_rev": 8355840.0,
     "platform": "jackrabbit",
     "evidence_tier": "observed_max",
     "flags": [
@@ -120,10 +120,23 @@
     "brand": "Tumbles",
     "name": "Johns Creek",
     "enrolled": 3,
-    "capacity": 302,
+    "capacity": 301,
     "price": 99.0,
     "est_annual_rev": 3564.0,
     "platform": "iclasspro",
+    "evidence_tier": "observed_max",
+    "flags": [
+     "capacity_ratio_implausible"
+    ]
+   },
+   {
+    "brand": "Gymnastics World",
+    "name": "Gymnastics World",
+    "enrolled": 6,
+    "capacity": 252,
+    "price": 168.0,
+    "est_annual_rev": 12096.0,
+    "platform": "jackrabbit",
     "evidence_tier": "observed_max",
     "flags": [
      "capacity_ratio_implausible"
@@ -132,35 +145,35 @@
   ]
  },
  "national_median_price_by_category": {
+  "stem": 49.99,
   "martial_arts": 139.0,
-  "gymnastics": 121.0,
-  "ninja": 119.0,
   "adventure": 7.49,
   "cheer_dance": 107.0,
-  "stem": 49.99
+  "ninja": 119.0,
+  "gymnastics": 121.0
  },
  "enrollment_model_by_category": {
+  "stem": "not_published",
   "martial_arts": "not_published",
-  "gymnastics": "not_published",
-  "ninja": "not_published",
   "adventure": "not_published",
   "cheer_dance": "not_published",
-  "stem": "not_published"
+  "ninja": "not_published",
+  "gymnastics": "not_published"
  },
  "qa_sites_visible_plausible": 8525,
  "qa_sites_visible": 8539,
- "qa_sites_in_markets": 7890,
- "qa_enrolled_source": 239177,
- "qa_enrolled_rolled": 215768,
- "qa_rev_source": 337128955,
- "qa_rev_rolled": 330742509,
+ "qa_sites_in_markets": 7889,
+ "qa_enrolled_source": 234757,
+ "qa_enrolled_rolled": 212661,
+ "qa_rev_source": 329792509,
+ "qa_rev_rolled": 323414596,
  "qa_confidence_mix": {
   "N": 633
  },
  "qa_markets_without_demand": 8,
  "qa_site_reconcile_ok": true,
- "qa_unassigned_plausible": 635,
- "qa_enrolled_reconcile_delta": 23409,
+ "qa_unassigned_plausible": 636,
+ "qa_enrolled_reconcile_delta": 22096,
  "qa_repeated_coords_top5": [
   {
    "at": "34.2234,-84.1764",

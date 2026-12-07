@@ -1,0 +1,6012 @@
+{
+ "platform": "iclasspro",
+ "as_of": "2026-12-07",
+ "obs_week_start": "2026-12-07",
+ "obs_week_end": "2026-12-13",
+ "started": "2026-12-07 05:44:34 CST",
+ "sites": {
+  "tumblesencinitas:1": {
+   "status": "ok",
+   "enrolled": 9,
+   "capacity": 125,
+   "n_classes": 14,
+   "fill_pct": 7.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 9,
+    "capacity": 125,
+    "n_classes": 14,
+    "fill_pct": 7.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 14,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 14,
+    "n_in_current_session": 14
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 14 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:44:36 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 19,
+    "capacity": 135,
+    "n_classes": 14,
+    "fill_pct": 14.1,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumblessouthbatonrouge:1": {
+   "status": "ok",
+   "enrolled": 93,
+   "capacity": 313,
+   "n_classes": 25,
+   "fill_pct": 29.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 93,
+    "capacity": 313,
+    "n_classes": 25,
+    "fill_pct": 29.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 25,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 25,
+    "n_in_current_session": 25
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 25 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:44:39 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 97,
+    "capacity": 317,
+    "n_classes": 25,
+    "fill_pct": 30.6,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumblesfrisco:1": {
+   "status": "ok",
+   "enrolled": 20,
+   "capacity": 88,
+   "n_classes": 15,
+   "fill_pct": 22.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 20,
+    "capacity": 88,
+    "n_classes": 15,
+    "fill_pct": 22.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 15,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 15,
+    "n_in_current_session": 15
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 15 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:44:41 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 52,
+    "capacity": 120,
+    "n_classes": 15,
+    "fill_pct": 43.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumbleswestcaldwell:1": {
+   "status": "ok",
+   "enrolled": 7,
+   "capacity": 70,
+   "n_classes": 7,
+   "fill_pct": 10.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 13,
+    "capacity": 303,
+    "n_classes": 26,
+    "fill_pct": 4.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 34,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 26,
+    "n_in_current_session": 7
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 7 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:44:43 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 8,
+    "capacity": 71,
+    "n_classes": 7,
+    "fill_pct": 11.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumblesfairfax:1": {
+   "status": "ok",
+   "enrolled": 20,
+   "capacity": 87,
+   "n_classes": 15,
+   "fill_pct": 23.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 20,
+    "capacity": 107,
+    "n_classes": 16,
+    "fill_pct": 18.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 16,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 16,
+    "n_in_current_session": 15
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 15 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:44:45 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 56,
+    "capacity": 123,
+    "n_classes": 15,
+    "fill_pct": 45.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumblesseattleballard:1": {
+   "status": "ok",
+   "enrolled": 189,
+   "capacity": 431,
+   "n_classes": 39,
+   "fill_pct": 43.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 189,
+    "capacity": 443,
+    "n_classes": 40,
+    "fill_pct": 42.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 40,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 40,
+    "n_in_current_session": 39
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 39 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:44:47 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 189,
+    "capacity": 431,
+    "n_classes": 39,
+    "fill_pct": 43.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumblesmidlandpark:1": {
+   "status": "ok",
+   "enrolled": 107,
+   "capacity": 485,
+   "n_classes": 34,
+   "fill_pct": 22.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 107,
+    "capacity": 501,
+    "n_classes": 35,
+    "fill_pct": 21.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 35,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 35,
+    "n_in_current_session": 34
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 34 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:44:50 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 108,
+    "capacity": 486,
+    "n_classes": 34,
+    "fill_pct": 22.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumblesroundrock:1": {
+   "status": "ok",
+   "enrolled": 11,
+   "capacity": 235,
+   "n_classes": 26,
+   "fill_pct": 4.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 11,
+    "capacity": 235,
+    "n_classes": 26,
+    "fill_pct": 4.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 27,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 26,
+    "n_in_current_session": 26
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 26 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:44:52 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 35,
+    "capacity": 259,
+    "n_classes": 26,
+    "fill_pct": 13.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumblesmillcreek:1": {
+   "status": "ok",
+   "enrolled": 90,
+   "capacity": 288,
+   "n_classes": 25,
+   "fill_pct": 31.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 90,
+    "capacity": 288,
+    "n_classes": 25,
+    "fill_pct": 31.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 27,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 25,
+    "n_in_current_session": 25
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 25 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:44:55 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 91,
+    "capacity": 289,
+    "n_classes": 25,
+    "fill_pct": 31.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumbleseastbatonrouge:1": {
+   "status": "ok",
+   "enrolled": 49,
+   "capacity": 326,
+   "n_classes": 27,
+   "fill_pct": 15.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 49,
+    "capacity": 326,
+    "n_classes": 27,
+    "fill_pct": 15.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 27,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 27,
+    "n_in_current_session": 27
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 27 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:44:57 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 49,
+    "capacity": 326,
+    "n_classes": 27,
+    "fill_pct": 15.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumblesrenton:1": {
+   "status": "ok",
+   "enrolled": 109,
+   "capacity": 498,
+   "n_classes": 35,
+   "fill_pct": 21.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 109,
+    "capacity": 498,
+    "n_classes": 35,
+    "fill_pct": 21.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 35,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 35,
+    "n_in_current_session": 35
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 35 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:45:00 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 109,
+    "capacity": 498,
+    "n_classes": 35,
+    "fill_pct": 21.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "gforcelaquinta:1": {
+   "status": "ok",
+   "enrolled": 252,
+   "capacity": 561,
+   "n_classes": 83,
+   "fill_pct": 44.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 252,
+    "capacity": 561,
+    "n_classes": 83,
+    "fill_pct": 44.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 83,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 83,
+    "n_in_current_session": 83
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 83 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:45:07 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 369,
+    "capacity": 678,
+    "n_classes": 83,
+    "fill_pct": 54.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "gforcemurrieta:1": {
+   "status": "ok",
+   "enrolled": 265,
+   "capacity": 501,
+   "n_classes": 119,
+   "fill_pct": 52.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 265,
+    "capacity": 501,
+    "n_classes": 119,
+    "fill_pct": 52.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 119,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 119,
+    "n_in_current_session": 119
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 119 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:45:15 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 738,
+    "capacity": 974,
+    "n_classes": 119,
+    "fill_pct": 75.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "gforceshakopee:1": {
+   "status": "ok",
+   "enrolled": 177,
+   "capacity": 478,
+   "n_classes": 74,
+   "fill_pct": 37.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 177,
+    "capacity": 517,
+    "n_classes": 79,
+    "fill_pct": 34.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 79,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 79,
+    "n_in_current_session": 74
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 74 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:45:20 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 298,
+    "capacity": 599,
+    "n_classes": 74,
+    "fill_pct": 49.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "gforce:1": {
+   "status": "ok",
+   "enrolled": 302,
+   "capacity": 718,
+   "n_classes": 95,
+   "fill_pct": 42.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 302,
+    "capacity": 718,
+    "n_classes": 95,
+    "fill_pct": 42.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 97,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 95,
+    "n_in_current_session": 95
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 95 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:45:26 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 344,
+    "capacity": 760,
+    "n_classes": 95,
+    "fill_pct": 45.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "wrightsgymnasticsacademy:15": {
+   "status": "ok",
+   "enrolled": 874,
+   "capacity": 1257,
+   "n_classes": 131,
+   "fill_pct": 69.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 874,
+    "capacity": 1257,
+    "n_classes": 131,
+    "fill_pct": 69.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 131,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 131,
+    "n_in_current_session": 131
+   },
+   "location_id_used": 15,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 131 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:45:39 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 909,
+    "capacity": 1292,
+    "n_classes": 131,
+    "fill_pct": 70.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "wrightsgymnasticsacademy:12": {
+   "status": "ok_no_lesson_classes",
+   "enrolled": 0,
+   "capacity": 0,
+   "n_classes": 0,
+   "fill_pct": null,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 0,
+    "capacity": 0,
+    "n_classes": 0,
+    "fill_pct": null,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 0,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 0,
+    "n_in_current_session": 0
+   },
+   "location_id_used": 12,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 0 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:45:42 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 0,
+    "capacity": 0,
+    "n_classes": 0,
+    "fill_pct": null,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "wrightsgymnasticsacademy:16": {
+   "status": "ok",
+   "enrolled": 388,
+   "capacity": 869,
+   "n_classes": 94,
+   "fill_pct": 44.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 388,
+    "capacity": 869,
+    "n_classes": 94,
+    "fill_pct": 44.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 94,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 94,
+    "n_in_current_session": 94
+   },
+   "location_id_used": 16,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 94 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:45:51 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 410,
+    "capacity": 891,
+    "n_classes": 94,
+    "fill_pct": 46.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "wrightsgymnasticsacademy:1": {
+   "status": "ok",
+   "enrolled": 774,
+   "capacity": 1280,
+   "n_classes": 99,
+   "fill_pct": 60.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 774,
+    "capacity": 1280,
+    "n_classes": 99,
+    "fill_pct": 60.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 99,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 99,
+    "n_in_current_session": 99
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 99 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:45:58 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 782,
+    "capacity": 1288,
+    "n_classes": 99,
+    "fill_pct": 60.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "wrightsgymnasticsacademy:17": {
+   "status": "ok",
+   "enrolled": 284,
+   "capacity": 881,
+   "n_classes": 94,
+   "fill_pct": 32.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 284,
+    "capacity": 881,
+    "n_classes": 94,
+    "fill_pct": 32.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 94,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 94,
+    "n_in_current_session": 94
+   },
+   "location_id_used": 17,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 94 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:46:06 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 298,
+    "capacity": 895,
+    "n_classes": 94,
+    "fill_pct": 33.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "wrightsgymnasticsacademy:2": {
+   "status": "ok",
+   "enrolled": 390,
+   "capacity": 674,
+   "n_classes": 78,
+   "fill_pct": 57.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 390,
+    "capacity": 674,
+    "n_classes": 78,
+    "fill_pct": 57.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 78,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 78,
+    "n_in_current_session": 78
+   },
+   "location_id_used": 2,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 78 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:46:12 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 418,
+    "capacity": 702,
+    "n_classes": 78,
+    "fill_pct": 59.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "sportsacademy:1": {
+   "status": "swim_dominated",
+   "enrolled": 242,
+   "capacity": 569,
+   "n_classes": 48,
+   "fill_pct": 42.5,
+   "n_bogus_openings_capped": 1,
+   "legacy_wave2": {
+    "enrolled": 242,
+    "capacity": 569,
+    "n_classes": 48,
+    "fill_pct": 42.5,
+    "n_bogus_openings_capped": 1
+   },
+   "diag": {
+    "n_raw": 136,
+    "n_swim_rows_dropped": 82,
+    "n_after_skip": 48,
+    "n_in_current_session": 48
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 48 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:46:17 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 395,
+    "capacity": 722,
+    "n_classes": 48,
+    "fill_pct": 54.7,
+    "n_bogus_openings_capped": 1
+   },
+   "seat_floor": 1
+  },
+  "epicgymnastics:1": {
+   "status": "ok",
+   "enrolled": 233,
+   "capacity": 450,
+   "n_classes": 76,
+   "fill_pct": 51.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 233,
+    "capacity": 450,
+    "n_classes": 76,
+    "fill_pct": 51.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 76,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 76,
+    "n_in_current_session": 76
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 76 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:46:26 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 416,
+    "capacity": 633,
+    "n_classes": 76,
+    "fill_pct": 65.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "emeth:1": {
+   "status": "ok",
+   "enrolled": 408,
+   "capacity": 791,
+   "n_classes": 124,
+   "fill_pct": 51.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 408,
+    "capacity": 791,
+    "n_classes": 124,
+    "fill_pct": 51.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 124,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 124,
+    "n_in_current_session": 124
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 124 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:46:37 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 645,
+    "capacity": 1028,
+    "n_classes": 124,
+    "fill_pct": 62.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "topflightsouthlake:1": {
+   "status": "ok",
+   "enrolled": 326,
+   "capacity": 525,
+   "n_classes": 103,
+   "fill_pct": 62.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 326,
+    "capacity": 525,
+    "n_classes": 103,
+    "fill_pct": 62.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 103,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 103,
+    "n_in_current_session": 103
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 103 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:46:41 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 625,
+    "capacity": 824,
+    "n_classes": 103,
+    "fill_pct": 75.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "cbgymnastics:1": {
+   "status": "ok",
+   "enrolled": 254,
+   "capacity": 297,
+   "n_classes": 53,
+   "fill_pct": 85.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 302,
+    "capacity": 379,
+    "n_classes": 59,
+    "fill_pct": 79.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 59,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 59,
+    "n_in_current_session": 53
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 53 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:46:50 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 381,
+    "capacity": 424,
+    "n_classes": 53,
+    "fill_pct": 89.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "sdgym:1": {
+   "status": "ok",
+   "enrolled": 443,
+   "capacity": 675,
+   "n_classes": 115,
+   "fill_pct": 65.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 443,
+    "capacity": 675,
+    "n_classes": 115,
+    "fill_pct": 65.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 116,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 115,
+    "n_in_current_session": 115
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 115 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:46:59 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 716,
+    "capacity": 948,
+    "n_classes": 115,
+    "fill_pct": 75.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "southernbellesgymnastics:1": {
+   "status": "ok",
+   "enrolled": 37,
+   "capacity": 59,
+   "n_classes": 17,
+   "fill_pct": 62.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 37,
+    "capacity": 59,
+    "n_classes": 17,
+    "fill_pct": 62.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 17,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 17,
+    "n_in_current_session": 17
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 17 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:47:01 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 114,
+    "capacity": 136,
+    "n_classes": 17,
+    "fill_pct": 83.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumblesflomo:1": {
+   "status": "ok",
+   "enrolled": 10,
+   "capacity": 329,
+   "n_classes": 23,
+   "fill_pct": 3.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 10,
+    "capacity": 329,
+    "n_classes": 23,
+    "fill_pct": 3.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 25,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 23,
+    "n_in_current_session": 23
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 23 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:47:03 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 10,
+    "capacity": 329,
+    "n_classes": 23,
+    "fill_pct": 3.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumblesofreno:1": {
+   "status": "ok",
+   "enrolled": 39,
+   "capacity": 88,
+   "n_classes": 17,
+   "fill_pct": 44.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 65,
+    "capacity": 132,
+    "n_classes": 19,
+    "fill_pct": 49.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 19,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 19,
+    "n_in_current_session": 17
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 17 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:47:05 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 87,
+    "capacity": 136,
+    "n_classes": 17,
+    "fill_pct": 64.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumblesofprinceton:1": {
+   "status": "ok",
+   "enrolled": 15,
+   "capacity": 272,
+   "n_classes": 24,
+   "fill_pct": 5.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 15,
+    "capacity": 272,
+    "n_classes": 24,
+    "fill_pct": 5.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 32,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 24,
+    "n_in_current_session": 24
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 24 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:47:07 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 15,
+    "capacity": 272,
+    "n_classes": 24,
+    "fill_pct": 5.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "tumblesac:1": {
+   "status": "ok",
+   "enrolled": 154,
+   "capacity": 284,
+   "n_classes": 59,
+   "fill_pct": 54.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 154,
+    "capacity": 284,
+    "n_classes": 59,
+    "fill_pct": 54.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 61,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 59,
+    "n_in_current_session": 59
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 59 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:47:11 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 342,
+    "capacity": 472,
+    "n_classes": 59,
+    "fill_pct": 72.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "jctumbles:1": {
+   "status": "ok",
+   "enrolled": 3,
+   "capacity": 301,
+   "n_classes": 17,
+   "fill_pct": 1.0,
+   "n_bogus_openings_capped": 2,
+   "legacy_wave2": {
+    "enrolled": 3,
+    "capacity": 301,
+    "n_classes": 17,
+    "fill_pct": 1.0,
+    "n_bogus_openings_capped": 2
+   },
+   "diag": {
+    "n_raw": 17,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 17,
+    "n_in_current_session": 17
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 17 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:47:13 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 3,
+    "capacity": 301,
+    "n_classes": 17,
+    "fill_pct": 1.0,
+    "n_bogus_openings_capped": 2
+   },
+   "seat_floor": 1
+  },
+  "centralcoastgymnastics:1": {
+   "status": "ok",
+   "enrolled": 263,
+   "capacity": 441,
+   "n_classes": 84,
+   "fill_pct": 59.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 263,
+    "capacity": 441,
+    "n_classes": 84,
+    "fill_pct": 59.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 85,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 84,
+    "n_in_current_session": 84
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 84 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:47:21 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 496,
+    "capacity": 674,
+    "n_classes": 84,
+    "fill_pct": 73.6,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "flipcity:1": {
+   "status": "ok",
+   "enrolled": 30,
+   "capacity": 105,
+   "n_classes": 19,
+   "fill_pct": 28.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 32,
+    "capacity": 111,
+    "n_classes": 20,
+    "fill_pct": 28.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 24,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 20,
+    "n_in_current_session": 19
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 19 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:47:24 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 77,
+    "capacity": 152,
+    "n_classes": 19,
+    "fill_pct": 50.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "scottsdalegymnastics:1": {
+   "status": "ok",
+   "enrolled": 233,
+   "capacity": 376,
+   "n_classes": 96,
+   "fill_pct": 62.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 233,
+    "capacity": 376,
+    "n_classes": 96,
+    "fill_pct": 62.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 96,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 96,
+    "n_in_current_session": 96
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 96 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:47:32 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 625,
+    "capacity": 768,
+    "n_classes": 96,
+    "fill_pct": 81.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "apexgymnastics:1": {
+   "status": "probe_frozen",
+   "enrolled": null,
+   "pulled_at": "2026-12-07 05:47:33 CST"
+  },
+  "houstongymnastics:1": {
+   "status": "ok",
+   "enrolled": 485,
+   "capacity": 609,
+   "n_classes": 127,
+   "fill_pct": 79.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 668,
+    "capacity": 865,
+    "n_classes": 137,
+    "fill_pct": 77.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 137,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 137,
+    "n_in_current_session": 127
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 127 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:47:43 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 892,
+    "capacity": 1016,
+    "n_classes": 127,
+    "fill_pct": 87.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "jumpgym:1": {
+   "status": "ok",
+   "enrolled": 272,
+   "capacity": 288,
+   "n_classes": 78,
+   "fill_pct": 94.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 272,
+    "capacity": 288,
+    "n_classes": 78,
+    "fill_pct": 94.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 78,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 78,
+    "n_in_current_session": 78
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 78 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:47:47 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 608,
+    "capacity": 624,
+    "n_classes": 78,
+    "fill_pct": 97.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "texasstargymnastics:1": {
+   "status": "ok",
+   "enrolled": 105,
+   "capacity": 441,
+   "n_classes": 62,
+   "fill_pct": 23.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 105,
+    "capacity": 441,
+    "n_classes": 62,
+    "fill_pct": 23.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 62,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 62,
+    "n_in_current_session": 62
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 62 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:47:53 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 185,
+    "capacity": 521,
+    "n_classes": 62,
+    "fill_pct": 35.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "gforcegymnastics:1": {
+   "status": "ok",
+   "enrolled": 94,
+   "capacity": 258,
+   "n_classes": 42,
+   "fill_pct": 36.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 94,
+    "capacity": 258,
+    "n_classes": 42,
+    "fill_pct": 36.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 42,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 42,
+    "n_in_current_session": 42
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 42 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:48:03 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 206,
+    "capacity": 370,
+    "n_classes": 42,
+    "fill_pct": 55.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ddaalpharetta": {
+   "status": "ok",
+   "enrolled": 276,
+   "capacity": 524,
+   "n_classes": 111,
+   "fill_pct": 52.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 276,
+    "capacity": 524,
+    "n_classes": 111,
+    "fill_pct": 52.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 111,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 111,
+    "n_in_current_session": 111
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 111 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:48:13 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 640,
+    "capacity": 888,
+    "n_classes": 111,
+    "fill_pct": 72.1,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ddajerseyvillage": {
+   "status": "ok",
+   "enrolled": 202,
+   "capacity": 442,
+   "n_classes": 64,
+   "fill_pct": 45.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 202,
+    "capacity": 442,
+    "n_classes": 64,
+    "fill_pct": 45.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 64,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 64,
+    "n_in_current_session": 64
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 64 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:48:19 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 272,
+    "capacity": 512,
+    "n_classes": 64,
+    "fill_pct": 53.1,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ddasilverspring": {
+   "status": "ok",
+   "enrolled": 560,
+   "capacity": 762,
+   "n_classes": 116,
+   "fill_pct": 73.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 560,
+    "capacity": 762,
+    "n_classes": 116,
+    "fill_pct": 73.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 116,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 116,
+    "n_in_current_session": 116
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 116 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:48:29 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 726,
+    "capacity": 928,
+    "n_classes": 116,
+    "fill_pct": 78.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ddaspring": {
+   "status": "ok",
+   "enrolled": 356,
+   "capacity": 808,
+   "n_classes": 101,
+   "fill_pct": 44.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 356,
+    "capacity": 808,
+    "n_classes": 101,
+    "fill_pct": 44.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 101,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 101,
+    "n_in_current_session": 101
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 101 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:48:37 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 356,
+    "capacity": 808,
+    "n_classes": 101,
+    "fill_pct": 44.1,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ddgnaashburn": {
+   "status": "ok",
+   "enrolled": 330,
+   "capacity": 578,
+   "n_classes": 119,
+   "fill_pct": 57.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 330,
+    "capacity": 578,
+    "n_classes": 119,
+    "fill_pct": 57.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 119,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 119,
+    "n_in_current_session": 119
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 119 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:48:46 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 704,
+    "capacity": 952,
+    "n_classes": 119,
+    "fill_pct": 73.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ddgnaclarksburg": {
+   "status": "ok",
+   "enrolled": 173,
+   "capacity": 368,
+   "n_classes": 120,
+   "fill_pct": 47.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 173,
+    "capacity": 368,
+    "n_classes": 120,
+    "fill_pct": 47.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 120,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 120,
+    "n_in_current_session": 120
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 120 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:48:59 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 766,
+    "capacity": 961,
+    "n_classes": 120,
+    "fill_pct": 79.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ddgnacolumbia": {
+   "status": "ok",
+   "enrolled": 127,
+   "capacity": 206,
+   "n_classes": 105,
+   "fill_pct": 61.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 127,
+    "capacity": 206,
+    "n_classes": 105,
+    "fill_pct": 61.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 105,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 105,
+    "n_in_current_session": 105
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 105 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:49:11 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 761,
+    "capacity": 840,
+    "n_classes": 105,
+    "fill_pct": 90.6,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ddgnarockville": {
+   "status": "ok",
+   "enrolled": 314,
+   "capacity": 562,
+   "n_classes": 196,
+   "fill_pct": 55.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 314,
+    "capacity": 562,
+    "n_classes": 196,
+    "fill_pct": 55.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 196,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 196,
+    "n_in_current_session": 196
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 196 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:49:32 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1320,
+    "capacity": 1568,
+    "n_classes": 196,
+    "fill_pct": 84.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "usaninjabristol": {
+   "status": "ok",
+   "enrolled": 10,
+   "capacity": 109,
+   "n_classes": 10,
+   "fill_pct": 9.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 10,
+    "capacity": 109,
+    "n_classes": 10,
+    "fill_pct": 9.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 10,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 10,
+    "n_in_current_session": 10
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 10 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:49:34 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 17,
+    "capacity": 116,
+    "n_classes": 10,
+    "fill_pct": 14.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "usaninjaleander": {
+   "status": "ok",
+   "enrolled": 88,
+   "capacity": 191,
+   "n_classes": 22,
+   "fill_pct": 46.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 88,
+    "capacity": 191,
+    "n_classes": 22,
+    "fill_pct": 46.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 22,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 22,
+    "n_in_current_session": 22
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 22 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:49:38 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 109,
+    "capacity": 212,
+    "n_classes": 22,
+    "fill_pct": 51.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "usaninjanorthsanantonio": {
+   "status": "ok",
+   "enrolled": 73,
+   "capacity": 277,
+   "n_classes": 23,
+   "fill_pct": 26.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 73,
+    "capacity": 277,
+    "n_classes": 23,
+    "fill_pct": 26.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 23,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 23,
+    "n_in_current_session": 23
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 23 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:49:41 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 73,
+    "capacity": 277,
+    "n_classes": 23,
+    "fill_pct": 26.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "usaninjaroysecity": {
+   "status": "ok",
+   "enrolled": 21,
+   "capacity": 201,
+   "n_classes": 28,
+   "fill_pct": 10.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 21,
+    "capacity": 201,
+    "n_classes": 28,
+    "fill_pct": 10.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 28,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 28,
+    "n_in_current_session": 28
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 28 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:49:44 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 64,
+    "capacity": 244,
+    "n_classes": 28,
+    "fill_pct": 26.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "usaninjasanjose": {
+   "status": "ok",
+   "enrolled": 51,
+   "capacity": 193,
+   "n_classes": 43,
+   "fill_pct": 26.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 51,
+    "capacity": 193,
+    "n_classes": 43,
+    "fill_pct": 26.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 43,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 43,
+    "n_in_current_session": 43
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 43 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:49:48 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 216,
+    "capacity": 358,
+    "n_classes": 43,
+    "fill_pct": 60.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "usaninjawebster": {
+   "status": "ok",
+   "enrolled": 30,
+   "capacity": 122,
+   "n_classes": 18,
+   "fill_pct": 24.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 30,
+    "capacity": 122,
+    "n_classes": 18,
+    "fill_pct": 24.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 20,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 18,
+    "n_in_current_session": 18
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 18 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:49:52 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 55,
+    "capacity": 147,
+    "n_classes": 18,
+    "fill_pct": 37.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "goldmedalhuntington:1": {
+   "status": "ok",
+   "enrolled": 1244,
+   "capacity": 2428,
+   "n_classes": 129,
+   "fill_pct": 51.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 1244,
+    "capacity": 2428,
+    "n_classes": 129,
+    "fill_pct": 51.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 143,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 129,
+    "n_in_current_session": 129
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 129 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:49:56 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1256,
+    "capacity": 2440,
+    "n_classes": 129,
+    "fill_pct": 51.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "goldmedalcentereach:1": {
+   "status": "ok",
+   "enrolled": 1382,
+   "capacity": 1872,
+   "n_classes": 116,
+   "fill_pct": 73.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 1382,
+    "capacity": 1872,
+    "n_classes": 116,
+    "fill_pct": 73.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 127,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 116,
+    "n_in_current_session": 116
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 116 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:50:01 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1392,
+    "capacity": 1882,
+    "n_classes": 116,
+    "fill_pct": 74.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "goldmedalrockypoint:1": {
+   "status": "ok",
+   "enrolled": 326,
+   "capacity": 504,
+   "n_classes": 80,
+   "fill_pct": 64.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 326,
+    "capacity": 504,
+    "n_classes": 80,
+    "fill_pct": 64.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 93,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 80,
+    "n_in_current_session": 80
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 80 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:50:04 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 462,
+    "capacity": 640,
+    "n_classes": 80,
+    "fill_pct": 72.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "goldmedalsmithtown:11": {
+   "status": "ok",
+   "enrolled": 968,
+   "capacity": 1319,
+   "n_classes": 108,
+   "fill_pct": 73.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 968,
+    "capacity": 1319,
+    "n_classes": 108,
+    "fill_pct": 73.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 121,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 108,
+    "n_in_current_session": 108
+   },
+   "location_id_used": 11,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 108 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:50:09 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 968,
+    "capacity": 1319,
+    "n_classes": 108,
+    "fill_pct": 73.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "goldmedalgardencity:1": {
+   "status": "ok",
+   "enrolled": 443,
+   "capacity": 760,
+   "n_classes": 123,
+   "fill_pct": 58.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 443,
+    "capacity": 760,
+    "n_classes": 123,
+    "fill_pct": 58.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 136,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 123,
+    "n_in_current_session": 123
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 123 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:50:13 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 747,
+    "capacity": 1064,
+    "n_classes": 123,
+    "fill_pct": 70.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "goldmedallevittown:1": {
+   "status": "ok",
+   "enrolled": 636,
+   "capacity": 1298,
+   "n_classes": 118,
+   "fill_pct": 49.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 636,
+    "capacity": 1298,
+    "n_classes": 118,
+    "fill_pct": 49.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 126,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 118,
+    "n_in_current_session": 118
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 118 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:50:18 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 636,
+    "capacity": 1298,
+    "n_classes": 118,
+    "fill_pct": 49.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "goldmedalshorthills:1": {
+   "status": "ok",
+   "enrolled": 1001,
+   "capacity": 1666,
+   "n_classes": 160,
+   "fill_pct": 60.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 1001,
+    "capacity": 1666,
+    "n_classes": 160,
+    "fill_pct": 60.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 183,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 160,
+    "n_in_current_session": 160
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 160 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:50:24 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1071,
+    "capacity": 1736,
+    "n_classes": 160,
+    "fill_pct": 61.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "gyminnykids:1": {
+   "status": "ok",
+   "enrolled": 1265,
+   "capacity": 1935,
+   "n_classes": 246,
+   "fill_pct": 65.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 1265,
+    "capacity": 1935,
+    "n_classes": 246,
+    "fill_pct": 65.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 246,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 246,
+    "n_in_current_session": 246
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 246 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:50:51 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1342,
+    "capacity": 2012,
+    "n_classes": 246,
+    "fill_pct": 66.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "gyminnykidspoway:1": {
+   "status": "ok",
+   "enrolled": 699,
+   "capacity": 1038,
+   "n_classes": 155,
+   "fill_pct": 67.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 699,
+    "capacity": 1038,
+    "n_classes": 155,
+    "fill_pct": 67.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 155,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 155,
+    "n_in_current_session": 155
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 155 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:51:03 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 950,
+    "capacity": 1289,
+    "n_classes": 155,
+    "fill_pct": 73.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "gyminnykidscarlsbad:1": {
+   "status": "ok",
+   "enrolled": 930,
+   "capacity": 1294,
+   "n_classes": 181,
+   "fill_pct": 71.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 930,
+    "capacity": 1294,
+    "n_classes": 181,
+    "fill_pct": 71.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 181,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 181,
+    "n_in_current_session": 181
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 181 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:51:18 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1107,
+    "capacity": 1471,
+    "n_classes": 181,
+    "fill_pct": 75.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "gyminnykidslacosta:1": {
+   "status": "ok",
+   "enrolled": 1158,
+   "capacity": 1493,
+   "n_classes": 246,
+   "fill_pct": 77.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 1158,
+    "capacity": 1493,
+    "n_classes": 246,
+    "fill_pct": 77.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 246,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 246,
+    "n_in_current_session": 246
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 246 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:51:35 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1728,
+    "capacity": 2063,
+    "n_classes": 246,
+    "fill_pct": 83.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "gyminnykidslajolla:1": {
+   "status": "ok",
+   "enrolled": 304,
+   "capacity": 463,
+   "n_classes": 72,
+   "fill_pct": 65.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 304,
+    "capacity": 463,
+    "n_classes": 72,
+    "fill_pct": 65.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 72,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 72,
+    "n_in_current_session": 72
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 72 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:51:42 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 417,
+    "capacity": 576,
+    "n_classes": 72,
+    "fill_pct": 72.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "gyminnykidstrc:1": {
+   "status": "ok",
+   "enrolled": 612,
+   "capacity": 711,
+   "n_classes": 104,
+   "fill_pct": 86.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 612,
+    "capacity": 711,
+    "n_classes": 104,
+    "fill_pct": 86.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 104,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 104,
+    "n_in_current_session": 104
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 104 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:51:50 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 763,
+    "capacity": 862,
+    "n_classes": 104,
+    "fill_pct": 88.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "headoverheels:15": {
+   "status": "ok",
+   "enrolled": 51,
+   "capacity": 257,
+   "n_classes": 117,
+   "fill_pct": 19.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 51,
+    "capacity": 257,
+    "n_classes": 117,
+    "fill_pct": 19.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 117,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 117,
+    "n_in_current_session": 117
+   },
+   "location_id_used": 15,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 117 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:52:01 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 730,
+    "capacity": 936,
+    "n_classes": 117,
+    "fill_pct": 78.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "headoverheels:1": {
+   "status": "ok",
+   "enrolled": 109,
+   "capacity": 304,
+   "n_classes": 133,
+   "fill_pct": 35.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 109,
+    "capacity": 304,
+    "n_classes": 133,
+    "fill_pct": 35.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 133,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 133,
+    "n_in_current_session": 133
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 133 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:52:10 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 869,
+    "capacity": 1064,
+    "n_classes": 133,
+    "fill_pct": 81.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "headoverheels:14": {
+   "status": "ok",
+   "enrolled": 123,
+   "capacity": 523,
+   "n_classes": 144,
+   "fill_pct": 23.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 123,
+    "capacity": 523,
+    "n_classes": 144,
+    "fill_pct": 23.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 144,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 144,
+    "n_in_current_session": 144
+   },
+   "location_id_used": 14,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 144 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:52:19 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 772,
+    "capacity": 1172,
+    "n_classes": 144,
+    "fill_pct": 65.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "headoverheels:16": {
+   "status": "ok",
+   "enrolled": 31,
+   "capacity": 195,
+   "n_classes": 44,
+   "fill_pct": 15.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 31,
+    "capacity": 195,
+    "n_classes": 44,
+    "fill_pct": 15.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 44,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 44,
+    "n_in_current_session": 44
+   },
+   "location_id_used": 16,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 44 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:52:23 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 188,
+    "capacity": 352,
+    "n_classes": 44,
+    "fill_pct": 53.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "headoverheelsgym:1": {
+   "status": "ok",
+   "enrolled": 523,
+   "capacity": 643,
+   "n_classes": 142,
+   "fill_pct": 81.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 523,
+    "capacity": 643,
+    "n_classes": 142,
+    "fill_pct": 81.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 149,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 142,
+    "n_in_current_session": 142
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 142 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:52:28 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1026,
+    "capacity": 1146,
+    "n_classes": 142,
+    "fill_pct": 89.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "breauna:1": {
+   "status": "ok",
+   "enrolled": 97,
+   "capacity": 204,
+   "n_classes": 30,
+   "fill_pct": 47.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 97,
+    "capacity": 204,
+    "n_classes": 30,
+    "fill_pct": 47.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 30,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 30,
+    "n_in_current_session": 30
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 30 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:52:31 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 133,
+    "capacity": 240,
+    "n_classes": 30,
+    "fill_pct": 55.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ultimateninjasacademyfortmyers:1": {
+   "status": "ok",
+   "enrolled": 187,
+   "capacity": 367,
+   "n_classes": 30,
+   "fill_pct": 51.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 187,
+    "capacity": 367,
+    "n_classes": 30,
+    "fill_pct": 51.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 30,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 30,
+    "n_in_current_session": 30
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 30 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:52:35 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 194,
+    "capacity": 374,
+    "n_classes": 30,
+    "fill_pct": 51.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ultimateninjasacademyloveland:1": {
+   "status": "ok",
+   "enrolled": 152,
+   "capacity": 411,
+   "n_classes": 44,
+   "fill_pct": 37.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 152,
+    "capacity": 411,
+    "n_classes": 44,
+    "fill_pct": 37.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 44,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 44,
+    "n_in_current_session": 44
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 44 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:52:39 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 161,
+    "capacity": 420,
+    "n_classes": 44,
+    "fill_pct": 38.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ultimateninjasdeerfield:1": {
+   "status": "ok",
+   "enrolled": 169,
+   "capacity": 830,
+   "n_classes": 45,
+   "fill_pct": 20.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 169,
+    "capacity": 830,
+    "n_classes": 45,
+    "fill_pct": 20.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 45,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 45,
+    "n_in_current_session": 45
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 45 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:52:44 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 191,
+    "capacity": 852,
+    "n_classes": 45,
+    "fill_pct": 22.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ultimateninjasl:5": {
+   "status": "ok",
+   "enrolled": 272,
+   "capacity": 519,
+   "n_classes": 69,
+   "fill_pct": 52.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 272,
+    "capacity": 519,
+    "n_classes": 69,
+    "fill_pct": 52.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 69,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 69,
+    "n_in_current_session": 69
+   },
+   "location_id_used": 5,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 69 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:52:48 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 305,
+    "capacity": 552,
+    "n_classes": 69,
+    "fill_pct": 55.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ultimateninjasn:2": {
+   "status": "ok",
+   "enrolled": 303,
+   "capacity": 482,
+   "n_classes": 77,
+   "fill_pct": 62.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 303,
+    "capacity": 482,
+    "n_classes": 77,
+    "fill_pct": 62.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 77,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 77,
+    "n_in_current_session": 77
+   },
+   "location_id_used": 2,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 77 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:52:55 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 437,
+    "capacity": 616,
+    "n_classes": 77,
+    "fill_pct": 70.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ultimateninjasnoblesville:1": {
+   "status": "ok",
+   "enrolled": 365,
+   "capacity": 566,
+   "n_classes": 58,
+   "fill_pct": 64.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 365,
+    "capacity": 566,
+    "n_classes": 58,
+    "fill_pct": 64.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 58,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 58,
+    "n_in_current_session": 58
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 58 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:02 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 399,
+    "capacity": 600,
+    "n_classes": 58,
+    "fill_pct": 66.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ultimateninjasnorthshore:1": {
+   "status": "ok",
+   "enrolled": 442,
+   "capacity": 737,
+   "n_classes": 61,
+   "fill_pct": 60.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 442,
+    "capacity": 737,
+    "n_classes": 61,
+    "fill_pct": 60.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 62,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 61,
+    "n_in_current_session": 61
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 61 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:09 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 442,
+    "capacity": 737,
+    "n_classes": 61,
+    "fill_pct": 60.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ultimateninjasoc:5": {
+   "status": "ok",
+   "enrolled": 359,
+   "capacity": 483,
+   "n_classes": 81,
+   "fill_pct": 74.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 359,
+    "capacity": 483,
+    "n_classes": 81,
+    "fill_pct": 74.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 81,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 81,
+    "n_in_current_session": 81
+   },
+   "location_id_used": 5,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 81 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:16 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 549,
+    "capacity": 673,
+    "n_classes": 81,
+    "fill_pct": 81.6,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "unabarrington:1": {
+   "status": "ok",
+   "enrolled": 85,
+   "capacity": 325,
+   "n_classes": 40,
+   "fill_pct": 26.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 85,
+    "capacity": 325,
+    "n_classes": 40,
+    "fill_pct": 26.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 40,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 40,
+    "n_in_current_session": 40
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 40 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:19 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 88,
+    "capacity": 328,
+    "n_classes": 40,
+    "fill_pct": 26.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "unacademynaperville:1": {
+   "status": "ok",
+   "enrolled": 168,
+   "capacity": 274,
+   "n_classes": 39,
+   "fill_pct": 61.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 168,
+    "capacity": 274,
+    "n_classes": 39,
+    "fill_pct": 61.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 39,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 39,
+    "n_in_current_session": 39
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 39 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:23 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 226,
+    "capacity": 332,
+    "n_classes": 39,
+    "fill_pct": 68.1,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "unchesterfield:1": {
+   "status": "ok",
+   "enrolled": 489,
+   "capacity": 896,
+   "n_classes": 78,
+   "fill_pct": 54.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 489,
+    "capacity": 896,
+    "n_classes": 78,
+    "fill_pct": 54.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 78,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 78,
+    "n_in_current_session": 78
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 78 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:30 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 516,
+    "capacity": 923,
+    "n_classes": 78,
+    "fill_pct": 55.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "ninjakaty": {
+   "status": "ok",
+   "enrolled": 23,
+   "capacity": 132,
+   "n_classes": 21,
+   "fill_pct": 17.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 23,
+    "capacity": 132,
+    "n_classes": 21,
+    "fill_pct": 17.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 23,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 21,
+    "n_in_current_session": 21
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 21 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:33 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 81,
+    "capacity": 190,
+    "n_classes": 21,
+    "fill_pct": 42.6,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "usaninjacincinnati": {
+   "status": "ok",
+   "enrolled": 60,
+   "capacity": 414,
+   "n_classes": 18,
+   "fill_pct": 14.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 60,
+    "capacity": 414,
+    "n_classes": 18,
+    "fill_pct": 14.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 18,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 18,
+    "n_in_current_session": 18
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 18 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:36 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 60,
+    "capacity": 414,
+    "n_classes": 18,
+    "fill_pct": 14.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "usaninjadurham": {
+   "status": "ok",
+   "enrolled": 46,
+   "capacity": 305,
+   "n_classes": 41,
+   "fill_pct": 15.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 46,
+    "capacity": 305,
+    "n_classes": 41,
+    "fill_pct": 15.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 41,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 41,
+    "n_in_current_session": 41
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 41 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:40 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 184,
+    "capacity": 443,
+    "n_classes": 41,
+    "fill_pct": 41.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "usaninjanorton": {
+   "status": "ok",
+   "enrolled": 118,
+   "capacity": 241,
+   "n_classes": 28,
+   "fill_pct": 49.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 118,
+    "capacity": 241,
+    "n_classes": 28,
+    "fill_pct": 49.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 28,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 28,
+    "n_in_current_session": 28
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 28 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:44 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 133,
+    "capacity": 256,
+    "n_classes": 28,
+    "fill_pct": 52.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "usaninjasouthington": {
+   "status": "ok",
+   "enrolled": 124,
+   "capacity": 340,
+   "n_classes": 34,
+   "fill_pct": 36.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 124,
+    "capacity": 340,
+    "n_classes": 34,
+    "fill_pct": 36.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 34,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 34,
+    "n_in_current_session": 34
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 34 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:47 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 147,
+    "capacity": 363,
+    "n_classes": 34,
+    "fill_pct": 40.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "usaninjasugarland": {
+   "status": "ok",
+   "enrolled": 40,
+   "capacity": 222,
+   "n_classes": 28,
+   "fill_pct": 18.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 40,
+    "capacity": 222,
+    "n_classes": 28,
+    "fill_pct": 18.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 28,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 28,
+    "n_in_current_session": 28
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 28 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:50 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 88,
+    "capacity": 270,
+    "n_classes": 28,
+    "fill_pct": 32.6,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "usaninjawoodstock": {
+   "status": "ok",
+   "enrolled": 146,
+   "capacity": 307,
+   "n_classes": 43,
+   "fill_pct": 47.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 146,
+    "capacity": 307,
+    "n_classes": 43,
+    "fill_pct": 47.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 43,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 43,
+    "n_in_current_session": 43
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor1_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 43 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:53:54 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 194,
+    "capacity": 355,
+    "n_classes": 43,
+    "fill_pct": 54.6,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 1
+  },
+  "allamericangymnastics:1": {
+   "status": "ok",
+   "enrolled": 579,
+   "capacity": 976,
+   "n_classes": 122,
+   "fill_pct": 59.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 301,
+    "capacity": 698,
+    "n_classes": 122,
+    "fill_pct": 43.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 122,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 122,
+    "n_in_current_session": 122
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 122 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:54:00 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 579,
+    "capacity": 976,
+    "n_classes": 122,
+    "fill_pct": 59.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "stlouisspirits:1": {
+   "status": "ok_no_lesson_classes",
+   "enrolled": 0,
+   "capacity": 0,
+   "n_classes": 0,
+   "fill_pct": null,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 0,
+    "capacity": 0,
+    "n_classes": 0,
+    "fill_pct": null,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 60,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 0,
+    "n_in_current_session": 0
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 0 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:54:07 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 0,
+    "capacity": 0,
+    "n_classes": 0,
+    "fill_pct": null,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "teamcentral:1": {
+   "status": "ok",
+   "enrolled": 835,
+   "capacity": 1068,
+   "n_classes": 131,
+   "fill_pct": 78.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 366,
+    "capacity": 599,
+    "n_classes": 131,
+    "fill_pct": 61.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 133,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 131,
+    "n_in_current_session": 131
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 131 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:54:12 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 835,
+    "capacity": 1068,
+    "n_classes": 131,
+    "fill_pct": 78.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "olympiadchesterfield:1": {
+   "status": "ok",
+   "enrolled": 142,
+   "capacity": 256,
+   "n_classes": 32,
+   "fill_pct": 55.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 50,
+    "capacity": 164,
+    "n_classes": 32,
+    "fill_pct": 30.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 32,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 32,
+    "n_in_current_session": 32
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 32 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:54:14 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 142,
+    "capacity": 256,
+    "n_classes": 32,
+    "fill_pct": 55.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "olympiadmidrivers:1": {
+   "status": "ok",
+   "enrolled": 986,
+   "capacity": 1249,
+   "n_classes": 155,
+   "fill_pct": 78.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 607,
+    "capacity": 870,
+    "n_classes": 155,
+    "fill_pct": 69.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 155,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 155,
+    "n_in_current_session": 155
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 155 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:54:23 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 986,
+    "capacity": 1249,
+    "n_classes": 155,
+    "fill_pct": 78.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "olympiadwest:1": {
+   "status": "ok",
+   "enrolled": 1415,
+   "capacity": 1744,
+   "n_classes": 218,
+   "fill_pct": 81.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 692,
+    "capacity": 1021,
+    "n_classes": 218,
+    "fill_pct": 67.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 219,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 218,
+    "n_in_current_session": 218
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 218 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:54:31 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1415,
+    "capacity": 1744,
+    "n_classes": 218,
+    "fill_pct": 81.1,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "olympiadellisville:1": {
+   "status": "ok",
+   "enrolled": 666,
+   "capacity": 939,
+   "n_classes": 115,
+   "fill_pct": 70.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 377,
+    "capacity": 650,
+    "n_classes": 115,
+    "fill_pct": 58.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 115,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 115,
+    "n_in_current_session": 115
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 115 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:54:40 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 666,
+    "capacity": 939,
+    "n_classes": 115,
+    "fill_pct": 70.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "olympiadfestus:1": {
+   "status": "ok",
+   "enrolled": 272,
+   "capacity": 408,
+   "n_classes": 51,
+   "fill_pct": 66.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 128,
+    "capacity": 264,
+    "n_classes": 51,
+    "fill_pct": 48.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 51,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 51,
+    "n_in_current_session": 51
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 51 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:54:43 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 272,
+    "capacity": 408,
+    "n_classes": 51,
+    "fill_pct": 66.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "olympiarockhill:1": {
+   "status": "ok",
+   "enrolled": 832,
+   "capacity": 904,
+   "n_classes": 113,
+   "fill_pct": 92.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 281,
+    "capacity": 353,
+    "n_classes": 113,
+    "fill_pct": 79.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 113,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 113,
+    "n_in_current_session": 113
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 113 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:54:49 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 832,
+    "capacity": 904,
+    "n_classes": 113,
+    "fill_pct": 92.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "asiallen:1": {
+   "status": "ok",
+   "enrolled": 1887,
+   "capacity": 2216,
+   "n_classes": 277,
+   "fill_pct": 85.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 873,
+    "capacity": 1202,
+    "n_classes": 277,
+    "fill_pct": 72.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 277,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 277,
+    "n_in_current_session": 277
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 277 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:55:14 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1887,
+    "capacity": 2216,
+    "n_classes": 277,
+    "fill_pct": 85.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "asiarlington:1": {
+   "status": "ok",
+   "enrolled": 1948,
+   "capacity": 2224,
+   "n_classes": 278,
+   "fill_pct": 87.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 928,
+    "capacity": 1204,
+    "n_classes": 278,
+    "fill_pct": 77.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 278,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 278,
+    "n_in_current_session": 278
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 278 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:55:41 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1948,
+    "capacity": 2224,
+    "n_classes": 278,
+    "fill_pct": 87.6,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "asifirewheel:1": {
+   "status": "ok",
+   "enrolled": 1288,
+   "capacity": 1568,
+   "n_classes": 196,
+   "fill_pct": 82.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 505,
+    "capacity": 785,
+    "n_classes": 196,
+    "fill_pct": 64.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 196,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 196,
+    "n_in_current_session": 196
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 196 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:55:58 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1288,
+    "capacity": 1568,
+    "n_classes": 196,
+    "fill_pct": 82.1,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "asikeller:1": {
+   "status": "ok",
+   "enrolled": 1592,
+   "capacity": 2016,
+   "n_classes": 252,
+   "fill_pct": 79.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 994,
+    "capacity": 1418,
+    "n_classes": 252,
+    "fill_pct": 70.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 252,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 252,
+    "n_in_current_session": 252
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 252 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:56:21 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1592,
+    "capacity": 2016,
+    "n_classes": 252,
+    "fill_pct": 79.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "asilakewood:1": {
+   "status": "ok",
+   "enrolled": 2193,
+   "capacity": 2512,
+   "n_classes": 314,
+   "fill_pct": 87.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 983,
+    "capacity": 1302,
+    "n_classes": 314,
+    "fill_pct": 75.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 314,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 314,
+    "n_in_current_session": 314
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 314 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:56:53 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 2193,
+    "capacity": 2512,
+    "n_classes": 314,
+    "fill_pct": 87.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "asimesquite:1": {
+   "status": "ok",
+   "enrolled": 1227,
+   "capacity": 1488,
+   "n_classes": 186,
+   "fill_pct": 82.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 623,
+    "capacity": 884,
+    "n_classes": 186,
+    "fill_pct": 70.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 186,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 186,
+    "n_in_current_session": 186
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 186 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:57:10 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1227,
+    "capacity": 1488,
+    "n_classes": 186,
+    "fill_pct": 82.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "asiparklane:1": {
+   "status": "ok",
+   "enrolled": 1636,
+   "capacity": 1952,
+   "n_classes": 244,
+   "fill_pct": 83.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 981,
+    "capacity": 1297,
+    "n_classes": 244,
+    "fill_pct": 75.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 244,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 244,
+    "n_in_current_session": 244
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 244 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:57:21 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1636,
+    "capacity": 1952,
+    "n_classes": 244,
+    "fill_pct": 83.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "asiplanowest:1": {
+   "status": "ok",
+   "enrolled": 1518,
+   "capacity": 1760,
+   "n_classes": 220,
+   "fill_pct": 86.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 777,
+    "capacity": 1019,
+    "n_classes": 220,
+    "fill_pct": 76.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 220,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 220,
+    "n_in_current_session": 220
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 220 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:57:42 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1518,
+    "capacity": 1760,
+    "n_classes": 220,
+    "fill_pct": 86.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "asirockwall:1": {
+   "status": "ok",
+   "enrolled": 1041,
+   "capacity": 1320,
+   "n_classes": 165,
+   "fill_pct": 78.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 497,
+    "capacity": 776,
+    "n_classes": 165,
+    "fill_pct": 64.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 165,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 165,
+    "n_in_current_session": 165
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 165 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:57:55 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1041,
+    "capacity": 1320,
+    "n_classes": 165,
+    "fill_pct": 78.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "irvinggymnastics:1": {
+   "status": "ok",
+   "enrolled": 448,
+   "capacity": 661,
+   "n_classes": 81,
+   "fill_pct": 67.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 240,
+    "capacity": 453,
+    "n_classes": 81,
+    "fill_pct": 53.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 81,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 81,
+    "n_in_current_session": 81
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 81 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:58:05 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 448,
+    "capacity": 661,
+    "n_classes": 81,
+    "fill_pct": 67.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "kpopdancedallas:1": {
+   "status": "ok",
+   "enrolled": 47,
+   "capacity": 600,
+   "n_classes": 15,
+   "fill_pct": 7.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 58,
+    "capacity": 960,
+    "n_classes": 24,
+    "fill_pct": 6.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 24,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 24,
+    "n_in_current_session": 15
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 15 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:58:08 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 47,
+    "capacity": 600,
+    "n_classes": 15,
+    "fill_pct": 7.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "rockwallgymnastics:1": {
+   "status": "ok",
+   "enrolled": 481,
+   "capacity": 688,
+   "n_classes": 86,
+   "fill_pct": 69.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 290,
+    "capacity": 497,
+    "n_classes": 86,
+    "fill_pct": 58.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 86,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 86,
+    "n_in_current_session": 86
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 86 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:58:13 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 481,
+    "capacity": 688,
+    "n_classes": 86,
+    "fill_pct": 69.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "whiterocktumble:1": {
+   "status": "ok",
+   "enrolled": 437,
+   "capacity": 626,
+   "n_classes": 72,
+   "fill_pct": 69.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 255,
+    "capacity": 444,
+    "n_classes": 72,
+    "fill_pct": 57.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 79,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 72,
+    "n_in_current_session": 72
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 72 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:58:18 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 437,
+    "capacity": 626,
+    "n_classes": 72,
+    "fill_pct": 69.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "asiwoodlands:1": {
+   "status": "ok",
+   "enrolled": 1042,
+   "capacity": 1272,
+   "n_classes": 159,
+   "fill_pct": 81.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 553,
+    "capacity": 783,
+    "n_classes": 159,
+    "fill_pct": 70.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 159,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 159,
+    "n_in_current_session": 159
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 159 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:58:32 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1042,
+    "capacity": 1272,
+    "n_classes": 159,
+    "fill_pct": 81.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "austinelitegymnastics:1": {
+   "status": "probe_frozen",
+   "enrolled": null,
+   "pulled_at": "2026-12-07 05:58:32 CST"
+  },
+  "capgymroundrock:1": {
+   "status": "ok",
+   "enrolled": 448,
+   "capacity": 544,
+   "n_classes": 68,
+   "fill_pct": 82.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 315,
+    "capacity": 411,
+    "n_classes": 68,
+    "fill_pct": 76.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 68,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 68,
+    "n_in_current_session": 68
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 68 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:58:38 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 448,
+    "capacity": 544,
+    "n_classes": 68,
+    "fill_pct": 82.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "crenshaws:1": {
+   "status": "ok",
+   "enrolled": 508,
+   "capacity": 856,
+   "n_classes": 49,
+   "fill_pct": 59.3,
+   "n_bogus_openings_capped": 1,
+   "legacy_wave2": {
+    "enrolled": 467,
+    "capacity": 815,
+    "n_classes": 49,
+    "fill_pct": 57.3,
+    "n_bogus_openings_capped": 1
+   },
+   "diag": {
+    "n_raw": 57,
+    "n_swim_rows_dropped": 8,
+    "n_after_skip": 49,
+    "n_in_current_session": 49
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 49 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:58:44 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 508,
+    "capacity": 856,
+    "n_classes": 49,
+    "fill_pct": 59.3,
+    "n_bogus_openings_capped": 1
+   },
+   "seat_floor": 8
+  },
+  "nationalelitegym:2": {
+   "status": "ok",
+   "enrolled": 634,
+   "capacity": 868,
+   "n_classes": 106,
+   "fill_pct": 73.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 397,
+    "capacity": 631,
+    "n_classes": 106,
+    "fill_pct": 62.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 106,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 106,
+    "n_in_current_session": 106
+   },
+   "location_id_used": 2,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 106 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:58:52 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 634,
+    "capacity": 868,
+    "n_classes": 106,
+    "fill_pct": 73.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "gymofsa:1": {
+   "status": "ok",
+   "enrolled": 278,
+   "capacity": 648,
+   "n_classes": 59,
+   "fill_pct": 42.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 251,
+    "capacity": 621,
+    "n_classes": 59,
+    "fill_pct": 40.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 59,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 59,
+    "n_in_current_session": 59
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 59 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:58:58 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 278,
+    "capacity": 648,
+    "n_classes": 59,
+    "fill_pct": 42.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "ogcspeed6925:1": {
+   "status": "ok",
+   "enrolled": 355,
+   "capacity": 538,
+   "n_classes": 65,
+   "fill_pct": 66.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 134,
+    "capacity": 784,
+    "n_classes": 128,
+    "fill_pct": 17.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 128,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 128,
+    "n_in_current_session": 65
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 65 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:59:06 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 355,
+    "capacity": 538,
+    "n_classes": 65,
+    "fill_pct": 66.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "sunburstboerne:1": {
+   "status": "ok",
+   "enrolled": 324,
+   "capacity": 552,
+   "n_classes": 69,
+   "fill_pct": 58.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 305,
+    "capacity": 533,
+    "n_classes": 69,
+    "fill_pct": 57.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 78,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 69,
+    "n_in_current_session": 69
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 69 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:59:10 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 324,
+    "capacity": 552,
+    "n_classes": 69,
+    "fill_pct": 58.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "sunburstgym:1": {
+   "status": "ok",
+   "enrolled": 553,
+   "capacity": 720,
+   "n_classes": 90,
+   "fill_pct": 76.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 368,
+    "capacity": 535,
+    "n_classes": 90,
+    "fill_pct": 68.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 90,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 90,
+    "n_in_current_session": 90
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 90 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:59:13 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 553,
+    "capacity": 720,
+    "n_classes": 90,
+    "fill_pct": 76.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "gymworldofga:2": {
+   "status": "ok",
+   "enrolled": 506,
+   "capacity": 736,
+   "n_classes": 92,
+   "fill_pct": 68.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 321,
+    "capacity": 551,
+    "n_classes": 92,
+    "fill_pct": 58.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 92,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 92,
+    "n_in_current_session": 92
+   },
+   "location_id_used": 2,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 92 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:59:21 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 506,
+    "capacity": 736,
+    "n_classes": 92,
+    "fill_pct": 68.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "gymworldofga:1": {
+   "status": "ok",
+   "enrolled": 620,
+   "capacity": 776,
+   "n_classes": 97,
+   "fill_pct": 79.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 410,
+    "capacity": 566,
+    "n_classes": 97,
+    "fill_pct": 72.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 97,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 97,
+    "n_in_current_session": 97
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 97 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:59:29 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 620,
+    "capacity": 776,
+    "n_classes": 97,
+    "fill_pct": 79.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "carolinaflipz:1": {
+   "status": "ok",
+   "enrolled": 467,
+   "capacity": 560,
+   "n_classes": 70,
+   "fill_pct": 83.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 433,
+    "capacity": 526,
+    "n_classes": 70,
+    "fill_pct": 82.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 70,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 70,
+    "n_in_current_session": 70
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 70 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:59:34 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 467,
+    "capacity": 560,
+    "n_classes": 70,
+    "fill_pct": 83.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "carolinaninjaacademy:1": {
+   "status": "ok",
+   "enrolled": 151,
+   "capacity": 247,
+   "n_classes": 28,
+   "fill_pct": 61.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 140,
+    "capacity": 236,
+    "n_classes": 28,
+    "fill_pct": 59.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 29,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 28,
+    "n_in_current_session": 28
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 28 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:59:37 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 151,
+    "capacity": 247,
+    "n_classes": 28,
+    "fill_pct": 61.1,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "charlottegymnastics:1": {
+   "status": "ok",
+   "enrolled": 329,
+   "capacity": 842,
+   "n_classes": 53,
+   "fill_pct": 39.1,
+   "n_bogus_openings_capped": 7,
+   "legacy_wave2": {
+    "enrolled": 319,
+    "capacity": 832,
+    "n_classes": 53,
+    "fill_pct": 38.3,
+    "n_bogus_openings_capped": 7
+   },
+   "diag": {
+    "n_raw": 59,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 53,
+    "n_in_current_session": 53
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 53 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:59:42 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 329,
+    "capacity": 842,
+    "n_classes": 53,
+    "fill_pct": 39.1,
+    "n_bogus_openings_capped": 7
+   },
+   "seat_floor": 8
+  },
+  "charlottegymnasticsteam:1": {
+   "status": "ok",
+   "enrolled": 0,
+   "capacity": 640,
+   "n_classes": 16,
+   "fill_pct": 0.0,
+   "n_bogus_openings_capped": 16,
+   "legacy_wave2": {
+    "enrolled": 0,
+    "capacity": 640,
+    "n_classes": 16,
+    "fill_pct": 0.0,
+    "n_bogus_openings_capped": 16
+   },
+   "diag": {
+    "n_raw": 18,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 16,
+    "n_in_current_session": 16
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 16 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:59:44 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 0,
+    "capacity": 640,
+    "n_classes": 16,
+    "fill_pct": 0.0,
+    "n_bogus_openings_capped": 16
+   },
+   "seat_floor": 8
+  },
+  "bullcitygymnastics:1": {
+   "status": "ok",
+   "enrolled": 401,
+   "capacity": 606,
+   "n_classes": 69,
+   "fill_pct": 66.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 352,
+    "capacity": 557,
+    "n_classes": 69,
+    "fill_pct": 63.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 69,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 69,
+    "n_in_current_session": 69
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 69 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:59:47 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 401,
+    "capacity": 606,
+    "n_classes": 69,
+    "fill_pct": 66.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "tricountygymnastics:1": {
+   "status": "ok",
+   "enrolled": 823,
+   "capacity": 1104,
+   "n_classes": 138,
+   "fill_pct": 74.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 675,
+    "capacity": 956,
+    "n_classes": 138,
+    "fill_pct": 70.6,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 138,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 138,
+    "n_in_current_session": 138
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 138 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:59:53 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 823,
+    "capacity": 1104,
+    "n_classes": 138,
+    "fill_pct": 74.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "warriortechocr:1": {
+   "status": "ok",
+   "enrolled": 448,
+   "capacity": 746,
+   "n_classes": 47,
+   "fill_pct": 60.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 406,
+    "capacity": 704,
+    "n_classes": 47,
+    "fill_pct": 57.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 48,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 47,
+    "n_in_current_session": 47
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 47 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 05:59:58 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 448,
+    "capacity": 746,
+    "n_classes": 47,
+    "fill_pct": 60.1,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "warriortechraleigh:1": {
+   "status": "ok",
+   "enrolled": 102,
+   "capacity": 281,
+   "n_classes": 27,
+   "fill_pct": 36.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 82,
+    "capacity": 261,
+    "n_classes": 27,
+    "fill_pct": 31.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 27,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 27,
+    "n_in_current_session": 27
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 27 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:00:02 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 102,
+    "capacity": 281,
+    "n_classes": 27,
+    "fill_pct": 36.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "boostgymnastics:1": {
+   "status": "ok_no_lesson_classes",
+   "enrolled": 0,
+   "capacity": 0,
+   "n_classes": 0,
+   "fill_pct": null,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 0,
+    "capacity": 0,
+    "n_classes": 0,
+    "fill_pct": null,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 0,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 0,
+    "n_in_current_session": 0
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 0 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:00:03 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 0,
+    "capacity": 0,
+    "n_classes": 0,
+    "fill_pct": null,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "jacksgym:1": {
+   "status": "ok",
+   "enrolled": 110,
+   "capacity": 144,
+   "n_classes": 18,
+   "fill_pct": 76.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 10,
+    "capacity": 44,
+    "n_classes": 18,
+    "fill_pct": 22.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 18,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 18,
+    "n_in_current_session": 18
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 18 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:00:06 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 110,
+    "capacity": 144,
+    "n_classes": 18,
+    "fill_pct": 76.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "tampagymnastics:1": {
+   "status": "ok",
+   "enrolled": 98,
+   "capacity": 267,
+   "n_classes": 27,
+   "fill_pct": 36.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 57,
+    "capacity": 226,
+    "n_classes": 27,
+    "fill_pct": 25.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 27,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 27,
+    "n_in_current_session": 27
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 27 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:00:09 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 98,
+    "capacity": 267,
+    "n_classes": 27,
+    "fill_pct": 36.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "longislandcheer:1": {
+   "status": "ok",
+   "enrolled": 88,
+   "capacity": 1110,
+   "n_classes": 63,
+   "fill_pct": 7.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 67,
+    "capacity": 1089,
+    "n_classes": 63,
+    "fill_pct": 6.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 68,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 63,
+    "n_in_current_session": 63
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 63 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:00:16 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 88,
+    "capacity": 1110,
+    "n_classes": 63,
+    "fill_pct": 7.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "brightraven:1": {
+   "status": "ok",
+   "enrolled": 393,
+   "capacity": 532,
+   "n_classes": 63,
+   "fill_pct": 73.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 138,
+    "capacity": 277,
+    "n_classes": 63,
+    "fill_pct": 49.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 63,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 63,
+    "n_in_current_session": 63
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 63 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:00:20 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 393,
+    "capacity": 532,
+    "n_classes": 63,
+    "fill_pct": 73.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "nyceliteuws:1": {
+   "status": "ok",
+   "enrolled": 748,
+   "capacity": 1416,
+   "n_classes": 177,
+   "fill_pct": 52.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 544,
+    "capacity": 1212,
+    "n_classes": 177,
+    "fill_pct": 44.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 177,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 177,
+    "n_in_current_session": 177
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 177 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:00:31 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 748,
+    "capacity": 1416,
+    "n_classes": 177,
+    "fill_pct": 52.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "nyceliteues:3": {
+   "status": "ok",
+   "enrolled": 848,
+   "capacity": 1168,
+   "n_classes": 146,
+   "fill_pct": 72.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 487,
+    "capacity": 807,
+    "n_classes": 146,
+    "fill_pct": 60.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 153,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 146,
+    "n_in_current_session": 146
+   },
+   "location_id_used": 3,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 146 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:00:44 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 848,
+    "capacity": 1168,
+    "n_classes": 146,
+    "fill_pct": 72.6,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "nycelitetribeca:7": {
+   "status": "ok",
+   "enrolled": 1086,
+   "capacity": 1536,
+   "n_classes": 192,
+   "fill_pct": 70.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 719,
+    "capacity": 1169,
+    "n_classes": 192,
+    "fill_pct": 61.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 193,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 192,
+    "n_in_current_session": 192
+   },
+   "location_id_used": 7,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 192 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:00:56 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1086,
+    "capacity": 1536,
+    "n_classes": 192,
+    "fill_pct": 70.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "gymnasticsrevolution:1": {
+   "status": "ok",
+   "enrolled": 574,
+   "capacity": 776,
+   "n_classes": 97,
+   "fill_pct": 74.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 404,
+    "capacity": 606,
+    "n_classes": 97,
+    "fill_pct": 66.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 97,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 97,
+    "n_in_current_session": 97
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 97 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:01:11 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 574,
+    "capacity": 776,
+    "n_classes": 97,
+    "fill_pct": 74.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "kidnastics:1": {
+   "status": "ok",
+   "enrolled": 1129,
+   "capacity": 1370,
+   "n_classes": 163,
+   "fill_pct": 82.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 570,
+    "capacity": 811,
+    "n_classes": 163,
+    "fill_pct": 70.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 173,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 163,
+    "n_in_current_session": 163
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 163 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:01:31 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1129,
+    "capacity": 1370,
+    "n_classes": 163,
+    "fill_pct": 82.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "lagymnasticsacademy:1": {
+   "status": "ok",
+   "enrolled": 0,
+   "capacity": 105,
+   "n_classes": 7,
+   "fill_pct": 0.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 0,
+    "capacity": 105,
+    "n_classes": 7,
+    "fill_pct": 0.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 7,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 7,
+    "n_in_current_session": 7
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 7 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:01:34 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 0,
+    "capacity": 105,
+    "n_classes": 7,
+    "fill_pct": 0.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "pacificwestgymnastics:2": {
+   "status": "ok",
+   "enrolled": 206,
+   "capacity": 440,
+   "n_classes": 55,
+   "fill_pct": 46.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 142,
+    "capacity": 376,
+    "n_classes": 55,
+    "fill_pct": 37.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 55,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 55,
+    "n_in_current_session": 55
+   },
+   "location_id_used": 2,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 55 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:01:40 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 206,
+    "capacity": 440,
+    "n_classes": 55,
+    "fill_pct": 46.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "pacificwestgymnastics:1": {
+   "status": "ok",
+   "enrolled": 734,
+   "capacity": 1282,
+   "n_classes": 152,
+   "fill_pct": 57.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 650,
+    "capacity": 1198,
+    "n_classes": 152,
+    "fill_pct": 54.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 152,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 152,
+    "n_in_current_session": 152
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 152 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:01:52 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 734,
+    "capacity": 1282,
+    "n_classes": 152,
+    "fill_pct": 57.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "cheerextremechicago:1": {
+   "status": "ok",
+   "enrolled": 72,
+   "capacity": 637,
+   "n_classes": 41,
+   "fill_pct": 11.3,
+   "n_bogus_openings_capped": 3,
+   "legacy_wave2": {
+    "enrolled": 4,
+    "capacity": 625,
+    "n_classes": 44,
+    "fill_pct": 0.6,
+    "n_bogus_openings_capped": 4
+   },
+   "diag": {
+    "n_raw": 48,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 44,
+    "n_in_current_session": 41
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 41 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:01:55 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 72,
+    "capacity": 637,
+    "n_classes": 41,
+    "fill_pct": 11.3,
+    "n_bogus_openings_capped": 3
+   },
+   "seat_floor": 8
+  },
+  "gymquestofplainfield:1": {
+   "status": "ok",
+   "enrolled": 425,
+   "capacity": 552,
+   "n_classes": 69,
+   "fill_pct": 77.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 109,
+    "capacity": 236,
+    "n_classes": 69,
+    "fill_pct": 46.2,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 72,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 69,
+    "n_in_current_session": 69
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 69 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:02:02 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 425,
+    "capacity": 552,
+    "n_classes": 69,
+    "fill_pct": 77.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "chicagowheeljam:1": {
+   "status": "ok",
+   "enrolled": 92,
+   "capacity": 216,
+   "n_classes": 25,
+   "fill_pct": 42.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 69,
+    "capacity": 211,
+    "n_classes": 27,
+    "fill_pct": 32.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 27,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 27,
+    "n_in_current_session": 25
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 25 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:02:05 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 92,
+    "capacity": 216,
+    "n_classes": 25,
+    "fill_pct": 42.6,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "dupagecheerpowertumbling:1": {
+   "status": "ok",
+   "enrolled": 1028,
+   "capacity": 1280,
+   "n_classes": 112,
+   "fill_pct": 80.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 950,
+    "capacity": 1202,
+    "n_classes": 112,
+    "fill_pct": 79.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 117,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 112,
+    "n_in_current_session": 112
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 112 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:02:16 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1028,
+    "capacity": 1280,
+    "n_classes": 112,
+    "fill_pct": 80.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "showcasegymnastics:1": {
+   "status": "ok",
+   "enrolled": 301,
+   "capacity": 658,
+   "n_classes": 71,
+   "fill_pct": 45.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 169,
+    "capacity": 526,
+    "n_classes": 71,
+    "fill_pct": 32.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 71,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 71,
+    "n_in_current_session": 71
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 71 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:02:19 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 301,
+    "capacity": 658,
+    "n_classes": 71,
+    "fill_pct": 45.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "capgymavery:1": {
+   "status": "ok",
+   "enrolled": 771,
+   "capacity": 1000,
+   "n_classes": 125,
+   "fill_pct": 77.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 655,
+    "capacity": 884,
+    "n_classes": 125,
+    "fill_pct": 74.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 125,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 125,
+    "n_in_current_session": 125
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 125 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:02:29 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 771,
+    "capacity": 1000,
+    "n_classes": 125,
+    "fill_pct": 77.1,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "umdgc:1": {
+   "status": "ok",
+   "enrolled": 803,
+   "capacity": 1371,
+   "n_classes": 154,
+   "fill_pct": 58.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 1749,
+    "capacity": 4753,
+    "n_classes": 531,
+    "fill_pct": 36.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 853,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 531,
+    "n_in_current_session": 154
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 154 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:03:37 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 803,
+    "capacity": 1371,
+    "n_classes": 154,
+    "fill_pct": 58.6,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "cheerletics:1": {
+   "status": "ok",
+   "enrolled": 32,
+   "capacity": 32,
+   "n_classes": 4,
+   "fill_pct": 100.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 5,
+    "capacity": 5,
+    "n_classes": 5,
+    "fill_pct": 100.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 5,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 5,
+    "n_in_current_session": 4
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 4 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:03:39 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 32,
+    "capacity": 32,
+    "n_classes": 4,
+    "fill_pct": 100.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "cheerfactor:13": {
+   "status": "ok",
+   "enrolled": 76,
+   "capacity": 298,
+   "n_classes": 27,
+   "fill_pct": 25.5,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 20,
+    "capacity": 242,
+    "n_classes": 27,
+    "fill_pct": 8.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 27,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 27,
+    "n_in_current_session": 27
+   },
+   "location_id_used": 13,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 27 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:03:41 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 76,
+    "capacity": 298,
+    "n_classes": 27,
+    "fill_pct": 25.5,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "planetgymnasticsnatick:3": {
+   "status": "ok",
+   "enrolled": 939,
+   "capacity": 1094,
+   "n_classes": 132,
+   "fill_pct": 85.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 419,
+    "capacity": 574,
+    "n_classes": 132,
+    "fill_pct": 73.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 132,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 132,
+    "n_in_current_session": 132
+   },
+   "location_id_used": 3,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 132 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:03:55 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 939,
+    "capacity": 1094,
+    "n_classes": 132,
+    "fill_pct": 85.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "yellowjacketsdanvers:1": {
+   "status": "ok",
+   "enrolled": 414,
+   "capacity": 625,
+   "n_classes": 72,
+   "fill_pct": 66.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 241,
+    "capacity": 452,
+    "n_classes": 72,
+    "fill_pct": 53.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 72,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 72,
+    "n_in_current_session": 72
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 72 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:03:59 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 414,
+    "capacity": 625,
+    "n_classes": 72,
+    "fill_pct": 66.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "gymspireacademy:1": {
+   "status": "ok",
+   "enrolled": 954,
+   "capacity": 1581,
+   "n_classes": 98,
+   "fill_pct": 60.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 889,
+    "capacity": 1524,
+    "n_classes": 100,
+    "fill_pct": 58.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 100,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 100,
+    "n_in_current_session": 98
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 98 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:04:10 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 954,
+    "capacity": 1581,
+    "n_classes": 98,
+    "fill_pct": 60.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "carlsbadeliteathletics:1": {
+   "status": "ok",
+   "enrolled": 205,
+   "capacity": 625,
+   "n_classes": 44,
+   "fill_pct": 32.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 196,
+    "capacity": 616,
+    "n_classes": 44,
+    "fill_pct": 31.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 45,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 44,
+    "n_in_current_session": 44
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 44 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:04:13 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 205,
+    "capacity": 625,
+    "n_classes": 44,
+    "fill_pct": 32.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "urbanyouthparkorlando:1": {
+   "status": "ok",
+   "enrolled": 94,
+   "capacity": 160,
+   "n_classes": 20,
+   "fill_pct": 58.8,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 70,
+    "capacity": 136,
+    "n_classes": 20,
+    "fill_pct": 51.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 55,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 20,
+    "n_in_current_session": 20
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 20 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:04:19 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 94,
+    "capacity": 160,
+    "n_classes": 20,
+    "fill_pct": 58.8,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "evogymnastics:1": {
+   "status": "ok",
+   "enrolled": 448,
+   "capacity": 736,
+   "n_classes": 92,
+   "fill_pct": 60.9,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 311,
+    "capacity": 599,
+    "n_classes": 92,
+    "fill_pct": 51.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 92,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 92,
+    "n_in_current_session": 92
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 92 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:04:27 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 448,
+    "capacity": 736,
+    "n_classes": 92,
+    "fill_pct": 60.9,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "internationalgoldgymnastics:1": {
+   "status": "ok",
+   "enrolled": 954,
+   "capacity": 1136,
+   "n_classes": 142,
+   "fill_pct": 84.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 776,
+    "capacity": 958,
+    "n_classes": 142,
+    "fill_pct": 81.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 142,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 142,
+    "n_in_current_session": 142
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 142 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:04:39 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 954,
+    "capacity": 1136,
+    "n_classes": 142,
+    "fill_pct": 84.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "bayislandgym:1": {
+   "status": "ok",
+   "enrolled": 655,
+   "capacity": 832,
+   "n_classes": 104,
+   "fill_pct": 78.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 384,
+    "capacity": 561,
+    "n_classes": 104,
+    "fill_pct": 68.4,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 104,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 104,
+    "n_in_current_session": 104
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 104 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:04:49 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 655,
+    "capacity": 832,
+    "n_classes": 104,
+    "fill_pct": 78.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "influence:1": {
+   "status": "ok",
+   "enrolled": 716,
+   "capacity": 1275,
+   "n_classes": 152,
+   "fill_pct": 56.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 421,
+    "capacity": 980,
+    "n_classes": 152,
+    "fill_pct": 43.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 153,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 152,
+    "n_in_current_session": 152
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 152 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:05:01 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 716,
+    "capacity": 1275,
+    "n_classes": 152,
+    "fill_pct": 56.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "azolympiangymnastics:1": {
+   "status": "ok",
+   "enrolled": 423,
+   "capacity": 496,
+   "n_classes": 60,
+   "fill_pct": 85.3,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 217,
+    "capacity": 290,
+    "n_classes": 60,
+    "fill_pct": 74.8,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 60,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 60,
+    "n_in_current_session": 60
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 60 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:05:06 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 423,
+    "capacity": 496,
+    "n_classes": 60,
+    "fill_pct": 85.3,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "oasisgymnastics:1": {
+   "status": "ok",
+   "enrolled": 943,
+   "capacity": 1193,
+   "n_classes": 149,
+   "fill_pct": 79.0,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 569,
+    "capacity": 819,
+    "n_classes": 149,
+    "fill_pct": 69.5,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 149,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 149,
+    "n_in_current_session": 149
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 149 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:05:14 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 943,
+    "capacity": 1193,
+    "n_classes": 149,
+    "fill_pct": 79.0,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "impact2015:1": {
+   "status": "ok",
+   "enrolled": 1052,
+   "capacity": 1489,
+   "n_classes": 180,
+   "fill_pct": 70.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 670,
+    "capacity": 1115,
+    "n_classes": 182,
+    "fill_pct": 60.1,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 182,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 182,
+    "n_in_current_session": 180
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 180 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:05:29 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 1052,
+    "capacity": 1489,
+    "n_classes": 180,
+    "fill_pct": 70.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "goldmedaltempe:1": {
+   "status": "ok",
+   "enrolled": 457,
+   "capacity": 723,
+   "n_classes": 89,
+   "fill_pct": 63.2,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 368,
+    "capacity": 634,
+    "n_classes": 89,
+    "fill_pct": 58.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 89,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 89,
+    "n_in_current_session": 89
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 89 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:05:35 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 457,
+    "capacity": 723,
+    "n_classes": 89,
+    "fill_pct": 63.2,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "adrenaline:1": {
+   "status": "ok",
+   "enrolled": 359,
+   "capacity": 525,
+   "n_classes": 65,
+   "fill_pct": 68.4,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 115,
+    "capacity": 281,
+    "n_classes": 65,
+    "fill_pct": 40.9,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 65,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 65,
+    "n_in_current_session": 65
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 65 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:05:43 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 359,
+    "capacity": 525,
+    "n_classes": 65,
+    "fill_pct": 68.4,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "catsboulder:1": {
+   "status": "ok",
+   "enrolled": 277,
+   "capacity": 666,
+   "n_classes": 50,
+   "fill_pct": 41.6,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 267,
+    "capacity": 656,
+    "n_classes": 50,
+    "fill_pct": 40.7,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 50,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 50,
+    "n_in_current_session": 50
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 50 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:05:47 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 277,
+    "capacity": 666,
+    "n_classes": 50,
+    "fill_pct": 41.6,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "fairfaxgym:1": {
+   "status": "ok",
+   "enrolled": 472,
+   "capacity": 488,
+   "n_classes": 61,
+   "fill_pct": 96.7,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 98,
+    "capacity": 114,
+    "n_classes": 61,
+    "fill_pct": 86.0,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 61,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 61,
+    "n_in_current_session": 61
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 61 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:05:50 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 472,
+    "capacity": 488,
+    "n_classes": 61,
+    "fill_pct": 96.7,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "alamogymnastics:1": {
+   "status": "ok",
+   "enrolled": 225,
+   "capacity": 288,
+   "n_classes": 36,
+   "fill_pct": 78.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 78,
+    "capacity": 141,
+    "n_classes": 36,
+    "fill_pct": 55.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 54,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 36,
+    "n_in_current_session": 36
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 36 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:05:56 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 225,
+    "capacity": 288,
+    "n_classes": 36,
+    "fill_pct": 78.1,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  },
+  "tumblebustx:1": {
+   "status": "ok",
+   "enrolled": 569,
+   "capacity": 1033,
+   "n_classes": 90,
+   "fill_pct": 55.1,
+   "n_bogus_openings_capped": 0,
+   "legacy_wave2": {
+    "enrolled": 698,
+    "capacity": 1542,
+    "n_classes": 125,
+    "fill_pct": 45.3,
+    "n_bogus_openings_capped": 0
+   },
+   "diag": {
+    "n_raw": 136,
+    "n_swim_rows_dropped": 0,
+    "n_after_skip": 125,
+    "n_in_current_session": 90
+   },
+   "location_id_used": 1,
+   "model": "icp_cap40_floor8_current_session_14d",
+   "evidence_tier": "observed_max",
+   "evidence": "iClassPro /open/v1 openings; 90 current-session classes (next occurrence <= 2026-12-21, not ended before 2026-12-07)",
+   "pulled_at": "2026-12-07 06:07:27 CST",
+   "alt_floor8_current_session": {
+    "enrolled": 569,
+    "capacity": 1033,
+    "n_classes": 90,
+    "fill_pct": 55.1,
+    "n_bogus_openings_capped": 0
+   },
+   "seat_floor": 8
+  }
+ },
+ "units_done": [
+  "tumblesencinitas:1",
+  "tumblessouthbatonrouge:1",
+  "tumblesfrisco:1",
+  "tumbleswestcaldwell:1",
+  "tumblesfairfax:1",
+  "tumblesseattleballard:1",
+  "tumblesmidlandpark:1",
+  "tumblesroundrock:1",
+  "tumblesmillcreek:1",
+  "tumbleseastbatonrouge:1",
+  "tumblesrenton:1",
+  "gforcelaquinta:1",
+  "gforcemurrieta:1",
+  "gforceshakopee:1",
+  "gforce:1",
+  "wrightsgymnasticsacademy:15",
+  "wrightsgymnasticsacademy:12",
+  "wrightsgymnasticsacademy:16",
+  "wrightsgymnasticsacademy:1",
+  "wrightsgymnasticsacademy:17",
+  "wrightsgymnasticsacademy:2",
+  "sportsacademy:1",
+  "epicgymnastics:1",
+  "emeth:1",
+  "topflightsouthlake:1",
+  "cbgymnastics:1",
+  "sdgym:1",
+  "southernbellesgymnastics:1",
+  "tumblesflomo:1",
+  "tumblesofreno:1",
+  "tumblesofprinceton:1",
+  "tumblesac:1",
+  "jctumbles:1",
+  "centralcoastgymnastics:1",
+  "flipcity:1",
+  "scottsdalegymnastics:1",
+  "apexgymnastics:1",
+  "houstongymnastics:1",
+  "jumpgym:1",
+  "texasstargymnastics:1",
+  "gforcegymnastics:1",
+  "ddaalpharetta",
+  "ddajerseyvillage",
+  "ddasilverspring",
+  "ddaspring",
+  "ddgnaashburn",
+  "ddgnaclarksburg",
+  "ddgnacolumbia",
+  "ddgnarockville",
+  "usaninjabristol",
+  "usaninjaleander",
+  "usaninjanorthsanantonio",
+  "usaninjaroysecity",
+  "usaninjasanjose",
+  "usaninjawebster",
+  "goldmedalhuntington:1",
+  "goldmedalcentereach:1",
+  "goldmedalrockypoint:1",
+  "goldmedalsmithtown:11",
+  "goldmedalgardencity:1",
+  "goldmedallevittown:1",
+  "goldmedalshorthills:1",
+  "gyminnykids:1",
+  "gyminnykidspoway:1",
+  "gyminnykidscarlsbad:1",
+  "gyminnykidslacosta:1",
+  "gyminnykidslajolla:1",
+  "gyminnykidstrc:1",
+  "headoverheels:15",
+  "headoverheels:1",
+  "headoverheels:14",
+  "headoverheels:16",
+  "headoverheelsgym:1",
+  "breauna:1",
+  "ultimateninjasacademyfortmyers:1",
+  "ultimateninjasacademyloveland:1",
+  "ultimateninjasdeerfield:1",
+  "ultimateninjasl:5",
+  "ultimateninjasn:2",
+  "ultimateninjasnoblesville:1",
+  "ultimateninjasnorthshore:1",
+  "ultimateninjasoc:5",
+  "unabarrington:1",
+  "unacademynaperville:1",
+  "unchesterfield:1",
+  "ninjakaty",
+  "usaninjacincinnati",
+  "usaninjadurham",
+  "usaninjanorton",
+  "usaninjasouthington",
+  "usaninjasugarland",
+  "usaninjawoodstock",
+  "allamericangymnastics:1",
+  "stlouisspirits:1",
+  "teamcentral:1",
+  "olympiadchesterfield:1",
+  "olympiadmidrivers:1",
+  "olympiadwest:1",
+  "olympiadellisville:1",
+  "olympiadfestus:1",
+  "olympiarockhill:1",
+  "asiallen:1",
+  "asiarlington:1",
+  "asifirewheel:1",
+  "asikeller:1",
+  "asilakewood:1",
+  "asimesquite:1",
+  "asiparklane:1",
+  "asiplanowest:1",
+  "asirockwall:1",
+  "irvinggymnastics:1",
+  "kpopdancedallas:1",
+  "rockwallgymnastics:1",
+  "whiterocktumble:1",
+  "asiwoodlands:1",
+  "austinelitegymnastics:1",
+  "capgymroundrock:1",
+  "crenshaws:1",
+  "nationalelitegym:2",
+  "gymofsa:1",
+  "ogcspeed6925:1",
+  "sunburstboerne:1",
+  "sunburstgym:1",
+  "gymworldofga:2",
+  "gymworldofga:1",
+  "carolinaflipz:1",
+  "carolinaninjaacademy:1",
+  "charlottegymnastics:1",
+  "charlottegymnasticsteam:1",
+  "bullcitygymnastics:1",
+  "tricountygymnastics:1",
+  "warriortechocr:1",
+  "warriortechraleigh:1",
+  "boostgymnastics:1",
+  "jacksgym:1",
+  "tampagymnastics:1",
+  "longislandcheer:1",
+  "brightraven:1",
+  "nyceliteuws:1",
+  "nyceliteues:3",
+  "nycelitetribeca:7",
+  "gymnasticsrevolution:1",
+  "kidnastics:1",
+  "lagymnasticsacademy:1",
+  "pacificwestgymnastics:2",
+  "pacificwestgymnastics:1",
+  "cheerextremechicago:1",
+  "gymquestofplainfield:1",
+  "chicagowheeljam:1",
+  "dupagecheerpowertumbling:1",
+  "showcasegymnastics:1",
+  "capgymavery:1",
+  "umdgc:1",
+  "cheerletics:1",
+  "cheerfactor:13",
+  "planetgymnasticsnatick:3",
+  "yellowjacketsdanvers:1",
+  "gymspireacademy:1",
+  "carlsbadeliteathletics:1",
+  "urbanyouthparkorlando:1",
+  "evogymnastics:1",
+  "internationalgoldgymnastics:1",
+  "bayislandgym:1",
+  "influence:1",
+  "azolympiangymnastics:1",
+  "oasisgymnastics:1",
+  "impact2015:1",
+  "goldmedaltempe:1",
+  "adrenaline:1",
+  "catsboulder:1",
+  "fairfaxgym:1",
+  "alamogymnastics:1",
+  "tumblebustx:1"
+ ],
+ "errors": [],
+ "updated": "2026-12-07 06:07:48 CST",
+ "finished": "2026-12-07 06:07:27 CST",
+ "recomputed": "2026-12-07 06:07:48 CST"
+}

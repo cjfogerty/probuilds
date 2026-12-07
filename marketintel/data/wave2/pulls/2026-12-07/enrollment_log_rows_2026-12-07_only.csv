@@ -1,0 +1,13 @@
+date,platform,n_known,n_total,pct_known,n_known_fresh,enrolled_total_known,enrolled_total_fresh,stamp_note
+2026-12-07,sportsengine,0,6096,0.0,0,0,0,
+2026-12-07,unleashed,381,1083,35.2,381,112536,112536,"weekly class reservations (not unique kids); 0-class sites null, never 0"
+2026-12-07,web_discovery,0,561,0.0,0,0,0,
+2026-12-07,activenet,318,327,97.2,113,18499,9728,
+2026-12-07,mygym,0,174,0.0,0,0,0,
+2026-12-07,iclasspro,173,173,100.0,167,76614,75104,
+2026-12-07,jackrabbit,100,100,100.0,99,20414,19122,
+2026-12-07,daxko,70,81,86.4,20,1674,341,
+2026-12-07,teamunify,38,65,58.5,0,7033,0,
+2026-12-07,pike13,5,17,29.4,5,281,281,
+2026-12-07,leadconnector,0,5,0.0,0,0,0,
+2026-12-07,ALL,1085,8682,12.5,785,237051,217112,

@@ -1,0 +1,2180 @@
+{
+ "as_of": "2026-12-07",
+ "tz": "America/Chicago",
+ "obs_week": {
+  "start": "2026-12-07",
+  "end": "2026-12-13"
+ },
+ "obs_week_note": "Mon\u2013Sun CT week containing 2026-12-07",
+ "platforms_refreshed": [
+  "iclasspro",
+  "jackrabbit",
+  "pike13",
+  "teamunify",
+  "daxko",
+  "activenet"
+ ],
+ "n_sites_targeted": 763,
+ "n_sites_touched": 438,
+ "n_with_enrolled": 438,
+ "enrolled_sum": 104576,
+ "enrolled_sum_by_platform_today": {
+  "iclasspro": 75104,
+  "jackrabbit": 19122,
+  "pike13": 281,
+  "teamunify": 0,
+  "daxko": 341,
+  "activenet": 9728
+ },
+ "status_by_platform": {
+  "iclasspro": {
+   "ok": 167,
+   "ok_no_lesson_classes": 3,
+   "swim_dominated": 1,
+   "probe_frozen": 2
+  },
+  "jackrabbit": {
+   "ok": 99,
+   "current_term_not_listed": 1
+  },
+  "pike13": {
+   "ok": 17
+  },
+  "teamunify": {
+   "not_pulled": 41,
+   "not_returned:kept": 1,
+   "ok": 20,
+   "not_returned:not_found": 3
+  },
+  "activenet": {
+   "ok": 115,
+   "current_term_not_listed": 148,
+   "no_activities_today": 64
+  },
+  "daxko": {
+   "current_term_not_listed": 31,
+   "ok": 32,
+   "no_offerings_today": 18
+  }
+ },
+ "null_enroll_platforms": [
+  "mygym",
+  "sportsengine",
+  "web_discovery",
+  "leadconnector"
+ ],
+ "not_in_scope": [
+  "unleashed"
+ ],
+ "pacing": "ICP 0.35s/page, JR 1s/fetch, Pike13 1s/site, TU 0.65s/rpc, Daxko 0.35s+0.15s/offering, ActiveNet 0.4s/page",
+ "collector_runs": {
+  "iclasspro": {
+   "started": "2026-12-07 05:44:34 CST",
+   "finished": "2026-12-07 06:07:27 CST",
+   "units_done": 173,
+   "errors": 0,
+   "n_new_site_ids_seen_not_in_unified": null
+  },
+  "jackrabbit": {
+   "started": "2026-12-07 05:44:34 CST",
+   "finished": "2026-12-07 05:46:56 CST",
+   "units_done": 100,
+   "errors": 0,
+   "n_new_site_ids_seen_not_in_unified": null
+  },
+  "pike13": {
+   "started": "2026-12-07 05:44:34 CST",
+   "finished": "2026-12-07 05:45:22 CST",
+   "units_done": 17,
+   "errors": 0,
+   "n_new_site_ids_seen_not_in_unified": null
+  },
+  "teamunify": {
+   "started": "2026-12-07 05:48:05 CST",
+   "finished": "2026-12-07 05:55:08 CST",
+   "units_done": 24,
+   "errors": 38,
+   "n_new_site_ids_seen_not_in_unified": null
+  },
+  "daxko": {
+   "started": "2026-12-07 05:44:34 CST",
+   "finished": "2026-12-07 06:04:21 CST",
+   "units_done": 30,
+   "errors": 0,
+   "n_new_site_ids_seen_not_in_unified": 12
+  },
+  "activenet": {
+   "started": "2026-12-07 05:44:34 CST",
+   "finished": "2026-12-07 05:48:25 CST",
+   "units_done": 20,
+   "errors": 0,
+   "n_new_site_ids_seen_not_in_unified": 52
+  }
+ },
+ "enrolled_sum_before_after_by_platform": {
+  "before": {
+   "unleashed": {
+    "n": 1083,
+    "n_enrolled": 379,
+    "enrolled_sum": 113526,
+    "capacity_sum": 223431
+   },
+   "iclasspro": {
+    "n": 173,
+    "n_enrolled": 173,
+    "enrolled_sum": 78569,
+    "capacity_sum": 125472
+   },
+   "jackrabbit": {
+    "n": 100,
+    "n_enrolled": 100,
+    "enrolled_sum": 20477,
+    "capacity_sum": 57082
+   },
+   "pike13": {
+    "n": 17,
+    "n_enrolled": 17,
+    "enrolled_sum": 286,
+    "capacity_sum": 1178
+   },
+   "mygym": {
+    "n": 174,
+    "n_enrolled": 0,
+    "enrolled_sum": 0,
+    "capacity_sum": 0
+   },
+   "teamunify": {
+    "n": 65,
+    "n_enrolled": 60,
+    "enrolled_sum": 7033,
+    "capacity_sum": 24130
+   },
+   "activenet": {
+    "n": 327,
+    "n_enrolled": 327,
+    "enrolled_sum": 18946,
+    "capacity_sum": 51405
+   },
+   "daxko": {
+    "n": 81,
+    "n_enrolled": 68,
+    "enrolled_sum": 1696,
+    "capacity_sum": 11155
+   },
+   "sportsengine": {
+    "n": 6096,
+    "n_enrolled": 0,
+    "enrolled_sum": 0,
+    "capacity_sum": 0
+   },
+   "web_discovery": {
+    "n": 561,
+    "n_enrolled": 0,
+    "enrolled_sum": 0,
+    "capacity_sum": 0
+   },
+   "leadconnector": {
+    "n": 5,
+    "n_enrolled": 0,
+    "enrolled_sum": 0,
+    "capacity_sum": 0
+   }
+  },
+  "after": {
+   "unleashed": {
+    "n": 1083,
+    "n_enrolled": 379,
+    "enrolled_sum": 113526,
+    "capacity_sum": 223431
+   },
+   "iclasspro": {
+    "n": 173,
+    "n_enrolled": 173,
+    "enrolled_sum": 76614,
+    "capacity_sum": 122315
+   },
+   "jackrabbit": {
+    "n": 100,
+    "n_enrolled": 100,
+    "enrolled_sum": 20414,
+    "capacity_sum": 57069
+   },
+   "pike13": {
+    "n": 17,
+    "n_enrolled": 17,
+    "enrolled_sum": 281,
+    "capacity_sum": 1223
+   },
+   "mygym": {
+    "n": 174,
+    "n_enrolled": 0,
+    "enrolled_sum": 0,
+    "capacity_sum": 0
+   },
+   "teamunify": {
+    "n": 65,
+    "n_enrolled": 60,
+    "enrolled_sum": 7033,
+    "capacity_sum": 24130
+   },
+   "activenet": {
+    "n": 327,
+    "n_enrolled": 327,
+    "enrolled_sum": 18499,
+    "capacity_sum": 51582
+   },
+   "daxko": {
+    "n": 81,
+    "n_enrolled": 70,
+    "enrolled_sum": 1674,
+    "capacity_sum": 11569
+   },
+   "sportsengine": {
+    "n": 6096,
+    "n_enrolled": 0,
+    "enrolled_sum": 0,
+    "capacity_sum": 0
+   },
+   "web_discovery": {
+    "n": 561,
+    "n_enrolled": 0,
+    "enrolled_sum": 0,
+    "capacity_sum": 0
+   },
+   "leadconnector": {
+    "n": 5,
+    "n_enrolled": 0,
+    "enrolled_sum": 0,
+    "capacity_sum": 0
+   }
+  }
+ },
+ "fold_applied": true,
+ "fold_stats": {
+  "data/sites_unified_v2.json": {
+   "n_before": 8682,
+   "n_after": 8682,
+   "rows_updated": 438,
+   "brand_id_stamped": 0
+  },
+  "data/sites_unified_v2_enriched.json": {
+   "n_before": 8116,
+   "n_after": 8116,
+   "rows_updated": 438,
+   "brand_id_stamped": 0
+  },
+  "data/wave2/sites_unified_v2.json": {
+   "n_before": 8682,
+   "n_after": 8682,
+   "rows_updated": 438,
+   "brand_id_stamped": 0
+  },
+  "data/wave2/sites_unified_v2_enriched.json": {
+   "n_before": 8682,
+   "n_after": 8682,
+   "rows_updated": 438,
+   "brand_id_stamped": 0
+  }
+ },
+ "coverage_enrolled_known_vs_total": {
+  "before_history_snapshot": {
+   "definition": "known = enrolled non-null AND not a 0-enrolled/0-capacity placeholder; unknown (null) counts in the denominator, never as 0; fresh = folded from the 2026-12-07 pull",
+   "by_platform": {
+    "sportsengine": {
+     "n_total": 6096,
+     "n_enrolled_known": 0,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 0,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 6096,
+     "pct_known": 0.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": "null enroll by design (no public seats)"
+    },
+    "unleashed": {
+     "n_total": 1083,
+     "n_enrolled_known": 379,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 379,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 704,
+     "pct_known": 35.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": "not in this refresh's scope (prior stamp)"
+    },
+    "web_discovery": {
+     "n_total": 561,
+     "n_enrolled_known": 0,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 0,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 561,
+     "pct_known": 0.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": "null enroll by design (no public seats)"
+    },
+    "activenet": {
+     "n_total": 327,
+     "n_enrolled_known": 318,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 318,
+     "n_zero_placeholder_no_capacity": 9,
+     "n_unknown_null": 0,
+     "pct_known": 97.2,
+     "pct_known_fresh": 0.0,
+     "why_unknown": null
+    },
+    "mygym": {
+     "n_total": 174,
+     "n_enrolled_known": 0,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 0,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 174,
+     "pct_known": 0.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": "null enroll by design (no public seats)"
+    },
+    "iclasspro": {
+     "n_total": 173,
+     "n_enrolled_known": 173,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 173,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 0,
+     "pct_known": 100.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": null
+    },
+    "jackrabbit": {
+     "n_total": 100,
+     "n_enrolled_known": 100,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 100,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 0,
+     "pct_known": 100.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": null
+    },
+    "daxko": {
+     "n_total": 81,
+     "n_enrolled_known": 68,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 68,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 13,
+     "pct_known": 84.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": null
+    },
+    "teamunify": {
+     "n_total": 65,
+     "n_enrolled_known": 38,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 38,
+     "n_zero_placeholder_no_capacity": 22,
+     "n_unknown_null": 5,
+     "pct_known": 58.5,
+     "pct_known_fresh": 0.0,
+     "why_unknown": null
+    },
+    "pike13": {
+     "n_total": 17,
+     "n_enrolled_known": 5,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 5,
+     "n_zero_placeholder_no_capacity": 12,
+     "n_unknown_null": 0,
+     "pct_known": 29.4,
+     "pct_known_fresh": 0.0,
+     "why_unknown": null
+    },
+    "leadconnector": {
+     "n_total": 5,
+     "n_enrolled_known": 0,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 0,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 5,
+     "pct_known": 0.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": "null enroll by design (no public seats)"
+    }
+   },
+   "total": {
+    "n_total": 8682,
+    "n_enrolled_known": 1081,
+    "n_known_fresh_this_pull": 0,
+    "n_known_prior_stamp": 1081,
+    "n_zero_placeholder_no_capacity": 43,
+    "n_unknown_null": 7558,
+    "pct_known": 12.5,
+    "pct_known_fresh": 0.0
+   }
+  },
+  "after": {
+   "definition": "known = enrolled non-null AND not a 0-enrolled/0-capacity placeholder; unknown (null) counts in the denominator, never as 0; fresh = folded from the 2026-12-07 pull",
+   "by_platform": {
+    "sportsengine": {
+     "n_total": 6096,
+     "n_enrolled_known": 0,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 0,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 6096,
+     "pct_known": 0.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": "null enroll by design (no public seats)"
+    },
+    "unleashed": {
+     "n_total": 1083,
+     "n_enrolled_known": 379,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 379,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 704,
+     "pct_known": 35.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": "not in this refresh's scope (prior stamp)"
+    },
+    "web_discovery": {
+     "n_total": 561,
+     "n_enrolled_known": 0,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 0,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 561,
+     "pct_known": 0.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": "null enroll by design (no public seats)"
+    },
+    "activenet": {
+     "n_total": 327,
+     "n_enrolled_known": 318,
+     "n_known_fresh_this_pull": 113,
+     "n_known_prior_stamp": 205,
+     "n_zero_placeholder_no_capacity": 9,
+     "n_unknown_null": 0,
+     "pct_known": 97.2,
+     "pct_known_fresh": 34.6,
+     "why_unknown": null
+    },
+    "mygym": {
+     "n_total": 174,
+     "n_enrolled_known": 0,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 0,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 174,
+     "pct_known": 0.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": "null enroll by design (no public seats)"
+    },
+    "iclasspro": {
+     "n_total": 173,
+     "n_enrolled_known": 173,
+     "n_known_fresh_this_pull": 167,
+     "n_known_prior_stamp": 6,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 0,
+     "pct_known": 100.0,
+     "pct_known_fresh": 96.5,
+     "why_unknown": null
+    },
+    "jackrabbit": {
+     "n_total": 100,
+     "n_enrolled_known": 100,
+     "n_known_fresh_this_pull": 99,
+     "n_known_prior_stamp": 1,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 0,
+     "pct_known": 100.0,
+     "pct_known_fresh": 99.0,
+     "why_unknown": null
+    },
+    "daxko": {
+     "n_total": 81,
+     "n_enrolled_known": 70,
+     "n_known_fresh_this_pull": 20,
+     "n_known_prior_stamp": 50,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 11,
+     "pct_known": 86.4,
+     "pct_known_fresh": 24.7,
+     "why_unknown": null
+    },
+    "teamunify": {
+     "n_total": 65,
+     "n_enrolled_known": 38,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 38,
+     "n_zero_placeholder_no_capacity": 22,
+     "n_unknown_null": 5,
+     "pct_known": 58.5,
+     "pct_known_fresh": 0.0,
+     "why_unknown": null
+    },
+    "pike13": {
+     "n_total": 17,
+     "n_enrolled_known": 5,
+     "n_known_fresh_this_pull": 5,
+     "n_known_prior_stamp": 0,
+     "n_zero_placeholder_no_capacity": 12,
+     "n_unknown_null": 0,
+     "pct_known": 29.4,
+     "pct_known_fresh": 29.4,
+     "why_unknown": null
+    },
+    "leadconnector": {
+     "n_total": 5,
+     "n_enrolled_known": 0,
+     "n_known_fresh_this_pull": 0,
+     "n_known_prior_stamp": 0,
+     "n_zero_placeholder_no_capacity": 0,
+     "n_unknown_null": 5,
+     "pct_known": 0.0,
+     "pct_known_fresh": 0.0,
+     "why_unknown": "null enroll by design (no public seats)"
+    }
+   },
+   "total": {
+    "n_total": 8682,
+    "n_enrolled_known": 1083,
+    "n_known_fresh_this_pull": 404,
+    "n_known_prior_stamp": 679,
+    "n_zero_placeholder_no_capacity": 43,
+    "n_unknown_null": 7556,
+    "pct_known": 12.5,
+    "pct_known_fresh": 4.7
+   }
+  }
+ },
+ "kept_prior_not_refreshed": [
+  {
+   "park_id": "wrightsgymnasticsacademy:12",
+   "platform": "iclasspro",
+   "status": "ok_no_lesson_classes"
+  },
+  {
+   "park_id": "sportsacademy:1",
+   "platform": "iclasspro",
+   "status": "swim_dominated"
+  },
+  {
+   "park_id": "apexgymnastics:1",
+   "platform": "iclasspro",
+   "status": "probe_frozen"
+  },
+  {
+   "park_id": "stlouisspirits:1",
+   "platform": "iclasspro",
+   "status": "ok_no_lesson_classes"
+  },
+  {
+   "park_id": "austinelitegymnastics:1",
+   "platform": "iclasspro",
+   "status": "probe_frozen"
+  },
+  {
+   "park_id": "boostgymnastics:1",
+   "platform": "iclasspro",
+   "status": "ok_no_lesson_classes"
+  },
+  {
+   "park_id": "517374",
+   "platform": "jackrabbit",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "tu:kygta:louisville",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:njsac:boontonnj",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:flmga:apopka",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:kygcb:galaxycheergalaxygroves",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:txttc:thetumbleclub",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:patgp:cranberrytwp",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:txtca:tcalewisville",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:mnnbg:linolakes",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:txttct:main",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:area:mainelitebuilding",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:tnsstc:lenoircity",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:cascv:scvallstars",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:okciu:ciugym",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:njeca:main",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:intgc:nationalathleticsportsar",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:ncsra:maiden",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:rctc:rivercity",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:gagig:main",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:txrgv:rgvcheer",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:txgca:main",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:hihhj:main",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:moapc:main",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:ncmcm:main",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:inpc:prodigyathletics",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:inaca:aspirecheeracademy",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:nypca:watervliet",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:fsky:erlanger",
+   "platform": "teamunify",
+   "status": "not_returned:kept"
+  },
+  {
+   "park_id": "tu:azfcg:main",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:kyeas:equinoxgymnastics",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:monje:main",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:kygem:thevault",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:gaea:main",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:INKAC:main",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:claws:main",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:iaist:iowaspirittaekwondo",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:cahld:hamilton",
+   "platform": "teamunify",
+   "status": "not_returned:not_found"
+  },
+  {
+   "park_id": "tu:ilec:main",
+   "platform": "teamunify",
+   "status": "not_returned:not_found"
+  },
+  {
+   "park_id": "tu:iltca:aledo",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:iltca:milan",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:ilwema:warriorsedgemartialarts",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:mifsg:lakeorion",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:mifsg:rochesterflipspotgymnast",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:nvfg:flipsusagymnastics",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:nvfg:tumblebus",
+   "platform": "teamunify",
+   "status": "not_pulled"
+  },
+  {
+   "park_id": "tu:ohca:main",
+   "platform": "teamunify",
+   "status": "not_returned:not_found"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:peterson_gymnastics_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:harrison_gymnastics_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:mckinley_gymnastics_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:jesse_white_gymnastics_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:shabbona_gymnastics_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:broadway_armory_gymnastics_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:schaumburg:cmty_rec_ctr_crc_",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:avondale_gymnastics_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:ridge_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:garfield_gymnastics_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:harris_gymnastics_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:fosco_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:west_lawn_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:schaumburg:meineke_rec_ctr_mrc_",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:norwood_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:eckhart_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:calumet_gymnastics_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:phoenix:deer_valley_cmty_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:5008:B126",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:2026:B701",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:wentworth_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:scottsdale:8102_e_jackrabbit_rd_scottsdale_az_85250",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:kennicott_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:humboldt_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:kelvyn_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:valley_forge_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:loyola_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:marquette_gymnastics_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:5096:B336",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:2026:B99",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:losangelescounty:franklin_d_roosevelt_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:2026:B98",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:smith_joseph_higgins_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:riis_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:rutherford_sayre_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:hayes_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:jensen_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:phoenix:maryvale_cmty_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:mckinley_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:armour_square_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:5248:B162",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:stanton_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:scottsdale:scottsdale_community_design_studio_7506_",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:ellis_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:denver:southwest_recreation_center",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:piotrowski_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:losangelescounty:del_aire_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:donovan_playground_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:hiawatha_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:losangelescounty:george_lane_park_community_room_gymnasiu",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:5096:B342",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:eugene_field_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:losangelescounty:valleydale_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:phoenix:beuf_goelet_a_c_cmty_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:revere_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:archer_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:ping_tom_memorial_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:tilton_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:mckiernan_playground_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:2024:B86",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:austin_town_hall_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:chase_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:pasteur_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:senka_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:west_pullman_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:holstein_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:5008:B125",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:dunham_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:losangelescounty:pamela_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:losangelescounty:william_steinmetz_park_multi_purpose_roo",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:foster_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:scottsdale_playground_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:amundsen_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:palmer_gymnastics_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:schaumburg:non_district_fclty",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:5008:B129",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:bessemer_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:hamlin_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:seward_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:homan_square_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:sheil_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:losangelescounty:amelia_mayberry_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:mecklenburgparks:tuckaseegee_rec_ctr",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:edgebrook_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:clarendon_park_cmty_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:10029:B147",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:gill_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:mozart_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:losangelescounty:jackie_robinson_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:losangelescounty:sorensen_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:10004:B109",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:broadway_armory_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:haas_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:lincoln_park_cultural_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:merrimac_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:senn_playlot_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:losangelescounty:allen_j_martin_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:5006:B83",
+   "platform": "daxko",
+   "status": "ok"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:hale_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:denver:rude_recreation_center",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:denver:st_charles_recreation_center",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:westshorerec:lemoyne_borough_building",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:10029:B154",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:cragin_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:gompers_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:independence_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:tuley_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:la_follette_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:10029:B146",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:maplewood_playlot_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:williams_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:denver:central_park_gym_half_1_regulation_at_ce",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:losangelescounty:lennox_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:losangelescounty:sunshine_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:2026:B93",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:3145:S5730",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "activenet:brisbane:mission_blue_center",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:owens_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:losangelescounty:rimgrove_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:5096:B343",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:kosciuszko_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:olympia_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:2021:B73",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:10029:B148",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:5096:B341",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:adams_playground_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:gage_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:haines_school_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:palmer_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:warren_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:denver:athmar_recreation_center",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:phoenix:4040_n_14th_st_phoenix_az_85014",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:2026:B514",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:don_nash_cmty_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:oriole_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:gepark:ackerman_sports_and_fitness_ctr",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:mecklenburgparks:tyvola_senior_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:westshorerec:fairview_township_fire_station_1",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:5201:B57",
+   "platform": "daxko",
+   "status": "ok"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:commercial_club_playground",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:fuller_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:mandrake_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:mesaaz:webster_recreation_center",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:schaumburg:elev8_dance_ctr_edc_",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:green_briar_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:westshorerec:usa_ninja_challenge",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:abbott_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:lake_shore_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:leclaire_hearst_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:10029:B139",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "daxko:2021:B487",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:wrightwood_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:seattle:green_lake_cmty_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:3115:B633",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:oz_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:pulaski_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:south_shore_cultural_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:cnbreg:cyc_corona_del_mar_room",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:5006:B676",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:berger_park_cultural_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:ogden_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:rowan_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:wicker_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:10029:B140",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:strohacker_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:taylor_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:losangelescounty:community_room",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:10020:B536",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:10020:B539",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:gladstone_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:hamilton_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:marquette_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:mayfair_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:morgan_park_sports_ctr_gymnastics_center",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:robichaux_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:10020:B535",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:5085:B269",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:brainerd_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:douglass_park_cultural_and_cmty_ctr",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:durkin_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:sheridan_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:denver:college_view_recreation_center",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:seattle:laurelhurst_cmty_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:10020:B534",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:2042:B140",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "daxko:5104:B371",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:harrison_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:kennedy_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:mcguane_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:skinner_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:wilson_cmty_ctr_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:edison_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:phoenix:4040_n_14th_street_phoenix_az_85014",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:westshorerec:tiger_rock_martial_arts",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:10020:B533",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:calumet_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:kenwood_cmty_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:denver:washington_park_rec_ctr",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:2021:B72",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:2054:B173",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:anderson_playground_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:margate_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:normandy_playground_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:vittum_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:davis_square_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:mt_greenwood_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:taylor_lauridsen_playground_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:trebes_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:carver_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:oakdale_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:losangelescounty:george_lane_park_community_room_gynamsiu",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:losangelescounty:ted_watkins_memorial_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "daxko:10029:B149",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "daxko:5012:B40",
+   "platform": "daxko",
+   "status": "ok"
+  },
+  {
+   "park_id": "daxko:5096:B340",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:dawes_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:dooley_playground_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:pottawattomie_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:gepark:lake_ellyn_boat_house",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:losangelescounty:don_knabe_cmty_regional_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:mecklenburgparks:multipurpose_room",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:seattle:bitter_lake_cmty_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:seattle:montlake_cmty_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:napervilleparks:95th_street_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:phoenix:gym_building_dance_room",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:avalon_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:schreiber_playground_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:white_edward_h_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:wilson_frank_j_park",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:cnbreg:bonita_creek_park_and_cmty_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:phoenix:longview_neighborhood_rec_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:2033:B120",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "activenet:cityoffortworth:best_year_s_club_room",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:denver:central_park_multipurpose_room_at_centra",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:portlandparks:mt_scott_community_center_5530_se_72nd_a",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:santamonicarecreation:memorial_park_building",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:3115:B638",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "activenet:bellflowerrecreation:thompson_park_gym",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:indian_boundary_park_and_cultural_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:rainey_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:smith_wendell_playlot_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:chicagoparkdistrict:woodhull_playground_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:denver:glenarm_rec_ctr",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:denver:green_valley_ranch_rec_ctr",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:denver:highland_ballroom_at_highland_recreation",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:denver:highland_rec_ctr",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:denver:montbello_rec_ctr",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:denver:montclair_rec_ctr",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:denver:platt_park_ballroom_at_platt_park_recrea",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:denver:swansea_multi_purpose_at_swansea_recreat",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:losangelescounty:enterprise_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:losangelescounty:saybrook_park",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:mecklenburgparks:knights_view_rec_ctr",
+   "platform": "activenet",
+   "status": "no_activities_today"
+  },
+  {
+   "park_id": "activenet:portlandparks:charles_jordan_cmty_ctr",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "activenet:seattle:magnuson_cmty_ctr_bldg_47_",
+   "platform": "activenet",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:10016:B699",
+   "platform": "daxko",
+   "status": "ok"
+  },
+  {
+   "park_id": "daxko:10020:B537",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:10024:B462",
+   "platform": "daxko",
+   "status": "ok"
+  },
+  {
+   "park_id": "daxko:2021:B509",
+   "platform": "daxko",
+   "status": "ok"
+  },
+  {
+   "park_id": "daxko:2021:B74",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:2030:B113",
+   "platform": "daxko",
+   "status": "ok"
+  },
+  {
+   "park_id": "daxko:2033:B123",
+   "platform": "daxko",
+   "status": "current_term_not_listed"
+  },
+  {
+   "park_id": "daxko:2033:B124",
+   "platform": "daxko",
+   "status": "ok"
+  },
+  {
+   "park_id": "daxko:2033:S2492",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "daxko:3115:B630",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "daxko:3115:B631",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "daxko:5012:B26",
+   "platform": "daxko",
+   "status": "ok"
+  },
+  {
+   "park_id": "daxko:5012:B34",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "daxko:5012:B36",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "daxko:5104:B368",
+   "platform": "daxko",
+   "status": "ok"
+  },
+  {
+   "park_id": "daxko:5155:S3329",
+   "platform": "daxko",
+   "status": "no_offerings_today"
+  },
+  {
+   "park_id": "daxko:5160:S2597",
+   "platform": "daxko",
+   "status": "ok"
+  },
+  {
+   "park_id": "daxko:5192:B563",
+   "platform": "daxko",
+   "status": "ok"
+  }
+ ]
+}

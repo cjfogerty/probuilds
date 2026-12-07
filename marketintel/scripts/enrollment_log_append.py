@@ -26,9 +26,9 @@ COLUMNS = ["date", "platform", "sites_known", "sites_total", "coverage_pct", "en
            "enrolled_total_fresh", "sites_known_fresh", "obs_week_start", "obs_week_end",
            "refreshed_platform", "source_pull", "note"]
 # platforms the nationwide pull actually re-reads (publish seat counts). Everything else is
-# unknown-by-design (SportsEngine, My Gym, web_discovery, LeadConnector) or not refreshed (Unleashed).
-REFRESHED = ["activenet", "iclasspro", "jackrabbit", "daxko", "teamunify", "pike13"]
-NOT_REFRESHED = {"unleashed": "not refreshed (rows carry a pre-2026-10-10 stamp)"}
+# unknown-by-design (SportsEngine, My Gym, web_discovery, LeadConnector).
+REFRESHED = ["activenet", "iclasspro", "jackrabbit", "daxko", "teamunify", "pike13", "unleashed"]
+NOT_REFRESHED = {}  # unleashed joined the weekly refresh on 2026-11-30 (weekly_class_reservations)
 NULL_BY_DESIGN = ["sportsengine", "mygym", "web_discovery", "leadconnector"]
 KEY = ("date", "platform")
 

@@ -1,0 +1,16 @@
+{
+ "Class 101": {
+  "brand_id": 5,
+  "http": 200,
+  "n_api_parks": 106,
+  "in_unified_file": 0,
+  "note": "reference only: brand has no rows in sites_unified_v2.json, so nothing folded/pulled for calendars"
+ },
+ "Sylvan Learning": {
+  "brand_id": 7,
+  "http": 200,
+  "n_api_parks": 644,
+  "in_unified_file": 0,
+  "note": "reference only: brand has no rows in sites_unified_v2.json, so nothing folded/pulled for calendars"
+ }
+}
