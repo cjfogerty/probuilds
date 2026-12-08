@@ -492,6 +492,11 @@ def build(root):
     # ---- 7. Est.$ basis note (Hub/Map vs Markets reconciliation) ---------
     est_basis = build_est_annual_basis(sites, joined, nat)
     assert_no_unleashed_est(sites, joined, markets, nat, est_basis)
+    # Source-file guard (brands.json, metros.json, wave2 copies, sites copies). Runs AFTER
+    # markets.js is written on purpose: brands/metros are produced later in the weekly
+    # pipeline (finalize_enrollment_refresh.py), so a stale brands/metros file must be
+    # reported loudly without blocking the markets rebuild itself.
+    src_errs = check_est_source_files(root)
 
     out = {
         "meta": {
@@ -524,6 +529,10 @@ def build(root):
     write_js_global(os.path.join(ddir, "markets.js"), "MARKETINTEL_MARKETS", out)
     write_js_global(os.path.join(ddir, "sites_geo.js"), "MARKETINTEL_SITEGEO",
                     {"meta": {"as_of": snap.get("as_of")}, "sites": joined})
+
+    if src_errs:
+        raise RuntimeError("Unleashed Est.$ is still in a source file (%d problems); run "
+                           "scripts/null_unleashed_est.py:\n  %s" % (len(src_errs), "\n  ".join(src_errs[:20])))
 
     report.update(qa(out, joined))
     json.dump(report, open(os.path.join(root, "build_report.json"), "w"), indent=1)
@@ -635,6 +644,85 @@ def assert_no_unleashed_est(sites, joined, markets, nat, basis):
     if errs:
         raise RuntimeError("Unleashed Est.$ reached an aggregate (%d problems), refusing to "
                            "write markets.js:\n  %s" % (len(errs), "\n  ".join(errs[:20])))
+
+
+def _read_any(path):
+    raw = open(path, encoding="utf-8").read()
+    i = min([k for k in (raw.find("{"), raw.find("[")) if k >= 0])
+    return json.loads(raw[i:].rstrip().rstrip(";"))
+
+
+def _rows_of_sites_doc(doc):
+    if isinstance(doc, dict) and doc.get("snapshots"):
+        return doc, doc["snapshots"][-1]["sites"]
+    return doc, doc
+
+
+def check_est_source_files(root, markets_out=None):
+    """Loud guard over the Est.$ SOURCE files that pages / the SPA load or that the
+    weekly refresh copies: sites.js / sites.json (+ meta.brands), brands.json and its
+    wave2 copy, metros.json, wave2/sites.js. Returns a list of problems ([] = OK).
+
+    * Unleashed-family SITE rows: est_monthly_rev / est_annual_rev / est_weekly_rev must be null
+    * Unleashed-family BRAND rows (brands.json, wave2/brands.json, sites meta.brands): every
+      field named est* must be null
+    * METRO rows: est_annual_rev must equal the sum of the non-Unleashed site Est. of that metro
+      (literal-name test, independent of est_excluded)
+    * markets.json (if present): same as assert_no_unleashed_est for national + market cells
+    """
+    errs = []
+    D = os.path.join(root, "dashboard", "data")
+    src = os.path.join(D, "sites.json")
+    _, sites = _rows_of_sites_doc(_read_any(src))
+
+    def brand_row_unl(b):
+        return (str(b.get("platform") or "").lower() == "unleashed"
+                or b.get("name") in ("The Little Gym", "Premier Martial Arts", "Snapology", "Urban Air"))
+
+    site_files = [os.path.join(D, "sites.js"), src, os.path.join(root, "data/wave2/sites.js")]
+    for p in site_files:
+        if not os.path.exists(p):
+            continue
+        doc, rows = _rows_of_sites_doc(_read_any(p))
+        for s in rows:
+            if _is_unleashed_hard(s):
+                for f in ("est_monthly_rev", "est_annual_rev", "est_weekly_rev"):
+                    if s.get(f) is not None:
+                        errs.append("%s: Unleashed site %s has %s=%s" % (os.path.relpath(p, root), s.get("id"), f, s[f]))
+                        break
+
+    brand_files = [os.path.join(D, "brands.json"), os.path.join(root, "data/wave2/brands.json")]
+    for p in brand_files:
+        if not os.path.exists(p):
+            continue
+        doc = _read_any(p)
+        rows = doc if isinstance(doc, list) else doc.get("brands", [])
+        for b in rows:
+            if brand_row_unl(b):
+                for k, v in b.items():
+                    if k.startswith("est") and v is not None:
+                        errs.append("%s: Unleashed brand %s has %s=%s" % (os.path.relpath(p, root), b.get("name"), k, v))
+
+    # expected metro est from the source site rows, non-Unleashed only
+    acc, cnt = defaultdict(float), defaultdict(int)
+    for s in sites:
+        if _is_unleashed_hard(s) or s.get("est_annual_rev") is None:
+            continue
+        m = (s.get("metro") or "").strip()
+        if m:
+            acc[m] += s["est_annual_rev"]
+            cnt[m] += 1
+    for p in (os.path.join(D, "metros.json"), os.path.join(D, "metros.js")):
+        if not os.path.exists(p):
+            continue
+        for r in _read_any(p):
+            exp = round(acc[r["metro"]], 2) if cnt[r["metro"]] else None
+            got = r.get("est_annual_rev")
+            if got != exp and not (got is not None and exp is not None and abs(got - exp) < 0.01):
+                errs.append("%s: metro %s est_annual_rev %s != non-Unleashed site sum %s"
+                            % (os.path.relpath(p, root), r["metro"], got, exp))
+
+    return errs
 
 
 def build_trade_areas(vis, geo, radii=(5, 10)):

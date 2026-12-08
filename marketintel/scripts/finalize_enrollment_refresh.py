@@ -25,6 +25,8 @@ sites.json stays wrapped like sites.js (do not flatten — b1f8889 already reads
 """
 import argparse, collections, json, shutil, statistics, subprocess, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_markets import est_excluded, check_est_source_files  # noqa: E402
 
 ROOT0 = Path(__file__).resolve().parents[1]
 NULL_BY_DESIGN = ["mygym", "sportsengine", "web_discovery", "leadconnector"]
@@ -123,7 +125,9 @@ def build_brands(sites):
     for key, rows in groups.items():
         known = [s for s in rows if is_known(s)]
         caps = [s["capacity"] for s in known if s.get("capacity") is not None]
-        ests = [s["est_annual_rev"] for s in rows if s.get("est_annual_rev") is not None]
+        # Unleashed-family brands (weekly class reservations) never carry Est.$ (null, never 0)
+        ests = [s["est_annual_rev"] for s in rows
+                if s.get("est_annual_rev") is not None and not est_excluded(s)]
         prices = [float(s["price_low"] if s.get("price_low") is not None else s["price_monthly_equiv"])
                   for s in rows if s.get("price_low") is not None or s.get("price_monthly_equiv") is not None]
         states = sorted({s["state"] for s in rows if s.get("state")})
@@ -157,7 +161,7 @@ def build_metros(sites):
         r = m.setdefault(name, {"sites": 0, "enr": [], "est": [], "brands": set(), "states": set(), "lat": [], "lng": []})
         r["sites"] += 1
         if is_known(s): r["enr"].append(s["enrolled"])
-        if s.get("est_annual_rev") is not None: r["est"].append(s["est_annual_rev"])
+        if s.get("est_annual_rev") is not None and not est_excluded(s): r["est"].append(s["est_annual_rev"])
         if s.get("brand"): r["brands"].add(s["brand"])
         if s.get("state"): r["states"].add(s["state"])
         if s.get("lat") is not None and s.get("lng") is not None:
@@ -303,6 +307,10 @@ def main():
         from verify_map_spa import verify_map  # same directory
         spa_root = Path(a.spa_root) if a.spa_root else (ROOT / "dashboard")
         verify_map(spa_root, D, must_pass=True)
+
+    errs = check_est_source_files(ROOT)
+    if errs:
+        sys.exit("Unleashed Est.$ guard FAILED (%d problems):\n  %s" % (len(errs), "\n  ".join(errs[:20])))
 
     print(json.dumps({"as_of": a.as_of, "n_sites": len(sites), "n_brands": len(brands), "coverage": cov["n_known"], "of": cov["n_total"],
                       "pct": cov["pct_known"], "markets": meta["n_markets"], "trade_areas": meta["n_trade_areas"],
