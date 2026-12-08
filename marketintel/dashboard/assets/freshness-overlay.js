@@ -455,7 +455,7 @@
         for (var i = 0; i < labels.length; i++) {
           var el = labels[i];
           var raw = (el.textContent || '').trim();
-          if (raw.toLowerCase() !== 'enrolled') continue;
+          if (raw.toLowerCase() !== 'enrolled' && raw.toLowerCase() !== 'enrolled · fresh reads this week') continue;
           var parent = el.parentElement || el;
           var val = parent.querySelector('p.font-display, [class~="tabular"]');
           if (!val || val === el) {
@@ -471,6 +471,7 @@
             val.textContent = want;
             patched = true;
           }
+          if (el.textContent.trim() !== 'Enrolled · fresh reads this week') el.textContent = 'Enrolled · fresh reads this week';
           var note = null;
           var ps = parent.querySelectorAll('p');
           for (var n = 0; n < ps.length; n++) {
@@ -478,9 +479,30 @@
             if (/seats|reservations|week|excludes|held|carried/i.test(ps[n].textContent || '')) { note = ps[n]; break; }
           }
           if (note && note !== val) {
-            note.textContent = "Seats re-read in this week's pull. Carried or held values are not included. Excludes weekly class reservations" +
+            var stockTotal = F.sumEnrolled && sites ? F.sumEnrolled(sites) : null;
+            if (stockTotal == null) {
+              // SPA pages don't expose sites; derive latest-known enrolled (Unleashed excluded)
+              // from the log's per-platform rows, never from the ALL row (it mixes reservations).
+              var stL = F.getState && F.getState();
+              var lg = stL && stL.log;
+              if (lg && Array.isArray(lg.rows)) {
+                var ds = (lg.dates || lg.rows.map(function (r) { return r.date; })).slice().sort();
+                var ld = ds[ds.length - 1];
+                var sum = null;
+                lg.rows.forEach(function (r) {
+                  if (r.date !== ld || r.platform === 'ALL' || String(r.platform).toLowerCase() === 'unleashed') return;
+                  if (r.enrolled_total != null) sum = (sum || 0) + r.enrolled_total;
+                });
+                stockTotal = sum;
+              }
+            }
+            var want_note = "Seats re-read in this week's pull. Carried or held values are not included. Excludes weekly class reservations" +
               (reservations != null ? ' (' + Number(reservations).toLocaleString('en-US') + ')' : '') +
-              '. Not unique kids.';
+              '. Not unique kids.' +
+              (stockTotal != null && Number(stockTotal) !== Number(enrolled)
+                ? ' The Hub shows ' + Number(stockTotal).toLocaleString('en-US') + ' = latest known (incl. held); the gap is held values, not a drop.'
+                : '');
+            if (note.textContent !== want_note) note.textContent = want_note;
           }
         }
         if (!patched) {

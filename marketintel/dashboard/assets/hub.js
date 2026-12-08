@@ -113,7 +113,16 @@
   document.getElementById('kSitesSub').textContent = nat.live + ' with live classes';
   document.getElementById('kEnrolled').textContent = fmtNum(nat.enrolled);
   const enSub = document.getElementById('kEnrolledSub');
-  if (enSub) enSub.textContent = 'excludes weekly class reservations';
+  const enLab = document.querySelector('#kEnrolled') && document.querySelector('#kEnrolled').parentElement.querySelector('.label');
+  if (enLab && enLab.textContent.trim() !== 'Enrolled · latest known (incl. held)') enLab.textContent = 'Enrolled · latest known (incl. held)';
+  if (enSub) {
+    const stock = fmtNum(nat.enrolled);
+    const thisPull = F && F.sumEnrolledThisPull ? F.sumEnrolledThisPull(visible) : null;
+    enSub.textContent = 'excludes weekly class reservations' +
+      (thisPull != null && thisPull !== nat.enrolled
+        ? '. The Briefing shows ' + fmtNum(thisPull) + ' = fresh reads this week only; this ' + stock + ' also counts values held at a prior stamp.'
+        : '');
+  }
   const kRes = document.getElementById('kReservations');
   if (kRes) kRes.textContent = fmtNum(nat.reservations);
   document.getElementById('kCapacity').textContent = fmtNum(nat.capacity);
@@ -180,35 +189,62 @@
     const rows = log.rows;
     const dates = (log.dates || [...new Set(rows.map(r => r.date))]).slice().sort();
     const all = d => rows.find(r => r.date === d && r.platform === 'ALL');
-    const series = dates.map(d => ({ d, a: all(d) })).filter(x => x.a);
+    // Display-side enrolled-only figures. The ALL rows of the append-only log mix in
+    // Unleashed weekly class reservations from 2026-12-07 on (217,112 fresh / 237,051 stock),
+    // so sum the non-Unleashed platform rows instead of reading ALL.
+    const isResPlat = p => (F ? F.isReservationPlatform(p) : String(p || '').toLowerCase() === 'unleashed');
+    const platRowsFor = d => rows.filter(r => r.date === d && r.platform !== 'ALL' && !isResPlat(r.platform));
+    const sumOrNull = (arr, key) => { let t = null; for (const r of arr) { if (r[key] != null) t = (t || 0) + r[key]; } return t; };
+    const unlFor = d => {
+      const u = rows.filter(r => r.date === d && isResPlat(r.platform));
+      // prefer the row that was actually read this pull (follow-up pulls are appended later)
+      const fresh = u.filter(r => r.enrolled_total_fresh != null);
+      return fresh.length ? fresh[fresh.length - 1] : (u.length ? u[u.length - 1] : null);
+    };
+    const derived = {};
+    const series = dates.map(d => ({ d, a: all(d) })).filter(x => x.a).map(x => {
+      const pr = platRowsFor(x.d);
+      const u = unlFor(x.d);
+      const dv = {
+        stock: sumOrNull(pr, 'enrolled_total'),
+        fresh: sumOrNull(pr, 'enrolled_total_fresh'),
+        res: u ? u.enrolled_total : null,
+        freshSites: pr.some(r => r.sites_known_fresh != null) ? pr.reduce((t, r) => t + (r.sites_known_fresh || 0), 0) : null,
+        known: sumOrNull(u ? pr.concat([u]) : pr, 'sites_known'),
+      };
+      derived[x.d] = dv;
+      return x;
+    });
     if (!series.length) return;
     const last = series[series.length - 1].a, lastDate = series[series.length - 1].d;
     const pct = v => (v == null ? '—' : v.toFixed(1) + '%');
     const S = 'font:13px/1.4 system-ui,sans-serif;';
-    // Chart: enrolled_total_fresh only (sites re-read in that date's pull). Unleashed's stale total is NOT in it.
+    // Chart: fresh enrolled only = non-Unleashed enrolled_total_fresh for every pull date.
+    // Unleashed reservations are NOT on this axis; they get their own sparkline below.
     const W = 520, H = 170, pl = 56, pr = 18, pt = 16, pb = 30;
-    const vals = series.map(x => x.a.enrolled_total_fresh).filter(v => v != null);
+    const fv = d => (derived[d] ? derived[d].fresh : null);
+    const vals = series.map(x => fv(x.d)).filter(v => v != null);
     const lo = Math.min(...vals), hi = Math.max(...vals);
     const pad = Math.max((hi - lo) * 0.25, hi * 0.05, 1);
     const y0 = Math.max(0, lo - pad), y1 = hi + pad;
     const xAt = i => pl + (series.length === 1 ? (W - pl - pr) / 2 : i * (W - pl - pr) / (series.length - 1));
     const yAt = v => pt + (H - pt - pb) * (1 - (v - y0) / (y1 - y0));
-    const pts = series.map((x, i) => x.a.enrolled_total_fresh == null ? null : [xAt(i), yAt(x.a.enrolled_total_fresh), x]);
+    const pts = series.map((x, i) => fv(x.d) == null ? null : [xAt(i), yAt(fv(x.d)), x]);
     const line = pts.filter(Boolean).map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-    const svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:' + W + 'px" role="img" aria-label="Fresh enrolled total by pull date">' +
+    const svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="max-width:' + W + 'px" role="img" aria-label="Fresh enrolled total by pull date, Unleashed weekly class reservations excluded">' +
       [0, 0.5, 1].map(f => { const v = y0 + (y1 - y0) * f, y = yAt(v);
         return '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '" stroke="#cbd5e0" stroke-dasharray="3 3"/>' +
           '<text x="' + (pl - 6) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" fill="#718096">' + fmt.format(Math.round(v)) + '</text>'; }).join('') +
       (pts.filter(Boolean).length > 1 ? '<polyline points="' + line + '" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>' : '') +
       pts.filter(Boolean).map(p => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.5" fill="#2b6cb0"/>' +
-        '<text x="' + p[0] + '" y="' + (p[1] - 10) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#1a202c">' + fmt.format(p[2].a.enrolled_total_fresh) + '</text>' +
+        '<text x="' + p[0] + '" y="' + (p[1] - 10) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#1a202c">' + fmt.format(fv(p[2].d)) + '</text>' +
         '<text x="' + p[0] + '" y="' + (H - 10) + '" text-anchor="middle" font-size="11" fill="#718096">' + esc(p[2].d) + '</text>').join('') +
       '</svg>';
-    const covRows = series.map(x => '<tr><td>' + esc(x.d) + '</td>' +
-      '<td style="text-align:right"><strong>' + fmtNum(x.a.sites_known) + ' / ' + fmtNum(x.a.sites_total) + '</strong> (' + pct(x.a.coverage_pct) + ')</td>' +
-      '<td style="text-align:right">' + fmtNum(x.a.sites_known_fresh) + '</td>' +
-      '<td style="text-align:right">' + fmtNum(x.a.enrolled_total) + '</td>' +
-      '<td style="text-align:right">' + fmtNum(x.a.enrolled_total_fresh) + '</td></tr>').join('');
+    const covRows = series.map(x => { const dv = derived[x.d] || {}; return '<tr><td style="white-space:nowrap">' + esc(x.d) + '</td>' +
+      '<td style="text-align:right"><strong>' + fmtNum(dv.known != null ? dv.known : x.a.sites_known) + ' / ' + fmtNum(x.a.sites_total) + '</strong> (' + pct(dv.known != null && x.a.sites_total ? 100 * dv.known / x.a.sites_total : x.a.coverage_pct) + ')</td>' +
+      '<td style="text-align:right">' + fmtNum(dv.freshSites) + '</td>' +
+      '<td style="text-align:right">' + fmtNum(dv.stock) + '</td>' +
+      '<td style="text-align:right">' + fmtNum(dv.fresh) + '</td></tr>'; }).join('');
     const plat = rows.filter(r => r.date === lastDate && r.platform !== 'ALL')
       .sort((a, b) => (b.sites_known - a.sites_known) || (b.sites_total - a.sites_total));
     const byDesign = new Set(log.unknown_by_design || []);
@@ -257,7 +293,7 @@
     const firstPtNote = freshPtCount === 1 ? '<div class="mi-spark-cap" style="margin-top:4px"><strong>First data point</strong> — a trend line appears once a second dated pull lands.</div>' : '';
     const unlSeries = F ? F.seriesFor('platform', 'unleashed') : [];
     const unlSpark = (F && unlSeries.length)
-      ? '<div style="margin-top:12px"><div style="font-weight:600;margin-bottom:4px">Weekly class reservations (Unleashed)</div>' +
+      ? '<div style="margin-top:12px"><div style="font-weight:600;margin-bottom:4px">Unleashed weekly class reservations (seats booked, not kids)</div>' +
         F.sparklineHtml(unlSeries, { width: 200, height: 40, fmt: fmtNum }) +
         '<div class="metric-note">Seat reservations in one calendar week, not unique kids. Kept out of enrolled totals.</div></div>'
       : '';
@@ -265,10 +301,10 @@
       '<h3 class="section">Enrollment trend<span class="section-count">running log · ' + series.length + ' pull' + (series.length === 1 ? '' : 's') + ' · fills weekly</span></h3>' +
       '<div class="card" style="padding:16px;' + S + '">' +
       '<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">' +
-        '<div style="flex:1 1 360px"><div style="font-weight:600;margin-bottom:4px">Fresh enrolled total (sites re-read in that pull)</div>' + svg + firstPtNote + unlSpark + '</div>' +
+        '<div style="flex:1 1 360px"><div style="font-weight:600;margin-bottom:4px">Fresh enrolled total (sites re-read in that pull · excl. weekly class reservations)</div>' + svg + firstPtNote + unlSpark + '</div>' +
         '<div style="flex:1 1 360px"><div style="font-weight:600;margin-bottom:4px">Coverage: sites with known enrollment / all sites</div>' +
-        '<table style="border-collapse:collapse;width:100%"><thead><tr><th style="' + th + 'text-align:left">Pull</th><th style="' + th + '">Known / total</th><th style="' + th + '">Fresh sites</th><th style="' + th + '">Enrolled (all known)</th><th style="' + th + '">Enrolled (fresh)</th></tr></thead><tbody>' + covRows + '</tbody></table>' +
-        '<div style="color:#718096;margin-top:6px">Unknown sites stay in the denominator and are never counted as 0. The chart plots Enrolled (fresh) only — sites re-read in that pull. Carried TeamUnify values and held ActiveNet/Daxko values are not plotted as a point on this pull date. “Enrolled (all known)” is the stock of published counts, including values still held at a prior stamp, and Unleashed weekly class reservations (not unique kids; excluded from the Total enrolled KPI). A chip flags a platform that missed this pull or is partially held at a prior stamp.</div></div>' +
+        '<table style="border-collapse:collapse;width:100%"><thead><tr><th style="' + th + 'text-align:left;white-space:nowrap">Pull</th><th style="' + th + '">Known / total</th><th style="' + th + '">Fresh sites</th><th style="' + th + '">Enrolled · latest known (incl. held)</th><th style="' + th + '">Enrolled · fresh reads</th></tr></thead><tbody>' + covRows + '</tbody></table>' +
+        '<div style="color:#718096;margin-top:6px">Unknown sites stay in the denominator and are never counted as 0. The chart plots Enrolled (fresh) only — sites re-read in that pull. Carried TeamUnify values and held ActiveNet/Daxko values are not plotted as a point on this pull date. “Enrolled · latest known (incl. held)” is the stock of published counts, including values still held at a prior stamp; “Enrolled · fresh reads” counts only sites re-read in that pull. Both columns, the chart and the Total enrolled KPI exclude Unleashed weekly class reservations (not unique kids), which have their own series. A chip flags a platform that missed this pull or is partially held at a prior stamp.</div></div>' +
       '</div>' +
       '<details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">By platform · ' + esc(lastDate) + '</summary>' +
       '<table style="border-collapse:collapse;width:100%;margin-top:6px"><thead><tr><th style="' + th + 'text-align:left">Platform</th><th style="' + th + '">Known / total</th><th style="' + th + '">%</th><th style="' + th + '">Enrolled</th><th style="' + th + '">Fresh</th><th style="' + th + '">Δ fresh vs prior</th><th style="' + th + 'text-align:left">Note</th></tr></thead><tbody>' + platRows + '</tbody></table></details>' +
