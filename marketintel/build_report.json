@@ -145,28 +145,28 @@
   ]
  },
  "national_median_price_by_category": {
-  "stem": 49.99,
-  "martial_arts": 139.0,
   "adventure": 7.49,
   "cheer_dance": 107.0,
+  "gymnastics": 121.0,
+  "martial_arts": 139.0,
   "ninja": 119.0,
-  "gymnastics": 121.0
+  "stem": 49.99
  },
  "enrollment_model_by_category": {
-  "stem": "not_published",
-  "martial_arts": "not_published",
   "adventure": "not_published",
   "cheer_dance": "not_published",
+  "gymnastics": "not_published",
+  "martial_arts": "not_published",
   "ninja": "not_published",
-  "gymnastics": "not_published"
+  "stem": "not_published"
  },
  "qa_sites_visible_plausible": 8525,
  "qa_sites_visible": 8539,
  "qa_sites_in_markets": 7889,
  "qa_enrolled_source": 234757,
  "qa_enrolled_rolled": 212661,
- "qa_rev_source": 329792509,
- "qa_rev_rolled": 323414596,
+ "qa_rev_source": 170350920,
+ "qa_rev_rolled": 164479887,
  "qa_confidence_mix": {
   "N": 633
  },

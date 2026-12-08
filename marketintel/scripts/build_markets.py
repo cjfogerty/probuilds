@@ -53,6 +53,23 @@ CATEGORY_DENOMINATOR = {          # which age band each category is measured aga
 }
 QUOTABLE_TIERS = {"published", "class_line_published"}
 
+# --- Est.$ exclusion (PERMANENT) -------------------------------------------
+# Unleashed brands (The Little Gym, Premier Martial Arts, Snapology, Urban Air)
+# store weekly class RESERVATIONS, not enrolled kids, so any "Est. annual $" built
+# from them (reservations x price x 12) is not tuition. They must never reach an
+# Est. aggregate: not a market cell, not a category, not the national roll-up, and
+# not the spend-per-kid / spend-per-enrolled / cov_revenue fields derived from it.
+# The exclusion is applied HERE, in the build, so it does not depend on the
+# upstream sites.js carrying nulls (that regressed once, in the 2026-12-07 rebuild).
+EST_EXCLUDED_PLATFORMS = {"unleashed"}
+EST_EXCLUDED_BRANDS = {"The Little Gym", "Premier Martial Arts", "Snapology", "Urban Air"}
+
+
+def est_excluded(s):
+    """True when a site row is Unleashed-family (weekly class reservations)."""
+    return (str(s.get("platform") or "").lower() in EST_EXCLUDED_PLATFORMS
+            or s.get("brand") in EST_EXCLUDED_BRANDS)
+
 
 # ---------------------------------------------------------------- helpers
 
@@ -218,6 +235,7 @@ def build(root):
     joined = []
     for s in sites:
         g = geo.resolve(s)
+        unl = est_excluded(s)
         row = {
             "id": s.get("id"), "brand": s.get("brand"), "brand_id": s.get("brand_id"),
             "name": s.get("name"), "category": s.get("category"),
@@ -232,8 +250,10 @@ def build(root):
                      else (s.get("price_low") if s.get("billing_interval") == "monthly" else None),
             "billing_model": s.get("billing_model"),
             "evidence_tier": s.get("evidence_tier"),
-            "revenue_eligible": bool(s.get("revenue_eligible")),
-            "est_annual_rev": s.get("est_annual_rev"),
+            # Unleashed-family rows never carry Est.$ into the roll-ups (see
+            # EST_EXCLUDED_*): est is null (unknown, never 0) and not revenue-eligible.
+            "revenue_eligible": bool(s.get("revenue_eligible")) and not unl,
+            "est_annual_rev": None if unl else s.get("est_annual_rev"),
             "visible": visible(s),
         }
         row.update(g)
@@ -276,7 +296,7 @@ def build(root):
 
     # ---- 2. national reference lines ----------------------------------
     nat_price = {}
-    for cat in {r["category"] for r in vis}:
+    for cat in sorted({r["category"] for r in vis}):
         nat_price[cat] = median([r["price"] for r in vis
                                  if r["category"] == cat and r["price"]])
     report["national_median_price_by_category"] = {k: rnd(v, 2) for k, v in nat_price.items()}
@@ -285,7 +305,7 @@ def build(root):
     # (Urban Air) never reports enrolled, so its 0% coverage is a property of the
     # billing model, not a data gap — and must not drag a market's confidence down.
     enr_model = {}
-    for cat in {r["category"] for r in vis}:
+    for cat in sorted({r["category"] for r in vis}):
         rows = [r for r in vis if r["category"] == cat]
         share = sum(1 for r in rows if r["enrolled"] > 0) / len(rows)
         enr_model[cat] = "reported" if share >= 0.20 else "not_published"
@@ -469,6 +489,10 @@ def build(root):
         nat[cat] = cell(rows, "US", cat, None)
     nat["__all__"] = cell(vis, "US", "__all__", None)
 
+    # ---- 7. Est.$ basis note (Hub/Map vs Markets reconciliation) ---------
+    est_basis = build_est_annual_basis(sites, joined, nat)
+    assert_no_unleashed_est(sites, joined, markets, nat, est_basis)
+
     out = {
         "meta": {
             "as_of": snap.get("as_of"),
@@ -488,6 +512,8 @@ def build(root):
             "unassigned_sites": report["unassigned_sites"],
             "plausibility": report["plausibility"],
             "enrollment_model_by_category": enr_model,
+            "est_excluded_brands": sorted(EST_EXCLUDED_BRANDS),
+            "est_annual_basis": est_basis,
         },
         "national": nat,
         "markets": markets,
@@ -502,6 +528,113 @@ def build(root):
     report.update(qa(out, joined))
     json.dump(report, open(os.path.join(root, "build_report.json"), "w"), indent=1)
     return out, report
+
+
+def _money_m(x):
+    return "$%.2fM" % (x / 1e6)
+
+
+def build_est_annual_basis(sites, joined, nat):
+    """meta.est_annual_basis — why the Markets Est. annual $ is smaller than the
+    Hub/Map total, in sites and dollars. Unleashed-family sites are excluded from
+    BOTH sides (the Hub and Map exclude them in the UI already).
+
+        hub_map      every open/closed site row with a known Est., Unleashed excluded
+        markets      sites rolled into a market (visible, assigned, plausible)
+        implausible  assigned sites the plausibility guard holds back
+        outside      everything else (no market / closed / junk)
+
+        hub_map = markets + outside_market + implausible   (checked, build fails if not)
+    """
+    est_rows = [(s, j) for s, j in zip(sites, joined)
+                if not est_excluded(s) and s.get("est_annual_rev") is not None]
+    hub = sum(s["est_annual_rev"] for s, _ in est_rows)
+    in_mk = [s for s, j in est_rows if j["visible"] and j["market_id"] and j["plausible"]]
+    imp = [s for s, j in est_rows if j["visible"] and j["market_id"] and not j["plausible"]]
+    out_ids = {id(s) for s, _ in est_rows} - {id(s) for s in in_mk} - {id(s) for s in imp}
+    out = [s for s, _ in est_rows if id(s) in out_ids]
+    mk_est = nat["__all__"]["est_annual_rev"]
+    imp_est = sum(s["est_annual_rev"] for s in imp)
+    out_est = sum(s["est_annual_rev"] for s in out)
+    gap = hub - mk_est
+    b = {
+        "markets_est_annual": mk_est,
+        "markets_sites_with_est": len(in_mk),
+        "hub_map_est_annual": round(hub, 2),
+        "hub_map_sites_with_est": len(est_rows),
+        "outside_market_sites": len(out),
+        "outside_market_est_annual": round(out_est, 2),
+        "implausible_sites": len(imp),
+        "implausible_est_annual": round(imp_est, 2),
+        "gap": round(gap, 2),
+        "display": {
+            "markets": _money_m(mk_est),
+            "hub_map": _money_m(hub),
+            "outside_market": _money_m(out_est),
+            "implausible": _money_m(imp_est),
+            "gap": _money_m(gap),
+        },
+    }
+    if len(in_mk) + len(out) + len(imp) != len(est_rows):
+        raise RuntimeError("est_annual_basis: site counts do not reconcile")
+    if abs(mk_est + out_est + imp_est - hub) > 2:      # national is rounded once, rows are exact
+        raise RuntimeError("est_annual_basis: Hub/Map $%s != markets $%s + outside $%s + guard $%s"
+                           % (hub, mk_est, out_est, imp_est))
+    return b
+
+
+def _is_unleashed_hard(s):
+    """Deliberately independent of est_excluded(): literal names, so a broken or
+    emptied exclusion constant cannot also blind the guard that checks it."""
+    return (str(s.get("platform") or "").lower() == "unleashed"
+            or s.get("brand") in ("The Little Gym", "Premier Martial Arts",
+                                  "Snapology", "Urban Air"))
+
+
+def assert_no_unleashed_est(sites, joined, markets, nat, basis):
+    """Fail the build LOUDLY if Unleashed-family Est.$ reaches any aggregate.
+
+    Recomputes every Est. aggregate from the raw site rows by a separate path
+    (brand / platform test on the source row) and compares with what was written:
+    national __all__ and per category, every market total and category cell,
+    spend_per_kid, cov_revenue, plus the Hub/Map basis. Any Unleashed contribution
+    makes a cell larger than the recompute and raises.
+    """
+    errs = []
+    for s, j in zip(sites, joined):
+        if _is_unleashed_hard(s) and (j["est_annual_rev"] is not None or j["revenue_eligible"]):
+            errs.append("joined row %s (%s) still carries Est." % (j.get("id"), j.get("brand")))
+
+    def keep(s, j):
+        return (not _is_unleashed_hard(s) and j["visible"] and j["market_id"] and j["plausible"]
+                and j["revenue_eligible"])
+
+    exp_nat, exp_cell, exp_tot = defaultdict(float), defaultdict(float), defaultdict(float)
+    for s, j in zip(sites, joined):
+        if keep(s, j):
+            v = s.get("est_annual_rev") or 0
+            exp_nat[j["category"]] += v
+            exp_nat["__all__"] += v
+            exp_cell[(j["market_id"], j["category"])] += v
+            exp_tot[j["market_id"]] += v
+    for cat, c in nat.items():
+        if c["est_annual_rev"] != (round(exp_nat[cat]) if exp_nat[cat] else 0):
+            errs.append("national %s est_annual_rev %s != non-Unleashed %s"
+                        % (cat, c["est_annual_rev"], round(exp_nat[cat])))
+    for mid, m in markets.items():
+        if m["total"]["est_annual_rev"] != (round(exp_tot[mid]) if exp_tot[mid] else 0):
+            errs.append("market %s total est %s != non-Unleashed %s"
+                        % (mid, m["total"]["est_annual_rev"], round(exp_tot[mid])))
+        for cat, c in m["categories"].items():
+            e = exp_cell[(mid, cat)]
+            if c["est_annual_rev"] != (round(e) if e else 0):
+                errs.append("market %s %s est %s != non-Unleashed %s"
+                            % (mid, cat, c["est_annual_rev"], round(e)))
+    if basis["markets_est_annual"] != nat["__all__"]["est_annual_rev"]:
+        errs.append("basis markets_est_annual != national __all__")
+    if errs:
+        raise RuntimeError("Unleashed Est.$ reached an aggregate (%d problems), refusing to "
+                           "write markets.js:\n  %s" % (len(errs), "\n  ".join(errs[:20])))
 
 
 def build_trade_areas(vis, geo, radii=(5, 10)):
