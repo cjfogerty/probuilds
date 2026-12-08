@@ -387,3 +387,7 @@ html[data-theme="dark"] .stale-brands-drill > summary {
   color: var(--text) !important;
   border-color: var(--border) !important;
 }
+
+/* Open mobile menu sits above the Map Expand toggle (map-expand.css z 2100); the expanded map itself may still cover the bar. */
+html.mi-chrome-open #mi-chrome,
+html.mi-chrome-open #mi-chrome-panel { z-index: 2200; }
