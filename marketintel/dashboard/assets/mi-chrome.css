@@ -1,7 +1,7 @@
 /* Shared Market Intel top bar + theme. Loaded on every static and SPA shell. */
 :root {
   --mi-chrome-h: 56px;
-  --mi-chrome-z: 40;
+  --mi-chrome-z: 2000;
 }
 
 /* ---- Theme: SPA tokens are hardcoded dark; static pages already honor data-theme in tokens.css ---- */
