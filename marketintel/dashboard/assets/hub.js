@@ -224,9 +224,26 @@
       const platSites = visible.filter(s => (s.platform || '').toLowerCase() === r.platform);
       const st = F ? F.statusForPlatform(r.platform, platSites) : null;
       const chip = (F && st) ? F.chipHtml(st, { compact: false }) : '';
-      const metricVal = isRes
-        ? '<span class="metric-note" style="display:inline">reservations </span>' + fmtNum(r.enrolled_total)
-        : fmtNum(r.enrolled_total);
+      // Carried/held values must not appear as a this-pull (Dec 7) trend number.
+      // Fresh column is always enrolled_total_fresh. When a platform missed the
+      // pull, the Enrolled cell is "—" and the carried stock is only in the note.
+      const missedPull = !isRes && (r.sites_known_fresh === 0 || r.enrolled_total_fresh == null) && !byDesign.has(r.platform);
+      const heldN = (st && (st.nHeldKnown || st.nHeldPrior)) || null;
+      if (!note && missedPull && r.enrolled_total != null) {
+        const when = (st && (st.weekStart || st.weekEnd)) ? F.fmtDate(st.weekStart || st.weekEnd) : 'a prior stamp';
+        note = fmtNum(r.enrolled_total) + ' carried from ' + when + ' — not a ' + lastDate + ' reading';
+      } else if (!note && !isRes && !byDesign.has(r.platform) && r.enrolled_total != null && r.enrolled_total_fresh != null && r.enrolled_total !== r.enrolled_total_fresh) {
+        const heldAmt = r.enrolled_total - r.enrolled_total_fresh;
+        note = fmtNum(heldAmt) + ' held at a prior stamp; ' + lastDate + ' fresh is ' + fmtNum(r.enrolled_total_fresh);
+      }
+      let metricVal;
+      if (isRes) {
+        metricVal = '<span class="metric-note" style="display:inline">reservations </span>' + fmtNum(r.enrolled_total);
+      } else if (missedPull) {
+        metricVal = '—';
+      } else {
+        metricVal = fmtNum(r.enrolled_total);
+      }
       return '<tr><td>' + esc(platLabel[r.platform] || r.platform) + ' ' + chip + '</td>' +
         '<td style="text-align:right">' + fmtNum(r.sites_known) + ' / ' + fmtNum(r.sites_total) + '</td>' +
         '<td style="text-align:right">' + pct(r.coverage_pct) + '</td>' +
@@ -251,7 +268,7 @@
         '<div style="flex:1 1 360px"><div style="font-weight:600;margin-bottom:4px">Fresh enrolled total (sites re-read in that pull)</div>' + svg + firstPtNote + unlSpark + '</div>' +
         '<div style="flex:1 1 360px"><div style="font-weight:600;margin-bottom:4px">Coverage: sites with known enrollment / all sites</div>' +
         '<table style="border-collapse:collapse;width:100%"><thead><tr><th style="' + th + 'text-align:left">Pull</th><th style="' + th + '">Known / total</th><th style="' + th + '">Fresh sites</th><th style="' + th + '">Enrolled (all known)</th><th style="' + th + '">Enrolled (fresh)</th></tr></thead><tbody>' + covRows + '</tbody></table>' +
-        '<div style="color:#718096;margin-top:6px">Unknown sites stay in the denominator and are never counted as 0. “Enrolled (all known)” in the log still includes Unleashed weekly class reservations when they were carried forward — they are not unique kids, are excluded from the Total enrolled KPI, and are not charted on the fresh line. A stale-data chip flags anything not refreshed this week or last completed week.</div></div>' +
+        '<div style="color:#718096;margin-top:6px">Unknown sites stay in the denominator and are never counted as 0. The chart plots Enrolled (fresh) only — sites re-read in that pull. Carried TeamUnify values and held ActiveNet/Daxko values are not plotted as a point on this pull date. “Enrolled (all known)” is the stock of published counts, including values still held at a prior stamp, and Unleashed weekly class reservations (not unique kids; excluded from the Total enrolled KPI). A chip flags a platform that missed this pull or is partially held at a prior stamp.</div></div>' +
       '</div>' +
       '<details open style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">By platform · ' + esc(lastDate) + '</summary>' +
       '<table style="border-collapse:collapse;width:100%;margin-top:6px"><thead><tr><th style="' + th + 'text-align:left">Platform</th><th style="' + th + '">Known / total</th><th style="' + th + '">%</th><th style="' + th + '">Enrolled</th><th style="' + th + '">Fresh</th><th style="' + th + '">Δ fresh vs prior</th><th style="' + th + 'text-align:left">Note</th></tr></thead><tbody>' + platRows + '</tbody></table></details>' +

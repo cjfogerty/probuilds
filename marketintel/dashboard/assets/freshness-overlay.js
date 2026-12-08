@@ -26,6 +26,25 @@
     return !!(document.getElementById('kEnrolled') && document.getElementById('brandCards'));
   }
 
+  function getIntelSites() {
+    if (window.MARKETINTEL && window.MARKETINTEL.snapshots && window.MARKETINTEL.snapshots.length) {
+      var snap = window.MARKETINTEL.snapshots[window.MARKETINTEL.snapshots.length - 1];
+      if (snap && Array.isArray(snap.sites)) return snap.sites;
+    }
+    if (Array.isArray(window.__INTEL_SITES__)) return window.__INTEL_SITES__;
+    return null;
+  }
+
+  function sitesByPlatform(sites) {
+    var map = {};
+    (sites || []).forEach(function (s) {
+      var p = String(s.platform || '').toLowerCase();
+      if (!p) return;
+      (map[p] = map[p] || []).push(s);
+    });
+    return map;
+  }
+
   function waitF() {
     if (!window.MIFreshness) return Promise.resolve(null);
     return window.MIFreshness.init();
@@ -234,7 +253,7 @@
     var main = document.querySelector('main') || document.body;
 
     if (!main.querySelector('#freshnessBanner, .fresh-banner')) {
-      var need = F.platformsNeedingRefresh(null);
+      var need = F.platformsNeedingRefresh(sitesByPlatform(getIntelSites()));
       var html = F.bannerHtml(need, F.platLabel);
       if (html) {
         var wrap = document.createElement('div');
@@ -383,7 +402,7 @@
     if (!F || isStaticHub() || !isBriefingView()) return;
     var main = document.querySelector('main') || document.body;
     if (!main.querySelector('#freshnessBanner, .fresh-banner')) {
-      var need = F.platformsNeedingRefresh(null);
+      var need = F.platformsNeedingRefresh(sitesByPlatform(getIntelSites()));
       var html = F.bannerHtml(need, F.platLabel);
       var wrap = document.createElement('div');
       if (html) wrap.innerHTML = html;
@@ -406,35 +425,77 @@
         else main.insertBefore(drill, main.firstChild);
       }
     }
-    // Fix the preview "enrolled" KPI so it excludes Unleashed (and add reservations).
-    if (!main.getAttribute('data-mi-brief-kpi')) {
-      var sites = (window.MARKETINTEL && window.MARKETINTEL.snapshots &&
-        window.MARKETINTEL.snapshots[window.MARKETINTEL.snapshots.length - 1].sites) ||
-        (window.__INTEL_SITES__) || null;
-      var enrolled = F.sumEnrolled && sites ? F.sumEnrolled(sites) : null;
-      var reservations = F.sumReservations && sites ? F.sumReservations(sites) : null;
-      var labels = main.querySelectorAll('div, span, p, dt');
-      for (var i = 0; i < labels.length; i++) {
-        var el = labels[i];
-        if (!el.childNodes || el.childNodes.length !== 1 || el.childNodes[0].nodeType !== 3) continue;
-        if ((el.textContent || '').trim().toLowerCase() !== 'enrolled') continue;
-        var parent = el.parentElement;
-        var val = parent && parent.querySelector('[class*="value"], .tabular, strong');
-        if (!val) {
-          // sibling
-          val = el.previousElementSibling || el.nextElementSibling;
-        }
-        if (val && enrolled != null) {
-          var shown = val.textContent || '';
-          if (/[0-9]/.test(shown)) val.textContent = Number(enrolled).toLocaleString('en-US');
-        }
-        var note = parent ? parent.querySelector('p, .note, [class*="note"]') : null;
-        if (note && reservations != null) {
-          note.textContent = 'Excludes weekly class reservations (' +
-            Number(reservations).toLocaleString('en-US') + '). Not unique kids.';
+    // Enrolled KPI: this pull's real reads only (excludes carried TeamUnify /
+    // held ActiveNet-Daxko). Reservations stay a separate this-pull figure.
+    // Retry until sites or the enrollment log can supply the this-pull total —
+    // the SPA may hydrate after the first decorate pass.
+    {
+      var sites = getIntelSites();
+      var enrolled = F.sumEnrolledThisPull && sites ? F.sumEnrolledThisPull(sites) : null;
+      var reservations = F.sumReservationsThisPull && sites ? F.sumReservationsThisPull(sites) : null;
+      if (enrolled == null) {
+        var st = F.getState && F.getState();
+        var log = st && st.log;
+        if (log && Array.isArray(log.rows)) {
+          var dates = (log.dates || log.rows.map(function (r) { return r.date; })).slice().sort();
+          var last = dates[dates.length - 1];
+          var all = log.rows.filter(function (r) { return r.date === last && r.platform === 'ALL'; })[0];
+          var unl = log.rows.filter(function (r) { return r.date === last && r.platform === 'unleashed'; })[0];
+          if (all && all.enrolled_total_fresh != null) {
+            var res = unl && unl.enrolled_total_fresh != null ? unl.enrolled_total_fresh : 0;
+            enrolled = all.enrolled_total_fresh - res;
+            if (reservations == null && unl) reservations = unl.enrolled_total_fresh;
+          }
         }
       }
-      main.setAttribute('data-mi-brief-kpi', '1');
+      if (enrolled != null) {
+        var want = Number(enrolled).toLocaleString('en-US');
+        var labels = main.querySelectorAll('div, span, p, dt, dd, h2, h3, strong');
+        var patched = false;
+        for (var i = 0; i < labels.length; i++) {
+          var el = labels[i];
+          var raw = (el.textContent || '').trim();
+          if (raw.toLowerCase() !== 'enrolled') continue;
+          var parent = el.parentElement || el;
+          var val = parent.querySelector('p.font-display, [class~="tabular"]');
+          if (!val || val === el) {
+            var kids = parent.children;
+            for (var k = 0; k < kids.length; k++) {
+              if (kids[k] !== el && kids[k].tagName === 'P' && /font-display|tabular/.test(kids[k].className || '')) {
+                val = kids[k]; break;
+              }
+            }
+          }
+          if (!val || val === el) val = el.previousElementSibling;
+          if (val && val !== el && (val.textContent || '').trim() !== want) {
+            val.textContent = want;
+            patched = true;
+          }
+          var note = null;
+          var ps = parent.querySelectorAll('p');
+          for (var n = 0; n < ps.length; n++) {
+            if (ps[n] === val || ps[n] === el) continue;
+            if (/seats|reservations|week|excludes|held|carried/i.test(ps[n].textContent || '')) { note = ps[n]; break; }
+          }
+          if (note && note !== val) {
+            note.textContent = "Seats re-read in this week's pull. Carried or held values are not included. Excludes weekly class reservations" +
+              (reservations != null ? ' (' + Number(reservations).toLocaleString('en-US') + ')' : '') +
+              '. Not unique kids.';
+          }
+        }
+        if (!patched) {
+          var nodes = main.querySelectorAll('div, span, strong, p');
+          for (var j = 0; j < nodes.length; j++) {
+            var n = nodes[j];
+            if (!n.childNodes || n.childNodes.length !== 1 || n.childNodes[0].nodeType !== 3) continue;
+            if ((n.textContent || '').trim() === '124,515') {
+              n.textContent = want;
+              patched = true;
+              break;
+            }
+          }
+        }
+      }
     }
     hideEstIn(main, false);
     relabelEnrolledLeaves(main, false);

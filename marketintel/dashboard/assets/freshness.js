@@ -23,6 +23,21 @@
   ];
   var LOG_URL = 'data/enrollment_log.json';
   var TRENDS_URL = 'data/enrollment_trends.json';
+  var RED_AFTER_DAYS = 13;
+  var REASON_LABELS = {
+    pull_failed: 'pull failed',
+    current_term_not_listed: 'current-term guard',
+    no_activities_today: 'no activities today',
+    no_offerings_today: 'no offerings today',
+    'not_returned:not_found': 'not returned (not found)',
+    'not_returned:kept': 'not returned (kept)',
+    ok: 'ok in pull but stamp not updated',
+    ok_no_lesson_classes: 'no lesson classes',
+    probe_frozen: 'probe frozen',
+    swim_dominated: 'swim-dominated (held)',
+    placeholder_this_week: 'zero/null placeholder this week',
+    not_in_pull: 'not in this pull'
+  };
 
   function esc(t) {
     return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
@@ -144,9 +159,20 @@
     };
   }
 
+  function isCurrentPullWeek(weekStart, weekEnd, today) {
+    var cut = cutoffDates(today);
+    if (weekStart && weekStart === cut.currentMonday) return true;
+    if (!weekStart && weekEnd && weekEnd >= cut.currentMonday && weekEnd <= cut.currentSunday) return true;
+    return false;
+  }
+
+  function toneForDaysOld(daysOld) {
+    return (daysOld != null && daysOld > RED_AFTER_DAYS) ? 'red' : 'amber';
+  }
+
   function statusFromWeek(weekEnd, weekStart, today) {
     var cut = cutoffDates(today);
-    if (!weekEnd) {
+    if (!weekEnd && !weekStart) {
       return {
         state: 'unknown',
         weekStart: weekStart || null,
@@ -158,14 +184,14 @@
         since: null
       };
     }
-    var daysOld = daysBetween(weekEnd, cut.today);
-    var fresh = weekEnd >= cut.freshCutoff;
+    var daysOld = weekEnd ? daysBetween(weekEnd, cut.today) : (weekStart ? daysBetween(weekStart, cut.today) : null);
+    var fresh = isCurrentPullWeek(weekStart, weekEnd, today);
     var since = fmtWeek(weekStart, weekEnd);
     if (fresh) {
       return {
         state: 'fresh',
         weekStart: weekStart || null,
-        weekEnd: weekEnd,
+        weekEnd: weekEnd || null,
         daysOld: daysOld,
         fresh: true,
         label: 'Refreshed · week of ' + since,
@@ -173,13 +199,13 @@
         since: since
       };
     }
-    var tone = (daysOld != null && daysOld <= 21) ? 'amber' : 'red';
+    var tone = toneForDaysOld(daysOld);
     var stalePhrase = (daysOld != null ? daysOld + ' days old' : 'Stale') +
-      ' / not refreshed since ' + fmtDate(weekEnd);
+      ' / not refreshed since ' + fmtDate(weekEnd || weekStart);
     return {
       state: tone === 'red' ? 'stale-red' : 'stale-amber',
       weekStart: weekStart || null,
-      weekEnd: weekEnd,
+      weekEnd: weekEnd || null,
       daysOld: daysOld,
       fresh: false,
       label: stalePhrase,
@@ -188,12 +214,128 @@
     };
   }
 
+  function formatReasons(reasons, knownOnly) {
+    if (!reasons || !reasons.length) return '';
+    var parts = [];
+    reasons.forEach(function (r) {
+      if (!r) return;
+      var n = knownOnly && r.n_known != null ? r.n_known : r.n;
+      if (!n) return;
+      var label = REASON_LABELS[r.reason] || r.reason;
+      parts.push(n + ' ' + label);
+    });
+    return parts.join(', ');
+  }
+
+  function newestKnownWeek(siteList) {
+    var bestStart = null, bestEnd = null;
+    (siteList || []).forEach(function (s) {
+      if (!isKnownEnrolled(s) && !isKnownReservation(s)) return;
+      var ws = siteWeekStart(s);
+      var we = siteWeekEnd(s);
+      if (ws && (!bestStart || ws > bestStart)) {
+        bestStart = ws;
+        bestEnd = we;
+      }
+    });
+    return bestStart ? { weekStart: bestStart, weekEnd: bestEnd } : null;
+  }
+
+  function statusFromCounts(opts, today) {
+    opts = opts || {};
+    var nFresh = +opts.nFreshReal || 0;
+    var nHeldKnown = opts.nHeldKnown != null ? +opts.nHeldKnown : 0;
+    var nHeldPrior = opts.nHeldPrior != null ? +opts.nHeldPrior : nHeldKnown;
+    var lastStart = opts.weekStart || null;
+    var lastEnd = opts.weekEnd || null;
+    if (!lastStart && lastEnd) lastStart = mondayOf(lastEnd);
+    var reasons = opts.reasons || [];
+    var reasonText = formatReasons(reasons, true);
+    var heldN = nHeldKnown || nHeldPrior || 0;
+    var st;
+    if (opts.missedThisPull || (nFresh === 0 && heldN > 0)) {
+      st = statusFromWeek(lastEnd, lastStart, today);
+      st.fresh = false;
+      st.missedThisPull = true;
+      st.state = (st.daysOld != null && st.daysOld > RED_AFTER_DAYS) ? 'stale-red' : 'stale-amber';
+      var when = lastStart ? fmtDate(lastStart) : (lastEnd ? fmtDate(lastEnd) : 'a prior stamp');
+      st.label = "This week's pull missed — showing " + when + " values (" + heldN + " site" + (heldN === 1 ? "" : "s") + ")";
+      if (reasonText && /pull failed/i.test(reasonText)) {
+        st.label = "This week's pull failed — showing " + when + " values (" + heldN + " site" + (heldN === 1 ? "" : "s") + ")";
+      }
+      st.short = when;
+      st.detail = reasonText || st.detail;
+      st.nFreshReal = nFresh;
+      st.nHeldKnown = nHeldKnown;
+      st.nHeldPrior = nHeldPrior;
+      st.reasons = reasons;
+      return st;
+    }
+    if (opts.partialHeld || (nFresh > 0 && nHeldPrior > 0)) {
+      var oldest = opts.heldOldestEnd || opts.heldOldestStart || lastEnd;
+      st = statusFromWeek(opts.heldOldestEnd || null, opts.heldOldestStart || null, today);
+      st.state = 'partial';
+      st.fresh = false;
+      st.partialHeld = true;
+      st.nFreshReal = nFresh;
+      st.nHeldKnown = nHeldKnown;
+      st.nHeldPrior = nHeldPrior;
+      st.reasons = reasons;
+      st.label = 'Partially held at prior stamp (' + heldN + ' site' + (heldN === 1 ? '' : 's') + ')';
+      if (reasonText) st.label += ' · ' + reasonText;
+      st.short = heldN + ' held';
+      st.detail = reasonText;
+      st.weekStart = lastStart;
+      st.weekEnd = lastEnd;
+      return st;
+    }
+    st = statusFromWeek(lastEnd, lastStart, today);
+    st.nFreshReal = nFresh;
+    st.nHeldKnown = nHeldKnown;
+    st.nHeldPrior = nHeldPrior;
+    return st;
+  }
+
+  function statusFromSiteList(siteList, today, fileEntry) {
+    var pullStart = cutoffDates(today).currentMonday;
+    var known = (siteList || []).filter(function (s) {
+      return isKnownEnrolled(s) || isKnownReservation(s);
+    });
+    var fresh = [], held = [];
+    known.forEach(function (s) {
+      if (siteWeekStart(s) === pullStart) fresh.push(s);
+      else held.push(s);
+    });
+    var last = newestKnownWeek(known);
+    var heldOldestStart = null, heldOldestEnd = null;
+    held.forEach(function (s) {
+      var ws = siteWeekStart(s), we = siteWeekEnd(s);
+      if (ws && (!heldOldestStart || ws < heldOldestStart)) {
+        heldOldestStart = ws;
+        heldOldestEnd = we;
+      }
+    });
+    var reasons = fileEntry && fileEntry.heldReasons;
+    return statusFromCounts({
+      nFreshReal: fresh.length,
+      nHeldKnown: held.length,
+      nHeldPrior: (siteList || []).filter(function (s) { return siteWeekStart(s) !== pullStart; }).length,
+      missedThisPull: fresh.length === 0 && known.length > 0,
+      partialHeld: fresh.length > 0 && held.length > 0,
+      weekStart: last && last.weekStart,
+      weekEnd: last && last.weekEnd,
+      heldOldestStart: heldOldestStart,
+      heldOldestEnd: heldOldestEnd,
+      reasons: reasons
+    }, today);
+  }
+
   function chipHtml(status, opts) {
     opts = opts || {};
     if (!status || status.state === 'none') return '';
     var cls = 'fresh-chip';
     if (status.state === 'stale-red') cls += ' stale-red';
-    else if (status.state === 'stale-amber' || status.state === 'partial') cls += (status.state === 'partial' ? ' partial' : ' stale-amber');
+    else if (status.state === 'stale-amber' || status.state === 'partial' || status.state === 'missed') cls += (status.state === 'partial' ? ' partial' : ' stale-amber');
     else if (status.state === 'fresh') cls += ' fresh';
     else cls += ' unknown';
     var text = opts.compact ? (status.short || status.label) : (status.label || status.short);
@@ -332,6 +474,14 @@
     if (staleFlag == null && raw.refreshed != null) {
       staleFlag = raw.refreshed === false || raw.refreshed === 'no' || raw.refreshed === 0;
     }
+    var lastReal = raw.last_real_observation_week || null;
+    var realStart = (lastReal && (lastReal.week_start || lastReal.start)) || raw.last_real_week_start || null;
+    var realEnd = (lastReal && (lastReal.week_end || lastReal.end)) || raw.last_real_week_end || null;
+    if (realStart) realStart = String(realStart).slice(0, 10);
+    if (realEnd) realEnd = String(realEnd).slice(0, 10);
+    // Prefer the last REAL (known) stamp for chips, never a placeholder week.
+    if (realStart) weekStart = realStart;
+    if (realEnd) weekEnd = realEnd;
     return {
       name: name,
       platform: raw.platform || (nameHint && !raw.brand ? nameHint : null),
@@ -339,6 +489,15 @@
       weekEnd: weekEnd,
       weekStart: weekStart,
       staleFlag: staleFlag,
+      missedThisPull: raw.missed_this_pull,
+      partialHeld: raw.partial_held,
+      nFreshReal: raw.n_sites_fresh_real != null ? raw.n_sites_fresh_real : raw.n_sites_refreshed,
+      nHeldPrior: raw.n_sites_held_prior,
+      nHeldKnown: raw.n_sites_held_known,
+      nPlaceholderThisWeek: raw.n_sites_placeholder_this_week,
+      nPlaceholder: raw.n_sites_placeholder,
+      nTotal: raw.n_sites_total,
+      heldReasons: raw.held_reasons || raw.heldReasons || null,
       raw: raw
     };
   }
@@ -347,15 +506,25 @@
     var platforms = {};
     var brands = {};
     var list = [];
+    function fillMissing(dst, src) {
+      if (!dst || !src) return;
+      if (src.staleFlag) dst.staleFlag = true;
+      ['missedThisPull','partialHeld','nFreshReal','nHeldPrior','nHeldKnown',
+       'heldReasons','weekStart','weekEnd','nPlaceholder','nPlaceholderThisWeek','nTotal'].forEach(function (k) {
+        if (dst[k] == null && src[k] != null) dst[k] = src[k];
+      });
+    }
     function addPlat(entry) {
       if (!entry || !entry.name && !entry.platform) return;
       var k = platKey(entry.platform || entry.name);
+      if (platforms[k]) { fillMissing(platforms[k], entry); return; }
       platforms[k] = entry;
       list.push(entry);
     }
     function addBrand(entry) {
       if (!entry) return;
       var k = brandKey(entry.brand || entry.name);
+      if (k && brands[k]) { fillMissing(brands[k], entry); return; }
       if (k) brands[k] = entry;
       if (entry.brand || entry.name) list.push(entry);
     }
@@ -411,7 +580,9 @@
       brands: brands,
       staleAlert: staleAlert,
       asOf: root.as_of || root.generated || root.date || doc.as_of || null,
-      windowDays: root.window_days || root.stale_after_days || root.window || 7
+      windowDays: root.window_days || root.stale_after_days || root.window || 7,
+      currentPullWeek: root.current_pull_week || (staleAlert && staleAlert.current_pull_week) || null,
+      redAfterDays: root.red_after_days || RED_AFTER_DAYS
     };
   }
 
@@ -466,6 +637,32 @@
     state.lastLogDate = lastDate;
   }
 
+  function lastTrendStamp(platform) {
+    var pts = seriesFor('platform', platform);
+    if (pts && pts.length) {
+      var last = pts[pts.length - 1];
+      return { weekEnd: last.t || null, weekStart: last.weekStart || last.week_start || null };
+    }
+    return null;
+  }
+
+  function statusFromFileEntry(fileEntry, today) {
+    if (!fileEntry) return null;
+    var hasNew = fileEntry.missedThisPull != null || fileEntry.partialHeld != null ||
+      fileEntry.nFreshReal != null || fileEntry.nHeldKnown != null;
+    if (!hasNew) return null;
+    return statusFromCounts({
+      nFreshReal: fileEntry.nFreshReal,
+      nHeldKnown: fileEntry.nHeldKnown,
+      nHeldPrior: fileEntry.nHeldPrior,
+      missedThisPull: fileEntry.missedThisPull,
+      partialHeld: fileEntry.partialHeld,
+      weekStart: fileEntry.weekStart,
+      weekEnd: fileEntry.weekEnd,
+      reasons: fileEntry.heldReasons
+    }, today);
+  }
+
   function statusForPlatform(platform, siteList) {
     var k = platKey(platform);
     if (!k) return null;
@@ -481,88 +678,77 @@
       };
     }
     var fileEntry = state.parsedFile && (state.parsedFile.platforms[k] || state.parsedFile.platforms[platform]);
+    // Site stamps are the source of truth when the site list is available, so an
+    // older freshness.json that marks placeholder rows "fresh" cannot hide a miss.
+    if (siteList && siteList.length) {
+      var fromSites = statusFromSiteList(siteList, state.today, fileEntry);
+      if (fromSites) {
+        fromSites.source = 'sites';
+        // Attach pull reasons from the freshness file when present.
+        if (fileEntry && fileEntry.heldReasons && !fromSites.detail) {
+          fromSites.detail = formatReasons(fileEntry.heldReasons, true);
+          fromSites.reasons = fileEntry.heldReasons;
+        }
+        return fromSites;
+      }
+    }
+    var fromFile = statusFromFileEntry(fileEntry, state.today);
+    if (fromFile) {
+      fromFile.source = 'freshness-file';
+      return fromFile;
+    }
+
+    // Log signal: 0 fresh reads this pull, even if refreshed_platform was wrongly "yes".
+    var logRow = state.platformWeek[k];
+    if (logRow && +logRow.sites_known_fresh === 0 && logRow.enrolled_total != null) {
+      var tr = lastTrendStamp(k);
+      var ws = (tr && tr.weekStart) || null;
+      var we = (tr && tr.weekEnd) || null;
+      var stLog = statusFromCounts({
+        nFreshReal: 0,
+        nHeldKnown: logRow.sites_known || 0,
+        missedThisPull: true,
+        weekStart: ws,
+        weekEnd: we
+      }, state.today);
+      stLog.source = 'enrollment_log';
+      return stLog;
+    }
+
     if (fileEntry) {
       var st = statusFromWeek(fileEntry.weekEnd, fileEntry.weekStart, state.today);
       if (fileEntry.staleFlag === true && st.fresh) {
-        st = statusFromWeek(fileEntry.weekEnd || addDays(state.cutoff.freshCutoff, -1), fileEntry.weekStart, state.today);
-        if (st.fresh) {
-          st = {
-            state: 'stale-amber',
-            fresh: false,
-            label: 'Not refreshed in the last ' + (state.parsedFile.windowDays || 7) + ' days',
-            short: 'Stale',
-            weekEnd: fileEntry.weekEnd,
-            weekStart: fileEntry.weekStart,
-            daysOld: fileEntry.weekEnd ? daysBetween(fileEntry.weekEnd, state.today) : null,
-            since: fileEntry.weekEnd ? fmtDate(fileEntry.weekEnd) : null
-          };
-        }
+        st = {
+          state: 'stale-amber',
+          fresh: false,
+          label: 'Not refreshed in the last ' + (state.parsedFile.windowDays || 7) + ' days',
+          short: 'Stale',
+          weekEnd: fileEntry.weekEnd,
+          weekStart: fileEntry.weekStart,
+          daysOld: fileEntry.weekEnd ? daysBetween(fileEntry.weekEnd, state.today) : null,
+          since: fileEntry.weekEnd ? fmtDate(fileEntry.weekEnd) : null
+        };
       }
-      if (fileEntry.staleFlag === false && !st.fresh && !fileEntry.weekEnd) {
-        st = statusFromWeek(state.cutoff.currentMonday, state.cutoff.currentMonday, state.today);
+      // staleFlag === false is not trusted on its own: the old generator dated
+      // placeholder rows as a refresh. Fall through unless it is actually this pull week
+      // AND we have no contrary log signal (already handled).
+      if (st.fresh && isCurrentPullWeek(fileEntry.weekStart, fileEntry.weekEnd, state.today) && fileEntry.staleFlag !== true) {
+        st.source = 'freshness-file';
+        return st;
       }
-      st.source = 'freshness-file';
-      return st;
-    }
-
-    // Fallback: site stamps (true observation week) beat the enrollment_log
-    // obs_week_* which is the pull week even for un-refreshed platforms.
-    if (siteList && siteList.length) {
-      var known = siteList.filter(isKnownEnrolled);
-      if (known.length) {
-        var staleSites = 0, freshSites = 0;
-        var oldest = null, oldestStart = null;
-        known.forEach(function (s) {
-          var we = siteWeekEnd(s);
-          var st = statusFromWeek(we, siteWeekStart(s), state.today);
-          if (st.fresh) freshSites++;
-          else {
-            staleSites++;
-            if (we && (!oldest || we < oldest)) {
-              oldest = we;
-              oldestStart = siteWeekStart(s);
-            }
-          }
-        });
-        if (staleSites && !freshSites) {
-          var allStale = statusFromWeek(oldest, oldestStart, state.today);
-          allStale.staleSites = staleSites;
-          allStale.source = 'obs_week_end';
-          return allStale;
-        }
-        if (staleSites && freshSites) {
-          var partial = statusFromWeek(oldest, oldestStart, state.today);
-          partial.state = 'partial';
-          partial.fresh = false;
-          partial.staleSites = staleSites;
-          partial.freshSites = freshSites;
-          partial.label = staleSites + ' site' + (staleSites === 1 ? '' : 's') + ' stale / not refreshed since ' + fmtDate(oldest);
-          partial.short = staleSites + ' stale';
-          partial.source = 'obs_week_end';
-          return partial;
-        }
-        var allFresh = statusFromWeek(siteWeekEnd(known[0]), siteWeekStart(known[0]), state.today);
-        allFresh.source = 'obs_week_end';
-        return allFresh;
+      if (!st.fresh) {
+        st.source = 'freshness-file';
+        return st;
       }
     }
 
     if (state.notRefreshedLog[k]) {
-      // Log says not refreshed. Do not invent a week date — use observation
-      // weeks already derived from site stamps (enrollment_trends.json).
-      // enrollment_log obs_week_* for these rows is the pull week, not the data week.
       var hint = state.notRefreshedLog[k];
-      var pts = seriesFor('platform', k);
-      var we = pts.length ? pts[pts.length - 1].t : null;
-      var ws = null;
-      if (pts.length && state.trends && state.trends.platforms && state.trends.platforms[k]) {
-        var rec = state.trends.platforms[k].points || [];
-        var last = rec.length ? rec[rec.length - 1] : null;
-        if (last) { we = last.week_end || we; ws = last.week_start || null; }
-      }
+      var tr2 = lastTrendStamp(k);
+      var we2 = tr2 && tr2.weekEnd, ws2 = tr2 && tr2.weekStart;
       var st2;
-      if (we) {
-        st2 = statusFromWeek(we, ws, state.today);
+      if (we2 || ws2) {
+        st2 = statusFromWeek(we2, ws2, state.today);
       } else {
         st2 = {
           state: 'stale-red',
@@ -573,11 +759,11 @@
           weekEnd: null
         };
       }
-      st2.source = we ? 'enrollment_trends' : 'enrollment_log';
+      st2.source = we2 ? 'enrollment_trends' : 'enrollment_log';
       return st2;
     }
-    if (state.refreshedLog[k]) {
-      var st3 = statusFromWeek(state.cutoff.currentMonday, state.cutoff.currentMonday, state.today);
+    if (state.refreshedLog[k] && logRow && +logRow.sites_known_fresh > 0) {
+      var st3 = statusFromWeek(state.cutoff.currentSunday, state.cutoff.currentMonday, state.today);
       st3.source = 'enrollment_log';
       return st3;
     }
@@ -587,6 +773,12 @@
   function statusForBrand(brand, platform, siteList) {
     var k = brandKey(brand);
     var fileEntry = state.parsedFile && k && state.parsedFile.brands[k];
+    if (siteList && siteList.length) {
+      var fromSites = statusFromSiteList(siteList, state.today, fileEntry);
+      if (fromSites) { fromSites.source = 'sites'; return fromSites; }
+    }
+    var fromFile = statusFromFileEntry(fileEntry, state.today);
+    if (fromFile) { fromFile.source = 'freshness-file'; return fromFile; }
     if (fileEntry) {
       var st = statusFromWeek(fileEntry.weekEnd, fileEntry.weekStart, state.today);
       if (fileEntry.staleFlag === true && st.fresh) {
@@ -602,8 +794,7 @@
       st.source = 'freshness-file';
       return st;
     }
-    if (siteList && siteList.length) return statusForPlatform(platform, siteList);
-    return statusForPlatform(platform, null);
+    return statusForPlatform(platform, siteList || null);
   }
 
   function statusForSite(site) {
@@ -633,7 +824,10 @@
       if (state.unknownByDesign[k]) return;
       var st = statusForPlatform(p, sites);
       if (!st) return;
-      if (st.fresh || st.state === 'unknown' || st.state === 'partial') return;
+      if (st.unknownByDesign || st.state === 'unknown') return;
+      var needs = st.missedThisPull || st.partialHeld || st.state === 'partial' ||
+        st.state === 'stale-amber' || st.state === 'stale-red' || st.state === 'missed';
+      if (!needs) return;
       names.push({
         platform: p,
         status: st
@@ -651,7 +845,9 @@
       });
     }
     names.sort(function (a, b) {
-      return (b.status.daysOld || 0) - (a.status.daysOld || 0) || String(a.platform).localeCompare(b.platform);
+      // A platform that missed this pull leads; then oldest real stamp.
+      return (b.status.missedThisPull ? 1 : 0) - (a.status.missedThisPull ? 1 : 0) ||
+        (b.status.daysOld || 0) - (a.status.daysOld || 0) || String(a.platform).localeCompare(b.platform);
     });
     return names;
   }
@@ -694,7 +890,7 @@
     var n = brands.length;
     return '<details class="stale-brands-drill">' +
       '<summary>' + n + ' brand' + (n === 1 ? '' : 's') + ' kept older stamps</summary>' +
-      '<p class="sub">These brands still carry an observation week older than 7 days. Their platforms were refreshed; leftover sites kept the prior value and stamp. They are not listed in the platform refresh banner.</p>' +
+      '<p class="sub">These brands still carry a prior observation week after this pull. Their platforms had some fresh reads; leftover sites kept the prior value and stamp. Platforms that missed this pull entirely are in the banner above, not here.</p>' +
       groups + '</details>';
   }
 
@@ -703,12 +899,16 @@
     platLabel = platLabel || {};
     var n = need.length;
     var head = n + ' platform' + (n === 1 ? '' : 's') + ' need' + (n === 1 ? 's' : '') + ' refresh';
+    var anyRed = need.some(function (x) { return x.status && x.status.state === 'stale-red'; });
     var items = need.map(function (x) {
       var label = platLabel[x.platform] || x.platform;
-      return '<li>' + chipHtml(x.status, { compact: false }) +
-        ' <strong>' + esc(label) + '</strong></li>';
+      var st = x.status || {};
+      var extra = st.detail && st.state === 'partial' ? '' : (st.detail ? ' <span class="fresh-banner-detail">' + esc(st.detail) + '</span>' : '');
+      return '<li>' + chipHtml(st, { compact: false }) +
+        ' <strong>' + esc(label) + '</strong>' + extra + '</li>';
     }).join('');
-    return '<div class="fresh-banner" role="status">' +
+    var cls = 'fresh-banner' + (anyRed ? '' : ' fresh-banner-amber');
+    return '<div class="' + cls + '" role="status">' +
       '<div><strong>' + esc(head) + '</strong>' +
       '<ul class="fresh-banner-list">' + items + '</ul></div></div>';
   }
@@ -716,6 +916,8 @@
   function sumMetric(list, opts) {
     opts = opts || {};
     var wantRes = !!opts.reservations;
+    var thisPull = !!opts.thisPull;
+    var pullStart = (state.cutoff && state.cutoff.currentMonday) || (state.today && mondayOf(state.today));
     var sum = 0, known = 0;
     (list || []).forEach(function (s) {
       var isRes = isReservationPlatform(s.platform) || isReservationBrand(s.brand, s.platform);
@@ -724,6 +926,7 @@
       } else {
         if (isRes || !isKnownEnrolled(s)) return;
       }
+      if (thisPull && pullStart && siteWeekStart(s) !== pullStart) return;
       sum += +s.enrolled;
       known++;
     });
@@ -776,6 +979,7 @@
     return pts.map(function (p) {
       return {
         t: p.week_end || p.weekEnd || p.date || p.t,
+        weekStart: p.week_start || p.weekStart || null,
         v: p.enrolled != null ? p.enrolled : (p.reservations != null ? p.reservations : p.v),
         n: p.n
       };
@@ -850,6 +1054,9 @@
     sparklineHtml: sparklineHtml,
     sumEnrolled: function (list) { return sumMetric(list, { reservations: false }); },
     sumReservations: function (list) { return sumMetric(list, { reservations: true }); },
+    sumEnrolledThisPull: function (list) { return sumMetric(list, { reservations: false, thisPull: true }); },
+    sumReservationsThisPull: function (list) { return sumMetric(list, { reservations: true, thisPull: true }); },
+    isCurrentPullWeek: isCurrentPullWeek,
     seriesFor: seriesFor,
     getState: function () { return state; },
     platLabel: {

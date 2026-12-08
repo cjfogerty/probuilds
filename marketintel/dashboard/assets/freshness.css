@@ -15,6 +15,18 @@
   line-height: 1.45;
 }
 .fresh-banner[hidden] { display: none; }
+.fresh-banner.fresh-banner-amber {
+  border-color: #dd6b20;
+  background: #fffaf0;
+  color: #7b341e;
+}
+.fresh-banner .fresh-chip { white-space: normal; max-width: 100%; }
+.fresh-banner-detail {
+  color: inherit;
+  opacity: 0.85;
+  font-size: 0.85em;
+}
+
 .fresh-banner strong { font-weight: 650; }
 .fresh-banner .fresh-banner-list {
   margin: 4px 0 0;
@@ -98,6 +110,19 @@
   border-color: #c53030;
   color: #feb2b2;
 }
+.bg-bg .fresh-banner.fresh-banner-amber,
+.fresh-banner-spa.fresh-banner-amber,
+[data-theme="dark"] .fresh-banner.fresh-banner-amber {
+  background: rgba(221, 107, 32, 0.14);
+  border-color: #dd6b20;
+  color: #fbd38d;
+}
+[data-theme="dark"] .fresh-banner:not(.fresh-banner-amber) {
+  background: rgba(197, 48, 48, 0.12);
+  border-color: #c53030;
+  color: #feb2b2;
+}
+
 .bg-bg .fresh-chip.stale-red { background: rgba(197,48,48,.18); color: #feb2b2; border-color: #c53030; }
 .bg-bg .fresh-chip.stale-amber,
 .bg-bg .fresh-chip.partial { background: rgba(192,86,33,.2); color: #fbd38d; border-color: #c05621; }
@@ -138,3 +163,42 @@
 .stale-brands-drill ul { margin: 0; padding-left: 1.1em; }
 .stale-brands-drill li { margin: 2px 0; }
 .stale-brands-drill .dim { color: #718096; }
+
+/* SPA light theme (Briefing etc.). The SPA rules above are the dark palette; since the shared
+   nav/theme work the SPA can render light, where pale text on a pale tint was unreadable.
+   Dark keeps the rules above untouched. */
+html:not([data-theme="dark"]) .fresh-banner-spa,
+html:not([data-theme="dark"]) .bg-bg .fresh-banner {
+  background: #fff5f5;
+  border-color: #c53030;
+  color: #822727;
+}
+html:not([data-theme="dark"]) .fresh-banner-spa.fresh-banner-amber,
+html:not([data-theme="dark"]) .bg-bg .fresh-banner.fresh-banner-amber {
+  background: #fffaf0;
+  border-color: #dd6b20;
+  color: #7b341e;
+}
+html:not([data-theme="dark"]) .bg-bg .fresh-chip.stale-red { background: #fff5f5; color: #c53030; border-color: #feb2b2; }
+html:not([data-theme="dark"]) .bg-bg .fresh-chip.stale-amber,
+html:not([data-theme="dark"]) .bg-bg .fresh-chip.partial { background: #fffaf0; color: #9c4221; border-color: #f6ad55; }
+html:not([data-theme="dark"]) .bg-bg .fresh-chip.fresh { background: #f0fff4; color: #276749; border-color: #9ae6b4; }
+html:not([data-theme="dark"]) .bg-bg .metric-note,
+html:not([data-theme="dark"]) .bg-bg .mi-spark-cap { color: #4a5568; }
+html:not([data-theme="dark"]) .bg-bg .mi-spark-cap strong { color: #1a202c; }
+
+/* Hub "By platform" trend table: the chip text is long ("Partially held at prior stamp (205 sites) · …").
+   Let it wrap under the platform name instead of forcing a one-line column that squeezes the Note column. */
+#enrollTrend details table td:first-child { max-width: 340px; }
+#enrollTrend details table td:first-child .fresh-chip {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  white-space: normal;
+  margin-top: 4px;
+}
+#enrollTrend details table td:last-child { min-width: 200px; }
+/* The table can be wider than a phone; scroll it inside the card, never the page. */
+#enrollTrend details { overflow-x: auto; max-width: 100%; }
+#enrollTrend details table td:last-child { padding-left: 12px; }
+#enrollTrend details table td:first-child { min-width: 170px; }
