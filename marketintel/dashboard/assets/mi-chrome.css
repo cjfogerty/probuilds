@@ -332,7 +332,7 @@ html.mi-chrome-open #mi-chrome-panel { display: block; }
 }
 
 /* Reserve space under the fixed bar. Never hide main/body/#root. */
-html.mi-chrome-on { overflow-x: hidden; }
+/* No overflow on <html>: it stopped body overflow propagating to the viewport and broke wheel/trackpad scroll on the static pages. tokens.css body overflow-x:hidden already prevents sideways scroll. */
 html.mi-chrome-on body {
   padding-top: calc(var(--mi-chrome-h) + 16px) !important;
 }
