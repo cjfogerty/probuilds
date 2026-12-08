@@ -9,6 +9,8 @@ per date, ALL row included) and appends every (date, platform) that is NOT alrea
 data/wave2/enrollment_log.csv. Rows already present are never changed: if the incoming row
 differs from the stored one the script stops and tells you (history is not rewritten).
 Writes data/wave2/enrollment_log.csv + .json, and dashboard/data/enrollment_log.json.
+Corrections to rows already logged go in data/wave2/enrollment_log_corrections.csv
+(append-only; one row per (date, platform, field) override). The log itself is never edited.
 
 Unknown enrollment is never 0: sites_known counts only sites with real enrollment
 (enrolled non-null and not a 0-enrolled/0-capacity placeholder); everything else stays in
@@ -63,7 +65,8 @@ def convert(src_row, src_dir):
         "enrolled_total_fresh": int(src_row["enrolled_total_fresh"]) if int(src_row["n_known_fresh"]) else "",
         "sites_known_fresh": int(src_row["n_known_fresh"]),
         "obs_week_start": ws, "obs_week_end": we,
-        "refreshed_platform": "yes" if p in REFRESHED else ("n/a" if p == "ALL" else "no"),
+        # "yes" only when this pull produced at least one real (fresh) read; a failed pull is "no"
+        "refreshed_platform": ("yes" if int(src_row["n_known_fresh"]) > 0 else "no") if p in REFRESHED else ("n/a" if p == "ALL" else "no"),
         "source_pull": src_dir, "note": note,
     }
 
