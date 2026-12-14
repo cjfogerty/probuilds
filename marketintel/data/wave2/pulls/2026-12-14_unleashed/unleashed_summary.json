@@ -1,0 +1,604 @@
+{
+ "as_of": "2026-12-14",
+ "tz": "America/Chicago",
+ "obs_week": {
+  "start": "2026-12-14",
+  "end": "2026-12-20"
+ },
+ "metric": "weekly_class_reservations",
+ "metric_note": "Unleashed 'enrolled' is the sum of reservationCount over every class occurrence in one calendar week (weekly class reservations, not unique kids). The public feed has no unique-kids field. Capacity = reservations + availableSlots. 0-class responses are stored as null (unknown), never 0.",
+ "history_pre_pull": "data/wave2/history/2026-12-14_unleashed_refresh_pre_pull",
+ "prior_week": "2026-12-07..2026-12-13",
+ "skipped_brands": [
+  {
+   "brand_id": 5,
+   "name": "Class 101",
+   "reason": "not_in_unified_file"
+  },
+  {
+   "brand_id": 7,
+   "name": "Sylvan Learning",
+   "reason": "not_in_unified_file"
+  },
+  {
+   "brand_id": 8,
+   "name": "Water Wings Swim School",
+   "reason": "swim"
+  }
+ ],
+ "collector": {
+  "1": {
+   "brand_name": "Urban Air",
+   "started": "2026-12-14T06:12:25-06:00",
+   "finished": "2026-12-14T06:14:11-06:00",
+   "n_parks_saved": 247,
+   "n_errors": 0,
+   "summary_live_open": {
+    "n_ok_with_classes_open": 0,
+    "enrolled": 0,
+    "capacity": 0,
+    "fill_pct": null,
+    "n_ok_no_classes": 247,
+    "n_error": 0,
+    "n_likely_closed": 0
+   },
+   "n_new_api_parks_not_in_unified": 5,
+   "new_api_parks_not_in_unified": [
+    {
+     "park_id": "d6b660f3-86b4-44f6-85c7-017ecbdb6103",
+     "name": "Ann Arbor, MI",
+     "slug": "ann-arbor-mi"
+    },
+    {
+     "park_id": "cf333841-07d9-4b40-9695-0960c6f2937e",
+     "name": "Paradise Valley, AZ",
+     "slug": "paradise-valley-az"
+    },
+    {
+     "park_id": "a1a9768b-5e1c-4c3a-bbdd-3c6b6f4c5bc7",
+     "name": "Palmdale, CA",
+     "slug": "palmdale-ca"
+    },
+    {
+     "park_id": "6b1bec00-07c4-4927-9596-965adffe2248",
+     "name": "Huntington Beach, CA",
+     "slug": "huntington-beach-ca"
+    },
+    {
+     "park_id": "8d552b25-4201-4ce9-9fbb-d5702d84905c",
+     "name": "Denton, TX",
+     "slug": "denton-tx"
+    }
+   ],
+   "unified_missing_from_api": []
+  },
+  "2": {
+   "brand_name": "Snapology",
+   "started": "2026-12-14T06:14:11-06:00",
+   "finished": "2026-12-14T06:15:37-06:00",
+   "n_parks_saved": 186,
+   "n_errors": 0,
+   "summary_live_open": {
+    "n_ok_with_classes_open": 5,
+    "enrolled": 179,
+    "capacity": 1809,
+    "fill_pct": 9.9,
+    "n_ok_no_classes": 181,
+    "n_error": 0,
+    "n_likely_closed": 0
+   },
+   "n_new_api_parks_not_in_unified": 1,
+   "new_api_parks_not_in_unified": [
+    {
+     "park_id": "c1727685-fcd7-4537-8685-8fe6ddb021b2",
+     "name": "Nashua, NH",
+     "slug": "nashuanh"
+    }
+   ],
+   "unified_missing_from_api": []
+  },
+  "3": {
+   "brand_name": "The Little Gym",
+   "started": "2026-12-14T06:15:37-06:00",
+   "finished": "2026-12-14T06:30:52-06:00",
+   "n_parks_saved": 355,
+   "n_errors": 0,
+   "summary_live_open": {
+    "n_ok_with_classes_open": 301,
+    "enrolled": 103698,
+    "capacity": 192214,
+    "fill_pct": 53.9,
+    "n_ok_no_classes": 54,
+    "n_error": 0,
+    "n_likely_closed": 0
+   },
+   "n_new_api_parks_not_in_unified": 7,
+   "new_api_parks_not_in_unified": [
+    {
+     "park_id": "3a5d53f9-2b46-48d4-970f-588439123bde",
+     "name": "South Aurora, CO",
+     "slug": "south-aurora-co"
+    },
+    {
+     "park_id": "cd2e07ee-ae2f-44f1-a31e-623bc5707ffa",
+     "name": "Cambridge, ON",
+     "slug": "cambridgeon"
+    },
+    {
+     "park_id": "ed43cc04-8817-4f82-a2ff-6f68598853da",
+     "name": "Fulshear, TX",
+     "slug": "fulsheartx"
+    },
+    {
+     "park_id": "6dc693f4-6a67-49f0-a1e9-89c8ccd6d589",
+     "name": "Freehold, NJ",
+     "slug": "freeholdnj"
+    },
+    {
+     "park_id": "d26bb92d-b044-4ae8-a0d6-c9c8ca94d09a",
+     "name": "Seven Hills, GA",
+     "slug": "seven-hills-ga"
+    },
+    {
+     "park_id": "e83abe32-fcee-4a9b-a347-e292af26456a",
+     "name": "Peachtree City, GA",
+     "slug": "peachtree-city-ga"
+    },
+    {
+     "park_id": "01fdb240-f4ed-4475-8e2d-ee6f4fc7ed8a",
+     "name": "East Grand Rapids, MI",
+     "slug": "east-grand-rapids-mi"
+    }
+   ],
+   "unified_missing_from_api": []
+  },
+  "4": {
+   "brand_name": "Premier Martial Arts",
+   "started": "2026-12-14T06:30:52-06:00",
+   "finished": "2026-12-14T06:34:41-06:00",
+   "n_parks_saved": 308,
+   "n_errors": 0,
+   "summary_live_open": {
+    "n_ok_with_classes_open": 79,
+    "enrolled": 9134,
+    "capacity": 34275,
+    "fill_pct": 26.6,
+    "n_ok_no_classes": 229,
+    "n_error": 0,
+    "n_likely_closed": 134
+   },
+   "n_new_api_parks_not_in_unified": 0,
+   "new_api_parks_not_in_unified": [],
+   "unified_missing_from_api": []
+  }
+ },
+ "coverage": {
+  "before": {
+   "n_total": 1083,
+   "n_known": 381,
+   "n_zero_placeholder": 0,
+   "n_null": 702,
+   "n_fresh_stamped": 0,
+   "enrolled_sum": 112536,
+   "capacity_sum": 227396,
+   "fill_pct": 49.5,
+   "pct_known": 35.2
+  },
+  "after": {
+   "n_total": 1083,
+   "n_known": 384,
+   "n_zero_placeholder": 0,
+   "n_null": 699,
+   "n_fresh_stamped": 1083,
+   "enrolled_sum": 113011,
+   "capacity_sum": 227668,
+   "fill_pct": 49.6,
+   "pct_known": 35.5
+  }
+ },
+ "by_brand_vs_prior_week": {
+  "The Little Gym": {
+   "brand_id": 3,
+   "prior_week": {
+    "n": 348,
+    "known": 296,
+    "n_with_reservations": 284,
+    "enrolled_sum": 103411,
+    "capacity_sum": 191356,
+    "fill_pct": 54.0,
+    "n_zero_placeholder": 0,
+    "mean_reservations_per_location_with_data": 364.1
+   },
+   "this_week": {
+    "n": 348,
+    "known": 300,
+    "n_with_reservations": 288,
+    "enrolled_sum": 103698,
+    "capacity_sum": 191584,
+    "fill_pct": 54.1,
+    "n_null": 48,
+    "n_zero_placeholder": 0,
+    "n_fresh": 348,
+    "n_prior_stamp": 0,
+    "n_known_zero": 12,
+    "mean_reservations_per_location_with_data": 360.1
+   },
+   "delta_enrolled_sum": 287,
+   "delta_known": 4
+  },
+  "Premier Martial Arts": {
+   "brand_id": 4,
+   "prior_week": {
+    "n": 308,
+    "known": 79,
+    "n_with_reservations": 68,
+    "enrolled_sum": 8948,
+    "capacity_sum": 34226,
+    "fill_pct": 26.1,
+    "n_zero_placeholder": 0,
+    "mean_reservations_per_location_with_data": 131.6
+   },
+   "this_week": {
+    "n": 308,
+    "known": 79,
+    "n_with_reservations": 67,
+    "enrolled_sum": 9134,
+    "capacity_sum": 34275,
+    "fill_pct": 26.6,
+    "n_null": 229,
+    "n_zero_placeholder": 0,
+    "n_fresh": 308,
+    "n_prior_stamp": 0,
+    "n_known_zero": 12,
+    "mean_reservations_per_location_with_data": 136.3
+   },
+   "delta_enrolled_sum": 186,
+   "delta_known": 0
+  },
+  "Urban Air": {
+   "brand_id": 1,
+   "prior_week": {
+    "n": 242,
+    "known": 0,
+    "n_with_reservations": 0,
+    "enrolled_sum": 0,
+    "capacity_sum": 0,
+    "fill_pct": null,
+    "n_zero_placeholder": 0,
+    "mean_reservations_per_location_with_data": null
+   },
+   "this_week": {
+    "n": 242,
+    "known": 0,
+    "n_with_reservations": 0,
+    "enrolled_sum": 0,
+    "capacity_sum": 0,
+    "fill_pct": null,
+    "n_null": 242,
+    "n_zero_placeholder": 0,
+    "n_fresh": 242,
+    "n_prior_stamp": 0,
+    "n_known_zero": 0,
+    "mean_reservations_per_location_with_data": null
+   },
+   "delta_enrolled_sum": 0,
+   "delta_known": 0
+  },
+  "Snapology": {
+   "brand_id": 2,
+   "prior_week": {
+    "n": 185,
+    "known": 6,
+    "n_with_reservations": 5,
+    "enrolled_sum": 177,
+    "capacity_sum": 1814,
+    "fill_pct": 9.8,
+    "n_zero_placeholder": 0,
+    "mean_reservations_per_location_with_data": 35.4
+   },
+   "this_week": {
+    "n": 185,
+    "known": 5,
+    "n_with_reservations": 5,
+    "enrolled_sum": 179,
+    "capacity_sum": 1809,
+    "fill_pct": 9.9,
+    "n_null": 180,
+    "n_zero_placeholder": 0,
+    "n_fresh": 185,
+    "n_prior_stamp": 0,
+    "n_known_zero": 0,
+    "mean_reservations_per_location_with_data": 35.8
+   },
+   "delta_enrolled_sum": 2,
+   "delta_known": -1
+  }
+ },
+ "n_sites_targeted": 1083,
+ "n_sites_folded": 1083,
+ "n_kept_prior": 0,
+ "kept_prior": [],
+ "n_new_enroll": 5,
+ "n_lost_enroll_now_unknown": 2,
+ "n_placeholder_now_known": 0,
+ "top_movers": [
+  {
+   "park_id": "9f5a59b5-42a9-44f3-85c6-7a8086bd8ca7",
+   "brand_name": "Premier Martial Arts",
+   "name": "Corpus Christi, TX",
+   "prior_enrolled": 360,
+   "today_enrolled": 484,
+   "delta": 124,
+   "prior_capacity": 506,
+   "today_capacity": 681,
+   "prior_n_classes": 26,
+   "today_n_classes": 27,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "c338fa09-493f-41fd-8889-d13b509b96ec",
+   "brand_name": "Premier Martial Arts",
+   "name": "Wichita, KS",
+   "prior_enrolled": 69,
+   "today_enrolled": 178,
+   "delta": 109,
+   "prior_capacity": 281,
+   "today_capacity": 375,
+   "prior_n_classes": 34,
+   "today_n_classes": 28,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "b269049b-0c1c-4c94-ad95-0e82a94b2a42",
+   "brand_name": "Premier Martial Arts",
+   "name": "Lebanon, TN",
+   "prior_enrolled": 371,
+   "today_enrolled": 472,
+   "delta": 101,
+   "prior_capacity": 630,
+   "today_capacity": 830,
+   "prior_n_classes": 18,
+   "today_n_classes": 19,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "e3af9be3-a559-4b16-a948-5e50e6610625",
+   "brand_name": "The Little Gym",
+   "name": "Avon, OH",
+   "prior_enrolled": 396,
+   "today_enrolled": 479,
+   "delta": 83,
+   "prior_capacity": 737,
+   "today_capacity": 804,
+   "prior_n_classes": 42,
+   "today_n_classes": 45,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "4e3e1f13-9097-4afd-882c-d675e033642c",
+   "brand_name": "The Little Gym",
+   "name": "Stone Oak, TX",
+   "prior_enrolled": 604,
+   "today_enrolled": 537,
+   "delta": -67,
+   "prior_capacity": 892,
+   "today_capacity": 812,
+   "prior_n_classes": 49,
+   "today_n_classes": 46,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "5338b4da-8dc2-4aec-8ef5-6709ef4033a4",
+   "brand_name": "The Little Gym",
+   "name": "Litchfield Park, AZ",
+   "prior_enrolled": 523,
+   "today_enrolled": 457,
+   "delta": -66,
+   "prior_capacity": 699,
+   "today_capacity": 644,
+   "prior_n_classes": 39,
+   "today_n_classes": 37,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "a4cf48c7-398a-41c1-8da7-867efb514e5e",
+   "brand_name": "The Little Gym",
+   "name": "Trexlertown, PA",
+   "prior_enrolled": 328,
+   "today_enrolled": 384,
+   "delta": 56,
+   "prior_capacity": 790,
+   "today_capacity": 762,
+   "prior_n_classes": 43,
+   "today_n_classes": 41,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "833b013d-a856-4719-b310-9328333ee06b",
+   "brand_name": "The Little Gym",
+   "name": "Fruit Cove, FL",
+   "prior_enrolled": 338,
+   "today_enrolled": 392,
+   "delta": 54,
+   "prior_capacity": 638,
+   "today_capacity": 706,
+   "prior_n_classes": 39,
+   "today_n_classes": 43,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "fe087aee-04a7-404e-bf41-2580bbb29891",
+   "brand_name": "The Little Gym",
+   "name": "McKinney, TX",
+   "prior_enrolled": 377,
+   "today_enrolled": 333,
+   "delta": -44,
+   "prior_capacity": 720,
+   "today_capacity": 660,
+   "prior_n_classes": 39,
+   "today_n_classes": 37,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "47f48d56-2a11-48a5-8bad-ee579b960644",
+   "brand_name": "The Little Gym",
+   "name": "Westminster, CO",
+   "prior_enrolled": 985,
+   "today_enrolled": 943,
+   "delta": -42,
+   "prior_capacity": 1192,
+   "today_capacity": 1162,
+   "prior_n_classes": 69,
+   "today_n_classes": 69,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "96ad7b98-cdc9-4c71-88ee-0c7cae6ea044",
+   "brand_name": "Premier Martial Arts",
+   "name": "Doral, FL",
+   "prior_enrolled": 98,
+   "today_enrolled": 139,
+   "delta": 41,
+   "prior_capacity": 396,
+   "today_capacity": 496,
+   "prior_n_classes": 20,
+   "today_n_classes": 21,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "14aa3e74-f6b7-4842-bb8e-11f8db430327",
+   "brand_name": "The Little Gym",
+   "name": "E. Brunswick, NJ",
+   "prior_enrolled": 72,
+   "today_enrolled": 112,
+   "delta": 40,
+   "prior_capacity": 396,
+   "today_capacity": 456,
+   "prior_n_classes": 22,
+   "today_n_classes": 18,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "5f01c69d-792f-4ca9-b648-381cd59e145e",
+   "brand_name": "The Little Gym",
+   "name": "Lake Charles, LA",
+   "prior_enrolled": 262,
+   "today_enrolled": 222,
+   "delta": -40,
+   "prior_capacity": 388,
+   "today_capacity": 328,
+   "prior_n_classes": 24,
+   "today_n_classes": 22,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "632746cc-2590-40bc-a08d-b6a004d00006",
+   "brand_name": "The Little Gym",
+   "name": "Johnston, IA",
+   "prior_enrolled": 422,
+   "today_enrolled": 384,
+   "delta": -38,
+   "prior_capacity": 777,
+   "today_capacity": 741,
+   "prior_n_classes": 42,
+   "today_n_classes": 40,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  },
+  {
+   "park_id": "b7fc0032-ee24-444f-918f-7ce3ad375892",
+   "brand_name": "The Little Gym",
+   "name": "Pittsburgh-South Hills, PA",
+   "prior_enrolled": 628,
+   "today_enrolled": 591,
+   "delta": -37,
+   "prior_capacity": 980,
+   "today_capacity": 845,
+   "prior_n_classes": 47,
+   "today_n_classes": 47,
+   "prior_obs_week": "2026-12-07..2026-12-13",
+   "today_status": "ok",
+   "flag": null,
+   "folded": true
+  }
+ ],
+ "anomalies": [],
+ "fold_applied": true,
+ "fold_stats": {
+  "data/sites_unified_v2.json": {
+   "n_before": 8682,
+   "n_after": 8682,
+   "rows_updated": 1083,
+   "enrolled_metric_stamped": 1083,
+   "nullified_ok_no_classes": 699
+  },
+  "data/sites_unified_v2_enriched.json": {
+   "n_before": 8116,
+   "n_after": 8116,
+   "rows_updated": 1083,
+   "enrolled_metric_stamped": 1083,
+   "nullified_ok_no_classes": 699
+  },
+  "data/wave2/sites_unified_v2.json": {
+   "n_before": 8682,
+   "n_after": 8682,
+   "rows_updated": 1083,
+   "enrolled_metric_stamped": 1083,
+   "nullified_ok_no_classes": 699
+  },
+  "data/wave2/sites_unified_v2_enriched.json": {
+   "n_before": 8682,
+   "n_after": 8682,
+   "rows_updated": 1083,
+   "enrolled_metric_stamped": 1083,
+   "nullified_ok_no_classes": 699
+  }
+ },
+ "checks": {
+  "unknown_never_written_as_0": true,
+  "price_fields_untouched": true,
+  "brand_id_untouched": true,
+  "row_counts_unchanged": true
+ }
+}

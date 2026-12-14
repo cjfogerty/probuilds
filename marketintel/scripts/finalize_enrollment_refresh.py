@@ -212,7 +212,10 @@ def main():
     stamp_path.write_text(json.dumps(st, indent=2) + "\n")
 
     # 2-3. builders
-    for cmd in (["scripts/build_dashboard_data.py"], ["scripts/build_markets.py", "--root", str(ROOT)]):
+    # Unleashed Est.$ is nulled right after the sites build (build_dashboard_data.py re-derives it
+    # from enrolled x price), before build_markets.py's loud source-file guard runs.
+    for cmd in (["scripts/build_dashboard_data.py"], ["scripts/null_unleashed_est.py", "--root", str(ROOT)],
+                ["scripts/build_markets.py", "--root", str(ROOT)]):
         r = subprocess.run([sys.executable] + cmd, cwd=ROOT, capture_output=True, text=True)
         if r.returncode:
             sys.exit(f"{cmd[0]} failed:\n{r.stderr[-2000:]}")

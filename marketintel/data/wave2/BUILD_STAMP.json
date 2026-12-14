@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-07",
-  "as_of": "2026-12-07",
+  "generated_at": "2026-12-14",
+  "as_of": "2026-12-14",
   "observation_week": {
-    "from": "2026-12-07",
-    "to": "2026-12-13"
+    "from": "2026-12-14",
+    "to": "2026-12-20"
   },
   "dataset_version": "v2",
-  "wave": "enrollment-refresh-2026-12-07",
-  "wave_label": "Nationwide enrollment refresh 2026-12-07 (public-seat + Unleashed)",
+  "wave": "enrollment-refresh-2026-12-14",
+  "wave_label": "Nationwide enrollment refresh 2026-12-14 (public-seat + Unleashed)",
   "sites_n": 8682,
   "products_n": 38384,
   "skus": 38384,
@@ -29,13 +29,13 @@
     "web_discovery": 561,
     "leadconnector": 5
   },
-  "note": "Nationwide pull 2026-12-07 (obs week 12-07\u219212-13): 1,521 sites stamped this week (438 public-seat folded + 1,083 Unleashed). Coverage 1,085/8,682 (12.5%), +4 known vs post-Unleashed Nov 30 (1,081). Hub enrolled excluding Unleashed reservations 124,515 vs 127,007. Unleashed weekly class reservations 112,536 (381/1,083 known, all fresh; was 113,526 / 379). TeamUnify getRegistrableClasses HTTP 500 \u2014 38 class-bearing sites kept prior + 11-30 stamp, 0 fresh. ActiveNet current-term guard held 148 sites (120 CPD) listing only Winter 2027; Daxko guard held 31 YMCA branches. ICP crenshaws/umdgc holiday-horizon movers treated as model noise. Swim excluded. No Est.$ invented. History snapshots left read-only.",
+  "note": "Nationwide pull 2026-12-14 (obs week 12-14\u219212-20) plus same-morning Unleashed pull. Coverage 1,089/8,682 (12.5%), +4 known vs 2026-12-07 (1,085). TeamUnify getRegistrableClasses HTTP 500 again \u2014 38 known sites kept prior + 11-30 stamp, 0 fresh. Swim excluded. No Est.$ invented. History snapshots left read-only.",
   "coverage_enrolled_known_vs_total": {
     "definition": "known = enrolled non-null AND not a 0-enrolled/0-capacity placeholder; unknown (null) in denominator, never as 0",
-    "n_known": 1085,
+    "n_known": 1089,
     "n_total": 8682,
     "pct_known": 12.5,
-    "n_unknown_null": 7554,
+    "n_unknown_null": 7550,
     "n_zero_placeholder": 43,
     "null_enroll_platforms": [
       "mygym",
@@ -46,8 +46,8 @@
     "by_platform": {
       "unleashed": {
         "n_total": 1083,
-        "n_enrolled_known": 381,
-        "pct_known": 35.2
+        "n_enrolled_known": 384,
+        "pct_known": 35.5
       },
       "iclasspro": {
         "n_total": 173,
@@ -81,8 +81,8 @@
       },
       "daxko": {
         "n_total": 81,
-        "n_enrolled_known": 70,
-        "pct_known": 86.4
+        "n_enrolled_known": 71,
+        "pct_known": 87.7
       },
       "sportsengine": {
         "n_total": 6096,
@@ -101,6 +101,6 @@
       }
     }
   },
-  "history_pre_pull": "data/wave2/history/2026-12-07_enrollment_refresh_pre_pull",
+  "history_pre_pull": "data/wave2/history/2026-12-14_enrollment_refresh_pre_pull",
   "enrollment_log": "data/wave2/enrollment_log.csv"
 }

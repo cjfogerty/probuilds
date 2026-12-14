@@ -1,3 +1,4 @@
 corrected_on,date,platform,field,logged_value,corrected_value,reason
 2026-12-07,2026-12-07,teamunify,refreshed_platform,yes,no,"GoMotion getRegistrableClasses returned HTTP 500 for the whole pull (still 500 at 20:45 CST re-probe); 0 fresh reads; the 38 known sites / 7,033 enrolled are carried Nov 30 values, not a Dec 7 observation"
 2026-12-07,2026-12-07,ALL,note,,"enrolled_total (237,051) and enrolled_total_fresh (217,112) include 112,536 Unleashed weekly class reservations; enrolled-only (Unleashed excluded) is 124,515 total / 104,576 fresh","Unleashed reservations must not be mixed into enrolled totals"
+2026-12-14,2026-12-14,ALL,note,,"enrolled_total (235,555) and enrolled_total_fresh (216,139) include 113,011 Unleashed weekly class reservations; enrolled-only (Unleashed excluded) is 122,544 total / 103,128 fresh",Unleashed reservations must not be mixed into enrolled totals

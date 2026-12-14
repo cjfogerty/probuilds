@@ -1,0 +1,121 @@
+{
+ "snapshot_date": "2026-12-14",
+ "tz": "America/Chicago",
+ "reason": "enrollment_refresh_pre_pull",
+ "prior_tip": null,
+ "prior_tip_note": "no .git under /workspace/marketintel-dashboard; no tip given for 2026-12-14",
+ "prior_snapshot": "data/wave2/history/2026-12-07_unleashed_refresh_pre_pull (untouched)",
+ "site_count": 8682,
+ "products_count": 38384,
+ "prior_enrollment_as_of": "2026-12-07",
+ "n_enrolled_known_total": 1085,
+ "pct_known": 12.5,
+ "known_definition": "enrolled non-null AND not a 0-enrolled/0-capacity placeholder",
+ "enrolled_sum_total": 237051,
+ "by_platform": {
+  "sportsengine": {
+   "n": 6096,
+   "n_enrolled_nonnull": 0,
+   "n_enrolled_known": 0,
+   "enrolled_sum": 0,
+   "capacity_sum": 0
+  },
+  "unleashed": {
+   "n": 1083,
+   "n_enrolled_nonnull": 381,
+   "n_enrolled_known": 381,
+   "enrolled_sum": 112536,
+   "capacity_sum": 227396
+  },
+  "web_discovery": {
+   "n": 561,
+   "n_enrolled_nonnull": 0,
+   "n_enrolled_known": 0,
+   "enrolled_sum": 0,
+   "capacity_sum": 0
+  },
+  "activenet": {
+   "n": 327,
+   "n_enrolled_nonnull": 327,
+   "n_enrolled_known": 318,
+   "enrolled_sum": 18499,
+   "capacity_sum": 51582
+  },
+  "mygym": {
+   "n": 174,
+   "n_enrolled_nonnull": 0,
+   "n_enrolled_known": 0,
+   "enrolled_sum": 0,
+   "capacity_sum": 0
+  },
+  "iclasspro": {
+   "n": 173,
+   "n_enrolled_nonnull": 173,
+   "n_enrolled_known": 173,
+   "enrolled_sum": 76614,
+   "capacity_sum": 122315
+  },
+  "jackrabbit": {
+   "n": 100,
+   "n_enrolled_nonnull": 100,
+   "n_enrolled_known": 100,
+   "enrolled_sum": 20414,
+   "capacity_sum": 57069
+  },
+  "daxko": {
+   "n": 81,
+   "n_enrolled_nonnull": 70,
+   "n_enrolled_known": 70,
+   "enrolled_sum": 1674,
+   "capacity_sum": 11569
+  },
+  "teamunify": {
+   "n": 65,
+   "n_enrolled_nonnull": 60,
+   "n_enrolled_known": 38,
+   "enrolled_sum": 7033,
+   "capacity_sum": 24130
+  },
+  "pike13": {
+   "n": 17,
+   "n_enrolled_nonnull": 17,
+   "n_enrolled_known": 5,
+   "enrolled_sum": 281,
+   "capacity_sum": 1223
+  },
+  "leadconnector": {
+   "n": 5,
+   "n_enrolled_nonnull": 0,
+   "n_enrolled_known": 0,
+   "enrolled_sum": 0,
+   "capacity_sum": 0
+  }
+ },
+ "source_files": {
+  "sites_unified_v2.json": {
+   "md5": "8b86737bc59f61b8d12b1d44963147e3",
+   "bytes": 12837384,
+   "snapshot": "sites_unified_v2.json.gz"
+  },
+  "sites_unified_v2_enriched.json": {
+   "md5": "48d3f578c55d43e7ae83fff4f2d2494c",
+   "bytes": 10918088,
+   "snapshot": "sites_unified_v2_enriched.json.gz"
+  },
+  "wave2/sites_unified_v2.json": {
+   "md5": "8b86737bc59f61b8d12b1d44963147e3",
+   "bytes": 12837384,
+   "snapshot": "wave2__sites_unified_v2.json.gz"
+  },
+  "wave2/sites_unified_v2_enriched.json": {
+   "md5": "8b86737bc59f61b8d12b1d44963147e3",
+   "bytes": 12837384,
+   "snapshot": "wave2__sites_unified_v2_enriched.json.gz"
+  },
+  "wave2/products_unified_v2.json": {
+   "md5": "afdcf577f64042af7167c35b125f258e",
+   "bytes": 39349832,
+   "snapshot": "wave2__products_unified_v2.json.gz"
+  }
+ }
+}

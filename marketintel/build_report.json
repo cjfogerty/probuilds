@@ -1,7 +1,7 @@
 {
- "as_of": "2026-12-07",
- "week_start": "2026-12-07",
- "week_end": "2026-12-13",
+ "as_of": "2026-12-14",
+ "week_start": "2026-12-14",
+ "week_end": "2026-12-20",
  "sites_in": 8682,
  "geo_method": {
   "zip_xwalk": 7959,
@@ -45,10 +45,10 @@
    "revenue_implausible": 1,
    "capacity_implausible": 1
   },
-  "enrolled_excluded": 1349,
+  "enrolled_excluded": 1326,
   "enrolled_excluded_pct": 0.0063,
-  "capacity_excluded": 20305,
-  "revenue_excluded": 10354572,
+  "capacity_excluded": 20285,
+  "revenue_excluded": 10026276,
   "examples": [
    {
     "brand": "Top Gun Pittsburgh",
@@ -66,10 +66,10 @@
    {
     "brand": "The GymStation",
     "name": "The GymStation",
-    "enrolled": 35,
-    "capacity": 3679,
+    "enrolled": 36,
+    "capacity": 3680,
     "price": 68.0,
-    "est_annual_rev": 28560.0,
+    "est_annual_rev": 29376.0,
     "platform": "jackrabbit",
     "evidence_tier": "observed_max",
     "flags": [
@@ -79,10 +79,10 @@
    {
     "brand": "The GymStation",
     "name": "The GymStation",
-    "enrolled": 57,
-    "capacity": 3488,
+    "enrolled": 56,
+    "capacity": 3490,
     "price": 68.0,
-    "est_annual_rev": 46512.0,
+    "est_annual_rev": 45696.0,
     "platform": "jackrabbit",
     "evidence_tier": "observed_max",
     "flags": [
@@ -92,10 +92,10 @@
    {
     "brand": "All American Gymnastics",
     "name": "All American Gymnastics",
-    "enrolled": 200,
-    "capacity": 1136,
+    "enrolled": 198,
+    "capacity": 1138,
     "price": 795.0,
-    "est_annual_rev": 1908000.0,
+    "est_annual_rev": 1888920.0,
     "platform": "jackrabbit",
     "evidence_tier": "observed_max",
     "flags": [
@@ -105,10 +105,10 @@
    {
     "brand": "Gotham Gymnastics",
     "name": "Gotham Gymnastics",
-    "enrolled": 544,
-    "capacity": 998,
+    "enrolled": 524,
+    "capacity": 975,
     "price": 1280.0,
-    "est_annual_rev": 8355840.0,
+    "est_annual_rev": 8048640.0,
     "platform": "jackrabbit",
     "evidence_tier": "observed_max",
     "flags": [
@@ -120,7 +120,7 @@
     "brand": "Tumbles",
     "name": "Johns Creek",
     "enrolled": 3,
-    "capacity": 301,
+    "capacity": 300,
     "price": 99.0,
     "est_annual_rev": 3564.0,
     "platform": "iclasspro",
@@ -132,10 +132,10 @@
    {
     "brand": "Gymnastics World",
     "name": "Gymnastics World",
-    "enrolled": 6,
-    "capacity": 252,
+    "enrolled": 5,
+    "capacity": 251,
     "price": 168.0,
-    "est_annual_rev": 12096.0,
+    "est_annual_rev": 10080.0,
     "platform": "jackrabbit",
     "evidence_tier": "observed_max",
     "flags": [
@@ -163,17 +163,17 @@
  "qa_sites_visible_plausible": 8525,
  "qa_sites_visible": 8539,
  "qa_sites_in_markets": 7889,
- "qa_enrolled_source": 234757,
- "qa_enrolled_rolled": 212661,
- "qa_rev_source": 170350920,
- "qa_rev_rolled": 164479887,
+ "qa_enrolled_source": 233285,
+ "qa_enrolled_rolled": 210523,
+ "qa_rev_source": 164684665,
+ "qa_rev_rolled": 158713835,
  "qa_confidence_mix": {
   "N": 633
  },
  "qa_markets_without_demand": 8,
  "qa_site_reconcile_ok": true,
  "qa_unassigned_plausible": 636,
- "qa_enrolled_reconcile_delta": 22096,
+ "qa_enrolled_reconcile_delta": 22762,
  "qa_repeated_coords_top5": [
   {
    "at": "34.2234,-84.1764",
