@@ -33,6 +33,7 @@ REFRESHED = ["activenet", "iclasspro", "jackrabbit", "daxko", "teamunify", "pike
 NOT_REFRESHED = {}  # unleashed joined the weekly refresh on 2026-11-30 (weekly_class_reservations)
 NULL_BY_DESIGN = ["sportsengine", "mygym", "web_discovery", "leadconnector"]
 KEY = ("date", "platform")
+NEW_NOTES = {}  # filled from --note "YYYY-MM-DD=text" on the command line
 
 
 def obs_week(date):
@@ -85,6 +86,26 @@ def write_all(rows):
             o[k] = None if o[k] in ("", None) else int(o[k])
         o["coverage_pct"] = float(o["coverage_pct"])
         return o
+    # Notes are append-only too: keep every note already in the log JSON, add seeds only if missing.
+    seed_notes = {
+        "2026-10-10": "Seeded from Intel Snatcher's enrollment_log_rows.csv (rebuilt from the 2026-11-25 pre-pull snapshot, i.e. the shipped 2026-10-10 state).",
+        "2026-11-25": "Nationwide pull, Thanksgiving week: more ActiveNet/Daxko sites had nothing scheduled and kept their prior value + stamp (counted in enrolled_total, not in enrolled_total_fresh). Jackrabbit feed format + next-season rows were fixed before this pull.",
+        "2026-11-30": "Nationwide pull 2026-11-30 (obs week 11-30→12-06): 631 sites fresh (627 prior). ActiveNet −1,006 known (Chicago Park District winter-registration turnover); Pike13 152→286 (prior window spanned Thanksgiving); Jackrabbit 517374 kept prior value+stamp (current term not listed in public feed); Jackrabbit end-date column bug fixed (no numeric change).",
+    }
+    existing_notes = {}
+    if LOG_JSON.exists():
+        try:
+            existing_notes = json.loads(LOG_JSON.read_text()).get("notes") or {}
+        except Exception:
+            existing_notes = {}
+    notes = dict(existing_notes)
+    for k, v in seed_notes.items():
+        notes.setdefault(k, v)
+    for k, v in NEW_NOTES.items():
+        if k in notes and notes[k] != v:
+            notes[k] = notes[k] + " | " + v
+        else:
+            notes.setdefault(k, v)
     payload = {
         "schema": "marketintel.enrollment_log.v1",
         "append_only": True,
@@ -102,11 +123,7 @@ def write_all(rows):
         "not_refreshed": NOT_REFRESHED,
         "unknown_by_design": NULL_BY_DESIGN,
         "dates": dates,
-        "notes": {
-            "2026-10-10": "Seeded from Intel Snatcher's enrollment_log_rows.csv (rebuilt from the 2026-11-25 pre-pull snapshot, i.e. the shipped 2026-10-10 state).",
-            "2026-11-25": "Nationwide pull, Thanksgiving week: more ActiveNet/Daxko sites had nothing scheduled and kept their prior value + stamp (counted in enrolled_total, not in enrolled_total_fresh). Jackrabbit feed format + next-season rows were fixed before this pull.",
-            "2026-11-30": "Nationwide pull 2026-11-30 (obs week 11-30→12-06): 631 sites fresh (627 prior). ActiveNet −1,006 known (Chicago Park District winter-registration turnover); Pike13 152→286 (prior window spanned Thanksgiving); Jackrabbit 517374 kept prior value+stamp (current term not listed in public feed); Jackrabbit end-date column bug fixed (no numeric change).",
-        },
+        "notes": dict(sorted(notes.items())),
         "rows": [typed(r) for r in rows],
     }
     LOG_JSON.write_text(json.dumps(payload, indent=1) + "\n")
@@ -144,6 +161,11 @@ def main(src):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    for a in [a for a in args if a.startswith("--note=")]:
+        d, _, t = a[len("--note="):].partition("=")
+        NEW_NOTES[d] = t
+    args = [a for a in args if not a.startswith("--note=")]
+    if len(args) != 1:
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(args[0])
